@@ -2,12 +2,15 @@
 
 AI revenue infrastructure by Apex Revenue. Multi-tenant B2B outbound sales platform: scrape and qualify leads, write personalized outreach, respond to replies, book meetings, run meeting intelligence. n8n orchestrates. Open-source services do the heavy lifting.
 
-This repository is the handoff package. It contains:
+This repository is the handoff package and the shared memory for every AI agent building Revenue OS. It contains:
 
+- `STATE.md` - live project status: done, in progress, next tasks, open decisions. Every agent reads this first and updates it at session end.
+- `BUILD_LOG.md` - append-only work history per agent and session.
+- `docs/AGENT_PROTOCOL.md` - the rules every agent follows (claiming work, evidence, conflict handling, prohibited actions).
 - `workflows/` - the complete current Revenue OS pipeline, 17 n8n workflow JSONs, exported from the production instance on 2026-12-02.
 - `docs/WORKFLOW_ANALYSIS.md` - per-workflow description, node inventory, external dependencies, and structural weaknesses.
 - `docs/REDESIGN_BRIEF.md` - the redesign specification: target architecture, open-source stack with licenses, hosting plan with verified December 2026 prices, multi-tenancy design, and a 7-phase roadmap with exit gates.
-- `docs/INSTANCE_NOTES.md` - known defects of the current n8n instance and workflow-authoring constraints discovered by an AI agent working through the n8n MCP connector.
+- `docs/INSTANCE_NOTES.md` - known defects of the current n8n instance and workflow-authoring constraints.
 
 ## Current state in one paragraph
 
@@ -19,7 +22,8 @@ Single-tenant Google Sheets and Gmail become Postgres 16 with row-level security
 
 ## How to use this repo with an AI agent
 
-1. Start with `docs/REDESIGN_BRIEF.md`. It states the mission, constraints, and phase gates.
-2. Use `docs/WORKFLOW_ANALYSIS.md` to understand what the current pipeline does before replacing it.
-3. Rebuild against `docs/INSTANCE_NOTES.md` constraints if authoring workflows through the n8n MCP connector.
-4. Treat the JSONs in `workflows/` as reference behavior, not as the foundation. The redesign replaces the storage and sending layers; it reuses the AI agent logic patterns only.
+1. Start with `STATE.md`, then `docs/AGENT_PROTOCOL.md`. The protocol is mandatory for every session.
+2. Use `docs/REDESIGN_BRIEF.md` for mission, constraints, and phase gates. Gates are human-approved.
+3. Use `docs/WORKFLOW_ANALYSIS.md` to understand what the current pipeline does before replacing it.
+4. Rebuild against `docs/INSTANCE_NOTES.md` constraints if authoring workflows through the n8n MCP connector.
+5. Treat the JSONs in `workflows/` as reference behavior, not as the foundation. The redesign replaces the storage and sending layers; it reuses the AI agent logic patterns only.
