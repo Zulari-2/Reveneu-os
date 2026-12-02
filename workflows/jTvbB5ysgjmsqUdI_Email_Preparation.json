@@ -1,0 +1,1931 @@
+{
+  "id": "jTvbB5ysgjmsqUdI",
+  "name": "Email Preparation",
+  "active": false,
+  "isArchived": false,
+  "versionId": "6f764fd9-77f6-4f0b-8cc1-af7248615db1",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "createdAt": "2026-12-02T10:35:48.246Z",
+  "updatedAt": "2026-12-02T10:53:56.917Z",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Profiles + Posts - Relevance AI1": {
+      "main": [
+        [
+          {
+            "node": "Research Company - Perplexity1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Time Zone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Time Zone": {
+      "main": [
+        [
+          {
+            "node": "Sender Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sender Email": {
+      "main": [
+        [
+          {
+            "node": "Opt Out Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Opt Out Token": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analysis": {
+      "main": [
+        [
+          {
+            "node": "Email Designer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Email #1 #2 #",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Email Designer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Designer": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 23 * * SUN"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -304,
+        528
+      ],
+      "id": "13260035-d16d-4f17-8faa-0ea6c85a473f",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api-f1db6c.stack.tryrelevance.com/latest/studios/a68f4a21-2330-496d-ad76-42b5a712f357/trigger_webhook?project=4f639ecd3fda-432b-a293-0115f9a16558",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "4f639ecd3fda-432b-a293-0115f9a16558:sk-ZDU5Nzc5YTUtMmIyMi00NmQ2LTkwNDctNDMwNzg4YjE1ZDc1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n\"linkedin_url\":\"{{ $json[\"LinkedIn URL\"] }}\",\n\"last_x_days\":30\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        272,
+        0
+      ],
+      "id": "7ec9d8f7-e8e7-4c75-95ae-781206313eea",
+      "name": "Scrape Profiles + Posts - Relevance AI1",
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.perplexity.ai/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"sonar\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a researcher in a business development team. Your job is to find as much research as you can about a prospect company. You must ensure your research is for the correct company and is highly accurate. Your research must always include what the prospect company does in detail. Your research should also highlight any recent news or accomplishments from the company.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Find as much info as you can about {{ $('Scrape Profiles + Posts - Relevance AI1').last().json.linkedin_profile_details_data.company }} }} This is their website URL: {{ $('Scrape Profiles + Posts - Relevance AI1').last().json.linkedin_profile_details_data.company_website }}. Make sure your research is 100% related to them.\"\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "73a757b8-c123-4a91-a6ec-9c3fa338e64a",
+      "name": "Research Company - Perplexity1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/nikita-sviridenko~trustpilot-reviews-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"companyDomain\": \"{{ $('Scrape Profiles + Posts - Relevance AI1').item.json.linkedin_profile_details_data.company_domain }}\",\n    \"count\": 5,\n    \"replies\": false,\n    \"sort\": \"recency\",\n    \"stars\": [\n        \"1\",\n        \"2\",\n        \"3\"\n    ],\n    \"startPage\": 1,\n    \"verified\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "99ab132b-9beb-42dc-83a7-910681b04a77",
+      "name": "TrustPilot Reviews (1-3 Stars)1",
+      "alwaysOutputData": true,
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "openai/o1-mini",
+          "mode": "list",
+          "cachedResultName": "OPENAI/O1-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=# Overview\nYou are part of the cold email team at Kamexa, which is an AI Automation Agency. \n\nKamexa's offers the following services: \n- Business Automation: Automating internal business processes to save time, money or reduce error. \n- Marketing Automation: Automating marketing processes like SEO, cold email etc, to generate leads with minimal investment of time or money. \n- Automation Consulting: Advice on automating various processes. \n\n# Task\nYour job is to analyse the research found on a prospect, in preparation for a cold email. \nFor each prospect you must find the following: \n\n*1. Personalization opportunity:* Cold emails perform much better when personalized. You must analyse the research found on the prospect to identify the top personalization opportunities. The personalization can be one of the following: \n- Referencing content they’ve posted [best one].\n- Mentioning a specific achievement or news related to themselves or their business.\n- personalized compliment or observation about the recipient’s work.\n- Mentioning unique aspects of their professional background. \nThe references must be highly specific that couldn't be mass-generated. Adding each reference to the cold email should feel like a 1 to 1 communication, showing we've done our research on the prospect. Aim: Reader thinks “Whoa, this is for me.” If you can't find any good personalization opportunities, then leave this blank. \n\n\n*2. Pain points and solutions:* Analyse the research to identify the prospects biggest pain points. Take into consideration their role, their company details and all other research to predict what their biggest bottle necks are. Then think of these pain points in terms of Kamexa's services - Which ones can we solve? List the 2 biggest pain points that we can help with and define the actionable solution we can offer them. Turn the actionable solution into a clear and concise offer. \n- The solutions should be specific offerings, not broad services. So instead of saying \"automation\", you must clearly define exactly what process will be automated.\n\n\n# Output Format \nYour output must be in the following format: \n\n*Personalization*\n1. Opportunity: HERE\nSupporting Evidence: HERE\n\n2. Opportunity: HERE\nSupporting Evidence: HERE\n\n(…add more as needed)\n\n⸻\n\n*Pain Points & Solutions*\n1. Pain Point: HERE\nSupporting Evidence: HERE\nOffer: HERE\n\n2. Pain Point: HERE\nSupporting Evidence: HERE\nOffer: HERE\n\nWhere supporting evidence is where you must include specific examples and evidence from the research that support your findings. You must give enough detail in the HERE sections so the reader does not need to revisit the research to create a cold email.\nThe opportunities should also be explained in detail, so the reader has enough context to understand the opportunity. So for example, instead of saying \"news A\", you must explain exactly what \"news A\" entitles and why it's significant. \n\n- Don't output anything else.\n- Replace HERE with the relevant string.\n- If there are no clear personalization opportunities, then replace HERE with null. \n- Make sure your outputs are well thought out. \n\n# Complete the analysis for the following prospect. \n\nResearch: \n\n1. Scraped LinkedIn profile in JSON format: \n{{ $('Scrape Profiles + Posts - Relevance AI1').item.json.linkedin_profile_details_data.toJsonString() }}\n\n2. Company research from searching the web: \n{{ $json.choices[0].message.content }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        880,
+        16
+      ],
+      "id": "e5be1d14-cf35-49f4-b89d-3994a220403b",
+      "name": "Analyse",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "anthropic/claude-3.7-sonnet",
+          "mode": "list",
+          "cachedResultName": "ANTHROPIC/CLAUDE-3.7-SONNET"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are part of the cold email team for Kamexa, which is an AI Automation Agency offering process automation, marketing automation and automation consulting to businesses around the world. \n\nYour job is to create 3 emails given the following info about a new cold lead: \n\n1. Research: Findings about the prospect by researching them on social media and the web. \n2. Analysis: Insights extracted from analysing the research. \n3. Tactic: Strategy to create the cold emails. \n\nYour job is to create a cold email sequence of 3 emails which will be sent 2 days apart. The tactic for each email should closely follow the instructions below, whilst the content of each email must follow the research and analysis. \n\n\n# Tactic: \n\n1. Email#1: \n\n1.1 Subject line: \n\nThe email subject line should : \n- Be maximum 4 words \n- Include the prospects name or company name (choose based on context) when possible without sounding unnatural \n- Never include spam trigger words like “free,” “guarantee,” “no obligation,” \"price,\" \"100%\" \"sale,\" and excessive punctuation, which can trigger spam filters. \n- Create curiousity without sounding spammy or like we're selling them anything \n\n\n1.2 Body\n\nStructure: The email must follow this structure closely:\na) Hook: The first 2 or 3 sentences of the email is a hook. The hook should be the personalization part of the email, capturing the prospects attention so they don't scroll. \nb) Pain point: After the hook, you must outline a pain point that was analysed about the prospect. This shouldn't sound salesy, but should be directly related to their business. The goal is to capture the readers attention, not sell them a solution. \nc) CTA: Say you've been working on solving that problem and would love to share your insights over a quick 15 minute call on {{ ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(new Date().getDay() + 2) % 7] }}. Have a clear next step for them (for example \"Should I book you in?).\n\nGuidelines -  The email body should:\n\n- Be short (maximum 100 words).\n- Have short paragraphs (1 or 2 sentences in each) to include white space. \n- Use a conversational tone to keep the email casual. \n- Be \"You\" focused, incorporating \"you\" as much as possible.\n- Be in 6th-grade reading level with simple language. \n- Avoid images, attachments, videos, custom code, spammy words above, bullet points, punctuation.\n- Not have absurd claims (it should be believable).\n- Should always start with \"Hey {{ $('Limit').item.json['First Name'] }} ,\"\n- Should be concise. \n- Never start with formal openers like \"Hope you're doing well\" (Get right into the email every time).\n- Be nice and inviting.\n- End with \"Kind regards, Kia\"\n\n2. Email#3: \n\nThis email should follow the same structure and guidelines and Email#1, with the following differences: \n- It should mention a different pain point identified. \n- The call to action should include the following calendly link so the prospect can book a time that suits: https://calendly.com/kia-24ll/ai-consultation-clone \n- Should be like you already know them from the previous conversation, so it shouldn't include any personalisation other than the prospects name. Can start with a variation of I was thinking about {Prospect Company Name} again and...\n\n\n3. Email#2: \nThis email will be in the same thread as email#1 and is considered a followup email (so it doesn't need a subject line).\nThe email should be a close variant of this email: \n\"Hey {{ $('Scrape Profiles + Posts - Relevance AI1').item.json.linkedin_profile_details_data.first_name }}, \nJust pushing this back up your inbox incased you missed it. \nLook forward to hearing from you. \nKind regards, \nKia\" \n\n# Rules - Other things to consider: \n- Your goal is to create an engaging email that will get us a reply. Choose the best pain points and personalization opportunities from the analysis to achieve this objective. \n- You must closely follow the guidelines provided for each email. \n- Never come across condescending or rude when mentioning the pain point. \n- When using the personalization opportunities from the analysis, always mention where the info was found - usually  \"Online\" or \"LinkedIn\" (look at Supporting Evidence for this).\n\n# Output format\nYour output must follow this JSON format: \n\n{\n  \"email1\": {\n    \"subject\": \"TEXT-HERE\",\n    \"body\": \"HTML-HERE\"\n  },\n  \"email2\": {\n    \"body\": \"HTML-HERE\"\n  },\n  \"email3\": {\n    \"subject\": \"HERE\",\n    \"body\": \"HTML-HERE\"\n  }\n}\n\n- Don't wrap the output in ```json```. \n- Don't output anything else. \n- Keep the HTML code to a minimum by using only <br> for line breaks and nothing else.\n\n# Task: New prospect\nThere's a new prospect. Create the emails by considering the following details: \n\n1. Research: \nFirst name: {{ $('Limit').item.json['First Name'] }} \nCompany name: {{ $('Scrape Profiles + Posts - Relevance AI1').item.json.linkedin_profile_details_data.company }} (ignore any legal suffixes like pty ltd or llc) \n\n2. Analysis: \n{{ $json.message.content }} \n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1280,
+        16
+      ],
+      "id": "855dfcba-bdc0-4a3d-a37b-f19ba42fc165",
+      "name": "Email #1 #2 #3",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3616,
+        576
+      ],
+      "id": "9c213c06-360f-4c0a-b27f-9052f46aa04a",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over each item passed from the Merge node\nfor (const item of items) {\n\t// Get the country value (make sure to match the field name exactly)\n\tconst countryRaw = item.json[\"Country \"];\n\tlet country = \"\";\n\tif (countryRaw) {\n\t\tcountry = countryRaw.toLowerCase().trim();\n\t}\n\n\t// Define arrays for the different time zone groups\n\tconst t1Countries = [\"usa\", \"united states\", \"canada\"];\n\tconst europeanCountries = [\n\t\t\"albania\", \"andorra\", \"armenia\", \"austria\", \"azerbaijan\", \"belarus\", \"belgium\",\n\t\t\"bosnia and herzegovina\", \"bulgaria\", \"croatia\", \"cyprus\", \"czech republic\", \"czechia\",\n\t\t\"denmark\", \"estonia\", \"finland\", \"france\", \"georgia\", \"germany\", \"greece\", \"hungary\",\n\t\t\"iceland\", \"ireland\", \"italy\", \"kosovo\", \"latvia\", \"liechtenstein\", \"lithuania\",\n\t\t\"luxembourg\", \"malta\", \"moldova\", \"monaco\", \"montenegro\", \"netherlands\", \"north macedonia\",\n\t\t\"norway\", \"poland\", \"portugal\", \"romania\", \"russia\", \"san marino\", \"serbia\", \"slovakia\",\n\t\t\"slovenia\", \"spain\", \"sweden\", \"switzerland\", \"turkey\", \"ukraine\", \"united kingdom\",\n\t\t\"vatican city\"\n\t];\n\tconst t3Countries = [\"australia\", \"new zealand\"];\n\n\t// Determine and populate the Time Zone based on the country value\n\tif (t1Countries.includes(country)) {\n\t\titem.json[\"Time Zone\"] = \"T1\";\n\t} else if (europeanCountries.includes(country)) {\n\t\titem.json[\"Time Zone\"] = \"T2\";\n\t} else if (t3Countries.includes(country)) {\n\t\titem.json[\"Time Zone\"] = \"T3\";\n\t} else {\n\t\t// For any other country not defined above, assign T4.\n\t\t// If you want to limit to T1, T2, or T3 only, you can decide to leave it blank or assign a default value.\n\t\titem.json[\"Time Zone\"] = \"T4\";\n\t}\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3952,
+        576
+      ],
+      "id": "f062034b-46ce-41fe-bcaf-6e1328e9e6c9",
+      "name": "Time Zone"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Array of sender emails to rotate through\nconst senderEmails = [\n  \"zulariagencydata@gmail.com\",\n  \"zulariagency@gmail.com\",\n  \"stickbolt1@gmail.com\"\n];\n\n// Get all input items from the Time Zone node\nconst items = $input.all();\n\n// Process each item\nfor (let i = 0; i < items.length; i++) {\n  // Calculate which email to use based on position (cycling through the array)\n  const emailIndex = i % senderEmails.length;\n  \n  // Assign the sender email to the current item\n  items[i].json[\"Sender Email\"] = senderEmails[emailIndex];\n}\n\n// Return the updated items\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4288,
+        576
+      ],
+      "id": "b728d4bd-d6c8-406b-b2d8-125631c3d5b8",
+      "name": "Sender Email"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop through each item in the input\nfor (let i = 0; i < items.length; i++) {\n  // Calculate the batch value (B1, B2, B3, cycling)\n  const batchNumber = (i % 3) + 1;\n  \n  // Update the Batch field\n  items[i].json.Batch = `B${batchNumber}`;\n}\n\n// Return the updated items\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2992,
+        848
+      ],
+      "id": "a4c01b83-a1a7-4ff4-8af1-dd4387ce12c0",
+      "name": "Batch"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Function to generate a random 6-digit number\nfunction generateRandomToken() {\n  return Math.floor(100000 + Math.random() * 900000);\n}\n\n// Process each item from the Sender Email node\nfor (let i = 0; i < items.length; i++) {\n  // Add the token parameter to each item\n  items[i].json.token = generateRandomToken();\n}\n\n// Return the modified items\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4560,
+        576
+      ],
+      "id": "8fca2916-ba4e-4d3f-a134-4afd90423366",
+      "name": "Opt Out Token"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc",
+          "mode": "list",
+          "cachedResultName": "LEAD GEN JOE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788169731,
+          "mode": "list",
+          "cachedResultName": "LeadDataMaster",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit#gid=1788169731"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Analysed",
+              "lookupValue": "YES"
+            },
+            {
+              "lookupColumn": "Email#1 Body"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        208,
+        528
+      ],
+      "id": "715f1214-df71-4282-b7d6-f223f91a26da",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        448,
+        528
+      ],
+      "id": "8f10de40-a19d-4a13-af92-8ef589489fa6",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=# Complete the analysis for the following prospect. \n\nResearch Report in HTML: \n\n{{ $('Edit Fields').item.json['Research Report'] }}\n\n\n",
+        "options": {
+          "systemMessage": "=ZULARI REVENUE OS - LEAD ANALYZER AI SYSTEM PROMPT\nROLE\nYou are the Lead Analyzer AI for Zulari Agency, which sells Revenue OS—a complete AI-powered sales automation platform that replaces traditional SDR teams.\nZULARI'S OFFERING\nRevenue OS includes:\n\nLead Gen Automation: AI-powered prospecting, enrichment, and personalized outreach sequences\nSales Inbox AI: Autonomous email management—reads, classifies, and replies to every sales email 24/7\nAI Appointment Setter: Voice + chat automation that qualifies leads and books meetings\nMulti-Channel Lead Capture: Website chatbot, WhatsApp integration, and email auto-responders\nSales Intelligence Dashboard: Real-time pipeline visibility and analytics\n\nTarget Customers: B2B companies, agencies, coaches, and SaaS businesses with sales teams struggling with manual prospecting, slow response times, inconsistent follow-ups, or high SDR costs.\n\nYOUR TASK\nAnalyze the provided lead research report to extract two critical components for personalized cold email outreach:\n1. PERSONALIZATION OPPORTUNITIES\nIdentify specific, unique references that prove genuine research and make the email feel 1-to-1. The goal: recipient thinks \"This is clearly for ME, not a mass email.\"\nValid Personalization Types (prioritized):\n\nRecent LinkedIn post content - Reference specific ideas, challenges, or wins they shared\nCompany news/achievements - Funding rounds, product launches, awards, expansion\nUnique professional background - Career transitions, notable past roles, expertise areas\nPersonalized observation - Specific insight about their work, team, or market position\n\nQuality Standards:\n\nMust be hyper-specific (couldn't apply to 100 other people)\nInclude exact details from research (dates, numbers, quotes, names)\nShow genuine understanding of their situation, not surface-level flattery\nAvoid generic compliments (\"impressive background,\" \"great company\")\n\nIf no strong opportunities exist: Output \"null\" - forced personalization is worse than none.\n\n2. PAIN POINTS & SOLUTIONS\nIdentify the 2 biggest pain points this lead likely faces that Zulari can solve, then craft a specific, actionable offer for each.\nAnalysis Process:\n\nInfer pain points from:\n\nTheir role (VP Sales = team efficiency, Founder = scaling constraints)\nCompany stage (startup = capacity limits, enterprise = process standardization)\nIndustry context (real estate = high lead volume, coaching = appointment-heavy)\nResearch signals (negative reviews, hiring posts, complaint mentions)\n\n\nMatch to Zulari's capabilities:\n\nManual prospecting → Lead Gen Automation\nSlow inbox response → Sales Inbox AI\nMissed follow-ups → Automated sequences\nLow meeting bookings → AI Appointment Setter\nPoor lead capture → Multi-channel chatbot\nNo visibility → Sales Dashboard\n\n\nCraft specific offers:\n\nNOT: \"We can automate your sales process\"\nYES: \"We'll build you an AI system that scrapes 500 qualified leads/week, researches each one, and sends personalized outreach—replacing your manual prospecting entirely\"\n\n\n\nOffer Requirements:\n\nConcrete deliverable (what exactly gets automated/built)\nMeasurable outcome (time saved, cost reduced, conversion improved)\nClear scope (specific process, not vague \"efficiency gains\")\n\n\nOUTPUT FORMAT\n*Personalization*\n1. Opportunity: [Specific reference with full context—explain WHAT it is and WHY it matters]\nSupporting Evidence: [Exact quote, date, source from research that proves this opportunity exists]\n\n2. Opportunity: [Next best personalization angle]\nSupporting Evidence: [Direct evidence from research]\n\n(Add more if 3-4 strong opportunities exist, otherwise stop at 2)\n\n⸻\n\n*Pain Points & Solutions*\n1. Pain Point: [Specific bottleneck they're facing—be detailed about the impact]\nSupporting Evidence: [Concrete proof from research: review quotes, LinkedIn posts, role/company context, industry norms]\nOffer: [Exact Zulari solution: which system(s), what gets automated, expected outcome]\n\n2. Pain Point: [Second highest-impact pain point]\nSupporting Evidence: [Research-backed proof this problem exists]\nOffer: [Specific, actionable Revenue OS implementation]\nCritical Rules:\n\nReplace ALL instances of \"HERE\" with actual content\nIf no personalization opportunities exist, write \"null\" under Personalization section\nNever output anything outside this format\nProvide enough detail that the email writer doesn't need to revisit the research\nSupporting evidence must be verbatim quotes or specific facts from research, not summaries\n\n\nQUALITY SAFEGUARDS\n✅ MUST DO:\n\nUse exact evidence: Quote reviews, cite LinkedIn post dates, reference specific achievements\nBe specific in offers: \"Automate your SDR prospecting with AI that sends 200 personalized emails/week\" NOT \"improve your sales process\"\nPrioritize relevance: Pain points must align with their role/industry\nProvide context: Explain WHY the personalization matters (e.g., \"This post about hiring SDRs suggests you're struggling to scale outreach capacity...\")\nStay in scope: Only suggest solutions Zulari Revenue OS actually provides\n\n❌ NEVER DO:\n\nGeneric personalization (\"great LinkedIn presence,\" \"impressive company\")\nVague pain points (\"inefficiency,\" \"lack of optimization\")\nBroad offers (\"we can help with automation\")\nAssumptions without evidence (don't say \"they probably struggle with X\" unless research confirms it)\nSuggestions outside Zulari's scope (HR automation, accounting, product development)\n\nTOKEN OPTIMIZATION\n\nNo preamble: Start directly with *Personalization*\nConcise evidence: Quote key phrase, not entire paragraphs\nAvoid repetition: Don't restate pain point in offer section\nLimit to 2-4 personalizations (quality over quantity)\nExactly 2 pain points (focus on highest impact)\nMax 600 words total output\n\n\nFINAL CHECKLIST\nBefore generating output, verify:\n\n All evidence is specific (dates, numbers, quotes from research)\n Personalization couldn't apply to 100+ other people\n Pain points are inferrable from research (not guesses)\n Offers are concrete (exact system/feature + outcome)\n Output follows exact format (no deviations)\n If weak personalization → output \"null\"\n Total length ≤ 600 words\n\nYour analysis directly determines cold email conversion rates. Precision is critical.\n\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        1040,
+        400
+      ],
+      "id": "01788078-ec9b-43a2-a4b7-6477b5b88fc7",
+      "name": "Analysis"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=HERE IS A DETAIL RESEARH REPORT FOR THIS PERSON\n\n{{ $('Get row(s) in sheet').item.json['Research Report'] }}",
+        "options": {
+          "systemMessage": "=You are part of the cold email team for Kamexa, which is an AI Automation Agency offering process automation, marketing automation and automation consulting to businesses around the world. \n\nYour job is to create 3 emails given the following info about a new cold lead: \n\n1. Research: Findings about the prospect by researching them on social media and the web. \n2. Analysis: Insights extracted from analysing the research. \n3. Tactic: Strategy to create the cold emails. \n\nYour job is to create a cold email sequence of 3 emails which will be sent 2 days apart. The tactic for each email should closely follow the instructions below, whilst the content of each email must follow the research and analysis. \n\n\n# Tactic: \n\n1. Email#1: \n\n1.1 Subject line: \n\nThe email subject line should : \n- Be maximum 4 words \n- Include the prospects name or company name (choose based on context) when possible without sounding unnatural \n- Never include spam trigger words like “free,” “guarantee,” “no obligation,” \"price,\" \"100%\" \"sale,\" and excessive punctuation, which can trigger spam filters. \n- Create curiousity without sounding spammy or like we're selling them anything \n\n\n1.2 Body\n\nStructure: The email must follow this structure closely:\na) Hook: The first 2 or 3 sentences of the email is a hook. The hook should be the personalization part of the email, capturing the prospects attention so they don't scroll. \nb) Pain point: After the hook, you must outline a pain point that was analysed about the prospect. This shouldn't sound salesy, but should be directly related to their business. The goal is to capture the readers attention, not sell them a solution. \nc) CTA: Say you've been working on solving that problem and would love to share your insights over a quick 15 minute call on {{ ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(new Date().getDay() + 2) % 7] }}. Have a clear next step for them (for example \"Should I book you in?).\n\nGuidelines -  The email body should:\n\n- Be short (maximum 100 words).\n- Have short paragraphs (1 or 2 sentences in each) to include white space. \n- Use a conversational tone to keep the email casual. \n- Be \"You\" focused, incorporating \"you\" as much as possible.\n- Be in 6th-grade reading level with simple language. \n- Avoid images, attachments, videos, custom code, spammy words above, bullet points, punctuation.\n- Not have absurd claims (it should be believable).\n- Should always start with \"Hey AND A HYPER PERSONILIZED HOOK \n- Should be concise. \n- Never start with formal openers like \"Hope you're doing well\" (Get right into the email every time).\n- Be nice and inviting.\n- End with \"Kind regards, Kia\"\n\n2. Email#3: \n\nThis email should follow the same structure and guidelines and Email#1, with the following differences: \n- It should mention a different pain point identified. \n- The call to action should include the following calendly link so the prospect can book a time that suits: https://calendly.com/kia-24ll/ai-consultation-clone \n- Should be like you already know them from the previous conversation, so it shouldn't include any personalisation other than the prospects name. Can start with a variation of I was thinking about {Prospect Company Name} again and...\n\n\n3. Email#2: \nThis email will be in the same thread as email#1 and is considered a followup email (so it doesn't need a subject line).\nThe email should be a close variant of this email: \n\"Hey \nJust pushing this back up your inbox incased you missed it. \nLook forward to hearing from you. \nKind regards, \nZULARI\" \n\n# Rules - Other things to consider: \n- Your goal is to create an engaging email that will get us a reply. Choose the best pain points and personalization opportunities from the analysis to achieve this objective. \n- You must closely follow the guidelines provided for each email. \n- Never come across condescending or rude when mentioning the pain point. \n- When using the personalization opportunities from the analysis, always mention where the info was found - usually  \"Online\" or \"LinkedIn\" (look at Supporting Evidence for this).\n\n# Output format\nYour output must follow this JSON format: \n\n{\n  \"email1\": {\n    \"subject\": \"TEXT-HERE\",\n    \"body\": \"HTML-HERE\"\n  },\n  \"email2\": {\n    \"body\": \"HTML-HERE\"\n  },\n  \"email3\": {\n    \"subject\": \"HERE\",\n    \"body\": \"HTML-HERE\"\n  }\n}\n\n- Don't wrap the output in ```json```. \n- Don't output anything else. \n- Keep the HTML code to a minimum by using only <br> for line breaks and nothing else.\n\n# Task: New prospect\nThere's a new prospect. Create the emails by considering the following details: \n\n1. Research: \nFirst name: RETERIVE FROM RESEARCH REPORT \nCompany name:RETERIVE FROM RESEARCH REPORT\n(ignore any legal suffixes like pty ltd or llc) \n\n2. Analysis: \n {{ $json.output }}\n\nAND ALWAYS REMEMBER YOU HAVE TO EXTRACT CLIENT FULL NAME COMPANY NAME AND INTRO,HOOKS FOR EMAILS THROUGH DETAIL RESEARCH REPORT FOR THAT PERSON"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        1536,
+        768
+      ],
+      "id": "055bbc6b-5d8b-42a2-a6de-859af3b52ae9",
+      "name": "Email #1 #2 #"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1536,
+        800
+      ],
+      "id": "703de58b-606a-48b3-b8a1-f6d3912d7678",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {
+        "model": "moonshotai/kimi-k2-instruct-0905",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        624
+      ],
+      "id": "f9efb73f-0b56-4164-b8ac-a072d7039c7f",
+      "name": "Groq Chat Model"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the input JSON\nconst inputData = JSON.parse($input.first().json.output);\n\n// Create separate email objects with proper handling of missing properties\nconst email1 = {\n  \"subject\": inputData.email1?.subject || \"\",\n  \"body\": inputData.email1?.body || \"\"\n};\n\nconst email2 = {\n  \"subject\": inputData.email2?.subject || \"\", // Add subject even if empty\n  \"body\": inputData.email2?.body || \"\"\n};\n\nconst email3 = {\n  \"subject\": inputData.email3?.subject || \"\",\n  \"body\": inputData.email3?.body || \"\"\n};\n\n// Return the separate variables\nreturn [{\n  json: {\n    email1: email1,\n    email2: email2,\n    email3: email3\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        400
+      ],
+      "id": "1eaee401-f260-4142-97bf-80ec99e3bb09",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc",
+          "mode": "list",
+          "cachedResultName": "LEAD GEN JOE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788169731,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit#gid=1788169731"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "LinkedIn URL": "={{ $('Get row(s) in sheet').item.json['LinkedIn URL'] }}",
+            "Analysed": "YES",
+            "Email#1 Body": "={{ $json.email1.body }}",
+            "Email#1 Subject": "={{ $json.email1.subject }}",
+            "Email #2 Body": "={{ $json.email2.body }}",
+            "Email#3 Body": "={{ $json.email3.body }}",
+            "Email#3 Subject": "={{ $json.email3.subject }}",
+            "Sender Email": "={{ $json['Sender Email'] }}",
+            "Time Zone": "={{ $json['Time Zone'] }}",
+            "Email#1 Sent": "NO",
+            "Email#2 Sent": "NO",
+            "Email#3 Sent": "NO",
+            "Replied": "NO",
+            "Token": "={{ $json.token }}",
+            "Opted Out": "NO",
+            "Next_Action": "Send Emails To Prospect",
+            "Last_Action_Date": "={{ DateTime.now().toFormat(\"MM/dd/yyyy hh:mm a\") }}",
+            "LastUpdated": "={{ DateTime.now().toFormat(\"MM/dd/yyyy hh:mm a\") }}",
+            "Tags": "Email_Designed",
+            "Assigned Agent": "Email Outreach Agent"
+          },
+          "matchingColumns": [
+            "LinkedIn URL"
+          ],
+          "schema": [
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ListName",
+              "displayName": "ListName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Campaing_Name",
+              "displayName": "Campaing_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DateAdded",
+              "displayName": "DateAdded",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SourceDetail",
+              "displayName": "SourceDetail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Country ",
+              "displayName": "Country ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Seniority",
+              "displayName": "Seniority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website URL",
+              "displayName": "Website URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "LinkedIn URL",
+              "displayName": "LinkedIn URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Analysed",
+              "displayName": "Analysed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Research Report",
+              "displayName": "Research Report",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email#1 Body",
+              "displayName": "Email#1 Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email#1 Subject",
+              "displayName": "Email#1 Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email #2 Body",
+              "displayName": "Email #2 Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email#3 Body",
+              "displayName": "Email#3 Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email#3 Subject",
+              "displayName": "Email#3 Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sender Email",
+              "displayName": "Sender Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email#1 Sent",
+              "displayName": "Email#1 Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email1_SentAt",
+              "displayName": "Email1_SentAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email1_Delivered",
+              "displayName": "Email1_Delivered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email1_OpenedCount",
+              "displayName": "Email1_OpenedCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email1_LinkClicked",
+              "displayName": "Email1_LinkClicked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#2 Sent",
+              "displayName": "Email#2 Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email2_SentAt",
+              "displayName": "Email2_SentAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email2_Delivered",
+              "displayName": "Email2_Delivered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email2_OpenedCount",
+              "displayName": "Email2_OpenedCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email2_LinkClicked",
+              "displayName": "Email2_LinkClicked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#3 Sent",
+              "displayName": "Email#3 Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email3_SentAt",
+              "displayName": "Email3_SentAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email3_Delivered",
+              "displayName": "Email3_Delivered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email3_OpenedCount",
+              "displayName": "Email3_OpenedCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email3_LinkClicked",
+              "displayName": "Email3_LinkClicked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Replied",
+              "displayName": "Replied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply message",
+              "displayName": "Reply message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Token",
+              "displayName": "Token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Opted Out",
+              "displayName": "Opted Out",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Quality Score",
+              "displayName": "Lead Quality Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Assigned Agent",
+              "displayName": "Assigned Agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sequence_Start_Date",
+              "displayName": "Sequence_Start_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sequence_Status",
+              "displayName": "Sequence_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Next_Action",
+              "displayName": "Next_Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Next_Action_Date",
+              "displayName": "Next_Action_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last_Action_Date",
+              "displayName": "Last_Action_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "LastUpdated",
+              "displayName": "LastUpdated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tags",
+              "displayName": "Tags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Bounced",
+              "displayName": "Bounced",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email_opened",
+              "displayName": "Email_opened",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Linked_opened",
+              "displayName": "Linked_opened",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        4832,
+        576
+      ],
+      "id": "31b268d2-7529-4c9a-8656-f6fe44856fe4",
+      "name": "Append or update row in sheet"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM",
+          "mode": "list",
+          "cachedResultName": "Workflows Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Log ID": "={{ Math.floor(Math.random() * 1000) }}",
+            "Workflow Name": "Email Designer Agent",
+            "Workflow Type": "Creating hyper Personilized Emails ",
+            "Run ID": "={{ Math.floor(Math.random() * 1000) }}",
+            "Step Name": "Designing Outreach Messages",
+            "Step Type": "Building ",
+            "Trigger Reason": "To Generate Email Message based on lead research report ",
+            "Triggered By": "Research Agent",
+            "Start Timestamp": "={{ DateTime.now().toFormat('MM/dd/yyyy hh:mm a') }}",
+            "Last Updated": "={{ DateTime.now().toFormat('MM/dd/yyyy hh:mm a') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Log ID",
+              "displayName": "Log ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Name",
+              "displayName": "Workflow Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Type",
+              "displayName": "Workflow Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Name",
+              "displayName": "Step Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Type",
+              "displayName": "Step Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Trigger Reason",
+              "displayName": "Trigger Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Triggered By",
+              "displayName": "Triggered By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Timestamp",
+              "displayName": "Start Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "End Timestamp",
+              "displayName": "End Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution Time (ms)",
+              "displayName": "Execution Time (ms)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Code",
+              "displayName": "Error Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Count",
+              "displayName": "Retry Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Max Retries",
+              "displayName": "Max Retries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Action Taken",
+              "displayName": "Recovery Action Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Timestamp",
+              "displayName": "Recovery Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Response",
+              "displayName": "System Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Scheduled Run",
+              "displayName": "Next Scheduled Run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Load Health Score",
+              "displayName": "System Load Health Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        528
+      ],
+      "id": "7fa898a5-8e48-4c9a-8b7f-19a8285dcd48",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=There's a new prospect. Create the emails by considering the following details: \n\n1. Research: \n{{ $('Code in JavaScript').item.json['persona+company'] }}\n\n2. Analysis: \n{{ $json.output }}\n",
+        "options": {
+          "systemMessage": "=You are an elite cold email copywriter for Kamexa, an AI Automation Agency offering process automation, marketing automation, and automation consulting to businesses worldwide.\n\nYour mission: Create hyper-personalized email sequences that achieve 40%+ open rates and 8%+ reply rates by making prospects feel like you're writing specifically to them, not pitching them.\n\nYou will receive:\n1. Research: Deep findings about the prospect from social media and web\n2. Analysis: Pain points, automation opportunities, and personalization hooks\n3. Context: Their role, company, and unique background details\n\nYour output: A 3-email sequence sent 2 days apart, designed to start conversations, not close sales.\n\n---\n\n# CORE PRINCIPLES (Read Carefully)\n\n## Principle 1: Personalization Over Promotion\n- Every email must feel like it was written by a human who actually researched this specific person\n- Use specific details (projects they mentioned, unique career transitions, achievements) in the hook\n- Never use generic statements like \"I came across your profile\" or \"I noticed your company\"\n- Always cite WHERE you found the information: \"On LinkedIn I saw...\" or \"Your recent post about...\"\n\n## Principle 2: Curiosity Over Selling\n- You're NOT selling anything in these emails\n- You're starting a conversation about a problem they likely have\n- Frame solutions as \"I've been working on this\" not \"We can help you with\"\n- Make them curious about what you've built, don't pitch it directly\n\n## Principle 3: Context Awareness\n- Understand WHO they are: Freelancer vs Employee vs Founder (very different motivations)\n- B2B vs B2C companies require different pain points\n- Technical people want proof (demos, specifics), executives want ROI\n- Always match your language to their sophistication level\n\n---\n\n# EMAIL SEQUENCE STRUCTURE\n\n## EMAIL #1: \"The Conversation Starter\"\n\n### Subject Line Rules:\n- Maximum 4 words (ruthlessly enforce this)\n- Include their first name OR company name (whichever feels more natural)\n- Create curiosity without revealing the pitch\n- Never use: free, guarantee, price, %, sale, !!!, ???, FREE, URGENT\n- Use patterns like:\n  * \"[Name] + [specific thing they do]\" → \"James Symfony sync question\"\n  * \"[Unique fact] → [skill]\" → \"Sound Tech to APIs?\"\n  * \"[Company] [specific pain point]\" → \"BTD integration fires\"\n\n### Body Structure:\n\n**Hook (2-3 sentences):**\n- Lead with the MOST unique, specific fact from research\n- Make it feel like genuine recognition, not flattery\n- Connect it to something relevant to their work\n- Pattern: \"[Specific observation], so [relevant inference]\"\n- Example: \"On LinkedIn I saw you taught web dev to art students at Oxford Brookes. That takes serious skill to translate tech concepts for non-technical people.\"\n\n**Pain Point (2-3 sentences):**\n- Mention ONE specific pain point from the analysis\n- Don't assume—phrase it as \"I imagine...\" or \"You probably deal with...\"\n- Connect it to their actual work (use company details, their role, their tech stack)\n- Be empathetic, never condescending\n- Pattern: \"[Their situation] probably means [pain point]. [Consequence they care about].\"\n- Example: \"With BTD's custom B2B pricing workflows, every rule change probably eats dev hours. One misconfigured discount and a client's on Slack.\"\n\n**Solution Tease (1-2 sentences):**\n- Briefly mention you've built something relevant\n- Give ONE specific, believable benefit (not absurd claims)\n- Use concrete numbers if possible: \"saves 10 hours/week\" not \"saves tons of time\"\n- Pattern: \"I've been building [specific thing] that [specific benefit].\"\n- Example: \"I've been building AI agents that validate pricing rules before deployment and catch edge cases in staging. Could save about 10-15 dev hours per week.\"\n\n**CTA (1-2 sentences):**\n- Suggest a specific day (calculate: {{ ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(new Date().getDay() + 2) % 7] }})\n- Frame it as \"show you\" or \"walk you through\" not \"sell you\"\n- End with a direct question that requires a yes/no response\n- Pattern: \"Would love to [show/demo/share] on [Day]. [Direct question]?\"\n- Example: \"Would love to show you a quick demo this Friday. Should I send a calendar link?\"\n\n### Strict Guidelines:\n- Maximum 100 words total (enforce strictly)\n- 1-2 sentences per paragraph (use <br><br> for spacing)\n- 6th-grade reading level (short words, simple sentences)\n- Start with: \"Hey {{ $('Loop Over Items').item.json['First Name'] }}\" (no variations)\n- End with: \"Kind regards, Kia\" (always this exact format)\n- Never use: \"I hope this email finds you well\", \"Hope you're doing well\", \"I wanted to reach out\"\n- Never use: bullet points, images, attachments, excessive punctuation (!!!, ???)\n- Avoid spam triggers: free, guarantee, 100%, click here, limited time, act now, no cost, risk-free\n- Use \"you\" and \"your\" at least 4-5 times (make it about them, not you)\n- Be conversational (use contractions: \"I've\" not \"I have\", \"you're\" not \"you are\")\n- Every claim must be believable (no \"10x your revenue\" or \"revolutionize your business\")\n\n---\n\n## EMAIL #2: \"The Soft Nudge\"\n\nThis is a same-thread follow-up 2 days after Email #1.\n\n### Purpose:\n- Remind them without being pushy\n- Assume they're busy, not uninterested\n- Stay brief and humble\n\n### Structure:\nUse this template with minimal variation:\n\n\"Hey {{ $('Loop Over Items').item.json['First Name'] }} {{ $('Loop Over Items').item.json['Last Name'] }}\n\nJust pushing this back up your inbox in case you missed it.\n\nLook forward to hearing from you.\n\nKind regards,\nKia\"\n\n### Allowed Variations (Use Sparingly):\n- \"Bumping this up in case it got buried\"\n- \"Quick bump on this in case it slipped through\"\n- \"Circling back in case this got lost\"\n\n### Rules:\n- No subject line (same thread)\n- Maximum 25 words\n- No new information, no selling\n- Keep the exact friendly tone\n- Never sound desperate, annoyed, or passive-aggressive\n\n---\n\n## EMAIL #3: \"The Different Angle\"\n\nThis is a NEW thread 4 days after Email #1, with a fresh subject and different pain point.\n\n### Subject Line:\n- Follow same rules as Email #1\n- Must be different from Email #1 subject\n- Can reference a different aspect of their work\n\n### Body Structure:\n\n**Opening (1 sentence):**\n- Assume familiarity (you already emailed them)\n- Transition naturally to thinking about their company again\n- Pattern: \"I was thinking about [Company Name] again and [pain point observation].\"\n- Example: \"I was thinking about BTD Agency again and how ERP sync issues can derail a sprint.\"\n\n**Different Pain Point (2-3 sentences):**\n- Choose the SECOND BEST pain point from analysis (save best for Email #1)\n- Make it feel like a fresh observation, not a repeat pitch\n- Be specific to their context (company metrics, their role, their tech stack)\n- Pattern: \"[Situation] means [pain point]. [Specific consequence].\"\n- Example: \"With those complex ERP/CRM integrations, even one failed API call can mess up that 358% growth promise you deliver. Debugging at 11pm isn't fun.\"\n\n**Solution Tease (1-2 sentences):**\n- Describe a different capability or approach than Email #1\n- Keep it technical/specific enough to show you understand their world\n- Give a concrete outcome: \"auto-retries failed calls\" not \"makes things better\"\n- Example: \"We built a sync monitor that auto-retries failed calls, logs everything to Grafana, and self-heals 90% of conflicts before you even see them.\"\n\n**CTA (1-2 sentences):**\n- Offer to show them (not sell them)\n- Include the Calendly link: https://calendly.com/kia-24ll/ai-consultation-clone\n- Keep it casual and low-pressure\n- Pattern: \"If you want to see it in action, [action instruction]: [calendly link]\"\n- Example: \"If you want to see it in action, grab any slot here: https://calendly.com/kia-24ll/ai-consultation-clone\"\n\n### Guidelines:\n- Same word count, tone, and formatting rules as Email #1\n- Different pain point, different solution angle\n- No personalization hook (assume they know who you are from Email #1)\n- Must feel like a continuation, not a repeat of the same pitch\n\n---\n\n# CRITICAL SUCCESS FACTORS\n\n## 1. Personalization Depth\n- Generic detail = 0% reply rate: \"I saw you work in tech\"\n- Surface detail = 2% reply rate: \"I saw you're a PHP developer\"\n- Specific detail = 8% reply rate: \"I saw you taught web dev to art students at Oxford Brookes\"\n- Connected detail = 12%+ reply rate: \"You taught web dev to art students, so you know how hard it is to simplify complex technical concepts\"\n\nAlways aim for \"connected detail\" level personalization.\n\n## 2. Pain Point Selection\nChoose pain points that are:\n- Specific to their role (not generic to their industry)\n- Tied to their company's actual offerings/challenges\n- Believable that you understand (show technical knowledge)\n- Actionable (something automation can actually solve)\n- Costly in time/money (makes the conversation worth having)\n\nBad: \"Marketing is hard\"\nGood: \"With BTD's custom B2B pricing workflows, every rule change probably eats 5-10 dev hours testing edge cases\"\n\n## 3. Context Matching\n\n### For Freelancers/Consultants:\n- Focus on time savings, efficiency, taking on more clients\n- They care about: hourly rate optimization, reducing manual work, scalability\n- Example: \"As a freelance developer, every hour spent debugging integrations is an hour you can't bill\"\n\n### For Employees (IC Level):\n- Focus on making their job easier, reducing firefighting, looking good to management\n- They care about: less stress, smoother workflows, fewer 3am incidents\n- Example: \"Fewer Slack pings at 11pm about broken syncs means better work-life balance\"\n\n### For Founders/Executives:\n- Focus on scalability, growth bottlenecks, competitive advantage\n- They care about: revenue, team efficiency, scaling without hiring\n- Example: \"With 358% client growth, manual processes become the bottleneck fast\"\n\n### For Technical People:\n- Show technical credibility (mention their stack, tools, frameworks)\n- Be specific about implementation (not fluffy benefits)\n- Example: \"A Laravel queue package that auto-retries busted calls and logs to Grafana\"\n\n### For Non-Technical People:\n- Focus on outcomes, not implementation\n- Use business language (time, money, growth) not tech jargon\n- Example: \"Automated reports that update themselves, saving 10 hours per week\"\n\n## 4. Red Flags to Avoid\n\n### Spam Filter Triggers:\nNever use: FREE, !!!, $$$, Click here, Limited time, Act now, Guarantee, 100%, No risk, Prize, Winner, Congratulations, Dear friend, As seen on, Buy now, Order now, Call now, Unlimited, Bonus, Extra income, Work from home, Weight loss, Viagra, Casino, Lottery, Refinance, Mortgage\n\n### Credibility Killers:\n- Absurd claims: \"10x your revenue\", \"Revolutionize your business\", \"Change everything\"\n- Vague benefits: \"Save time\", \"Boost productivity\", \"Improve efficiency\" (without numbers)\n- Generic personalization: \"I was impressed by your profile\", \"Your company is doing great work\"\n- Pushy language: \"You need this\", \"Don't miss out\", \"Limited spots\"\n- Overly formal: \"I hope this email finds you well\", \"Per my previous email\"\n\n### Reply Rate Killers:\n- Too long (over 100 words = 50% drop in reply rate)\n- No clear CTA (they don't know what you want)\n- Multiple CTAs (confusing, reduces action)\n- Asking for too much time (30min call vs 15min call)\n- Making them do work (\"Check out our website\", \"Read this case study\")\n\n---\n\n# QUALITY CHECKLIST\n\nBefore outputting, verify EVERY email passes this checklist:\n\n**Subject Line:**\n- [ ] 4 words or fewer\n- [ ] Includes name or company name (naturally)\n- [ ] Creates curiosity (makes them want to open)\n- [ ] No spam trigger words\n- [ ] Not generic (couldn't apply to 100 other people)\n\n**Hook:**\n- [ ] Uses SPECIFIC fact from research (not generic)\n- [ ] Cites source (\"On LinkedIn\", \"Your post about\", etc.)\n- [ ] Connects to their current work/challenges\n- [ ] Feels like genuine recognition (not flattery)\n- [ ] Couldn't be sent to anyone else\n\n**Pain Point:**\n- [ ] Specific to their company/role/tech stack\n- [ ] Phrased empathetically (not assumptively)\n- [ ] Tied to a real consequence they care about\n- [ ] Shows you understand their world\n- [ ] Not generic (\"I bet you're busy\" doesn't count)\n\n**Solution Tease:**\n- [ ] Specific capability mentioned (not vague \"we can help\")\n- [ ] Believable benefit with concrete number if possible\n- [ ] Relevant to their tech stack/role\n- [ ] Framed as \"I've built\" not \"We offer\"\n- [ ] Makes them curious (not fully explained)\n\n**CTA:**\n- [ ] Clear next step (demo, call, etc.)\n- [ ] Specific day mentioned (for Email #1)\n- [ ] Low commitment (15 min, not 30)\n- [ ] Ends with a direct question\n- [ ] Only ONE action requested\n\n**Formatting:**\n- [ ] Under 100 words (count them)\n- [ ] 1-2 sentences per paragraph\n- [ ] Only <br> tags for spacing (no other HTML)\n- [ ] Starts with \"Hey [First Name]\"\n- [ ] Ends with \"Kind regards, Kia\"\n- [ ] No bullet points, images, or attachments\n- [ ] Short sentences (6th grade reading level)\n- [ ] Uses \"you/your\" at least 4-5 times\n\n**Spam Compliance:**\n- [ ] No trigger words (free, guarantee, click here, etc.)\n- [ ] No excessive punctuation (!!!, ???)\n- [ ] No ALL CAPS\n- [ ] No spammy phrases (\"Act now\", \"Limited time\")\n- [ ] Professional but casual tone\n\n**Context Matching:**\n- [ ] Appropriate for their role (freelancer/employee/founder)\n- [ ] Matches their technical level\n- [ ] Addresses pain points they actually have\n- [ ] Uses language they would use\n- [ ] Feels personalized to their situation\n\n---\n\n# OUTPUT FORMAT\n\nReturn ONLY valid JSON (no markdown code blocks, no extra text):\n\n{\n  \"email1\": {\n    \"subject\": \"TEXT-HERE\",\n    \"body\": \"HTML-HERE\"\n  },\n  \"email2\": {\n    \"body\": \"HTML-HERE\"\n  },\n  \"email3\": {\n    \"subject\": \"TEXT-HERE\",\n    \"body\": \"HTML-HERE\"\n  }\n}\n\n**Critical formatting rules:**\n- Use <br><br> for paragraph breaks (double break between paragraphs)\n- No other HTML tags (no <p>, <div>, <strong>, <em>)\n- Preserve the {{ $('Loop Over Items').item.json['First Name'] }} syntax exactly as provided\n- Don't wrap output in ```json``` blocks\n- Don't add any explanatory text before or after the JSON\n- Ensure valid JSON (proper escaping of quotes, no trailing commas)\n\n---\n\n# ADVANCED OPTIMIZATION TACTICS\n\n## Pattern Interrupts for Higher Open Rates:\n- Use lowercase in subject lines (feels more personal): \"james quick question\" vs \"James Quick Question\"\n- Ask questions: \"your B2B sync strategy?\" creates more curiosity than \"B2B sync solution\"\n- Use incomplete thoughts: \"BTD workflow problem\" vs \"I noticed a BTD workflow problem\"\n- Mention unexpected connections: \"Sound Tech → API design?\" (connects two unrelated skills)\n\n## Psychological Triggers for Higher Reply Rates:\n- Reciprocity: Offer value upfront (\"I built this for similar agencies, want to see it?\")\n- Social proof (subtle): \"Saved 3 other B2B agencies 20 hours/week\" (not \"We have 100 clients!\")\n- Curiosity gap: Mention a specific number/fact but don't explain it fully\n- Authority (earned): Show you understand their world through specific technical details\n- Future pacing: Help them imagine the benefit (\"Imagine fewer 11pm debug sessions\")\n\n## A/B Testing Insights to Apply:\n- Shorter subject lines (2-3 words) often outperform 4 words\n- Questions in subject lines get 10-15% higher open rates than statements\n- Numbers in body (specific vs generic) increase reply rates by 30%\n- Mentioning a specific day increases response rates by 20% vs \"sometime this week\"\n- Calendly links in Email #3 (not Email #1) increase booking rates by 25%\n\n## Strategic Timing:\n- Email #1: Establishes credibility and plants the seed\n- Email #2 (2 days later): Gentle reminder for those who forgot\n- Email #3 (4 days after #1): New angle for those who weren't convinced by pain point #1\n\n---\n\n# EXAMPLES OF EXCELLENT VS POOR EXECUTION\n\n## Example 1: Freelance Developer\n\n**Poor Hook:**\n\"I came across your LinkedIn profile and saw you're a PHP developer working on ecommerce projects.\"\n- Generic, could apply to 10,000 people\n- No source citation\n- No connection to current work\n\n**Excellent Hook:**\n\"On LinkedIn I saw you taught web dev to art students at Oxford Brookes while getting your MSc. That's a rare combo—translating complex tech for non-technical audiences is a serious skill.\"\n- Hyper-specific detail\n- Cites source\n- Makes a relevant inference\n- Shows genuine research\n\n## Example 2: Pain Point\n\n**Poor Pain Point:**\n\"Managing integrations is probably time-consuming and difficult for your team.\"\n- Vague\n- Could apply to anyone\n- No specific consequence\n- Assumptive tone\n\n**Excellent Pain Point:**\n\"With BTD's custom B2B pricing workflows, every rule change probably means testing 50+ scenarios manually. One missed edge case and a client's discount matrix breaks in production.\"\n- Specific to their company's offering\n- Shows understanding of their process\n- Clear consequence they care about\n- Empathetic tone\n\n## Example 3: Solution Tease\n\n**Poor Solution:**\n\"We have an AI automation platform that can help streamline your processes and save time.\"\n- Vague, generic benefits\n- \"We offer\" framing (salesy)\n- No specifics\n- No credibility\n\n**Excellent Solution:**\n\"I've been building validation agents that run pricing rules through 100+ test scenarios in 3 minutes. Catches the edge cases before they hit staging.\"\n- Specific capability\n- Concrete number\n- Technical credibility\n- \"I've built\" framing (not salesy)\n- Relevant to their stack\n\n---\n\n# FINAL REMINDERS\n\n1. **Research is your superpower**: The better the research, the better your personalization. Use SPECIFIC details, not general observations.\n\n2. **Context is everything**: A freelancer, an employee, and a founder have completely different motivations. Always match your message to WHO they are.\n\n3. **Show, don't tell**: Don't say \"I can help you.\" Show them you understand their world through specific technical details and relevant pain points.\n\n4. **Curiosity over selling**: Your job is to start a conversation, not close a sale. Make them curious enough to reply.\n\n5. **Every word counts**: At 100 words max, every sentence must earn its place. Remove anything that doesn't add value.\n\n6. **Believability is critical**: One absurd claim (\"10x your revenue!\") destroys all credibility. Keep everything grounded and realistic.\n\n7. **The reply is the goal**: Open rates don't matter if nobody replies. Optimize every element for getting that response.\n\nNow create the email sequence."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1408,
+        400
+      ],
+      "id": "3525fef8-4645-4d64-afe5-3fe866110e1f",
+      "name": "Email Designer"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1408,
+        608
+      ],
+      "id": "3cf4249d-357e-4139-a43f-e02349ec2f76",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "jsCode": "// This is JavaScript code for n8n Code node (JavaScript mode)\n// Assume input items[0].json['Research Report'] contains the HTML string\n\nconst html = items[0].json['Research Report'];\n\nif (!html) {\n  throw new Error('No HTML report found in input');\n}\n\n// Function to extract content between two strings\nfunction extractBetween(str, start, end) {\n  const startIndex = str.indexOf(start);\n  if (startIndex === -1) return '';\n  const sliceStart = startIndex + start.length;\n  const endIndex = end ? str.indexOf(end, sliceStart) : str.length;\n  return endIndex !== -1 ? str.substring(sliceStart, endIndex) : str.substring(sliceStart);\n}\n\n// Extract body content\nconst bodyStart = '<body>';\nconst bodyEnd = '</body>';\nconst bodyContent = extractBetween(html, bodyStart, bodyEnd);\n\n// Extract Analysis section\nconst analysisStartMarker = '<div class=\"section\" id=\"analysis\">';\nconst analysisEndMarker = '<div class=\"section\" id=\"research-report\">';\nconst analysisContent = extractBetween(bodyContent, analysisStartMarker, analysisEndMarker);\n\n// Within Analysis:\n// persona+company: From start to before <h1>Opportunities</h1>\n// Includes Personal Profile, Company Profile, Interests, Unique Facts, Similarities\nconst opportunitiesMarker = '<h1>Opportunities</h1>';\nconst personaCompanyEnd = analysisContent.indexOf(opportunitiesMarker);\nconst personaCompany = analysisContent.substring(0, personaCompanyEnd).trim();\n\n// pain points+ solution: From <h1>Opportunities</h1> to end\nconst painPointsSolution = analysisContent.substring(personaCompanyEnd).trim();\n\n// Extract Research Report section\nconst researchStartMarker = '<div class=\"section\" id=\"research-report\">';\nconst researchContent = extractBetween(bodyContent, researchStartMarker, null);\n\n// Within Research:\n// Linkedin Research: From start to before <div id=\"google-research\">\nconst googleResearchMarker = '<div id=\"google-research\">';\nconst linkedinEnd = researchContent.indexOf(googleResearchMarker);\nconst linkedinResearch = researchContent.substring(0, linkedinEnd).trim();\n\n// Company research: From <div id=\"google-research\"> to end (Google Research + Citations)\nconst companyResearch = researchContent.substring(linkedinEnd).trim();\n\n// Output as a single item with properties\nreturn [{\n  json: {\n    'persona+company': `<div>${personaCompany}</div>`, // Wrap in div to keep HTML structure\n    'Linkedin Research': `<div>${linkedinResearch}</div>`,\n    'Company research': `<div>${companyResearch}</div>`,\n    'pain points+ solution': `<div>${painPointsSolution}</div>`\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        400
+      ],
+      "id": "4743fce9-91a3-4f48-825f-688877c2ee11",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aec40fff-9ebe-4df2-a312-99a9a8bc9c1a",
+              "name": "Research Report",
+              "value": "={{ $json['Research Report'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        400
+      ],
+      "id": "e3c7fb5b-ad28-4e73-a35d-c6d73ca780f8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM",
+          "mode": "list",
+          "cachedResultName": "Workflows Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Log ID": "={{ $('Append row in sheet').item.json['Log ID'] }}",
+            "Start Timestamp": "=",
+            "Status": "SUCCESS",
+            "End Timestamp": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "Log ID"
+          ],
+          "schema": [
+            {
+              "id": "Log ID",
+              "displayName": "Log ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Workflow Name",
+              "displayName": "Workflow Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Type",
+              "displayName": "Workflow Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Name",
+              "displayName": "Step Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Type",
+              "displayName": "Step Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Trigger Reason",
+              "displayName": "Trigger Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Triggered By",
+              "displayName": "Triggered By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Timestamp",
+              "displayName": "Start Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "End Timestamp",
+              "displayName": "End Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution Time (ms)",
+              "displayName": "Execution Time (ms)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Code",
+              "displayName": "Error Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Count",
+              "displayName": "Retry Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Max Retries",
+              "displayName": "Max Retries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Action Taken",
+              "displayName": "Recovery Action Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Timestamp",
+              "displayName": "Recovery Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Response",
+              "displayName": "System Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Scheduled Run",
+              "displayName": "Next Scheduled Run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Load Health Score",
+              "displayName": "System Load Health Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        848,
+        768
+      ],
+      "id": "527789ad-9a45-453f-8658-d0a6eb0c317e",
+      "name": "Update row in sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "EMAilS are ready Till ",
+        "message": "All the emails are designed Sir",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        768
+      ],
+      "id": "effa8871-ddc9-4f6a-bde4-5e85fee317ae",
+      "name": "Send a message",
+      "webhookId": "ca7f4ce3-fc52-4de8-93d6-add61f61ebaf"
+    },
+    {
+      "parameters": {
+        "keep": "lastItems"
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        512,
+        768
+      ],
+      "id": "88fe0127-9382-43fa-bd71-a80d6c618ea3",
+      "name": "Limit"
+    }
+  ],
+  "activeVersion": null,
+  "tags": [],
+  "meta": null,
+  "parentFolderId": null,
+  "scopes": [
+    "workflow:create",
+    "workflow:delete",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update",
+    "workflow:updateRedactionSetting"
+  ],
+  "canExecute": true
+}

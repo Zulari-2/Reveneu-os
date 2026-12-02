@@ -1,0 +1,2289 @@
+{
+  "id": "bcBePPvedN9pR65L",
+  "name": "Lead Research",
+  "active": false,
+  "isArchived": false,
+  "versionId": "606b9bbe-ff8d-4106-b052-ef5dbf116b07",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "createdAt": "2026-12-02T10:35:02.453Z",
+  "updatedAt": "2026-12-02T10:53:22.588Z",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "connections": {
+    "Scrape Profiles + Posts - Relevance AI": {
+      "main": [
+        [
+          {
+            "node": "Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Experiences": {
+      "main": [
+        [
+          {
+            "node": "Education",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Education": {
+      "main": [
+        [
+          {
+            "node": "Web Research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Posts": {
+      "main": [
+        [
+          {
+            "node": "Experiences",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Citations": {
+      "main": [
+        [
+          {
+            "node": "TrustPilot Reviews (1-3 Stars)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Report": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Person + Company Profile1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Person + Company Profile1": {
+      "main": [
+        [
+          {
+            "node": "Pain Points + Solutions1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pain Points + Solutions1": {
+      "main": [
+        [
+          {
+            "node": "Create HTML Report2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Pain Points + Solutions1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Similarities1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HTML Report2": {
+      "main": [
+        [
+          {
+            "node": "Email Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scrape Profiles + Posts - Relevance AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Web Research Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Web Research",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Web Research",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Web Research": {
+      "main": [
+        [
+          {
+            "node": "Citations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TrustPilot Reviews (1-3 Stars)1": {
+      "main": [
+        [
+          {
+            "node": "Reviews1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reviews1": {
+      "main": [
+        [
+          {
+            "node": "Person + Company Profile1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store1": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "company_information",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "company_information": {
+      "ai_tool": [
+        [
+          {
+            "node": "Pain Points + Solutions1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings HuggingFace Inference": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hugging Face Inference Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "company_information",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Web Research",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Person + Company Profile1",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Pain Points + Solutions1",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "ICP identifier",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "Pain Points + Solutions1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api-d7b62b.stack.tryrelevance.com/latest/studios/50fe8029-f703-468c-9f02-61669fbc060e/trigger_webhook?project=01b139a8-af3a-4783-a4a1-6c520e5773ee",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "01b139a8-af3a-4783-a4a1-6c520e5773ee:sk-ODBjOTAyMGUtOTY1MS00OWNhLThkNGQtNDU5NjE4YTViOTk3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n\"linkedin_url\":\"{{ $json['LinkedIn URL'] }}\",\n\"last_x_days\":30\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3168,
+        160
+      ],
+      "id": "94057b66-b6a9-4941-866a-30265ce0518d",
+      "name": "Scrape Profiles + Posts - Relevance AI",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.perplexity.ai/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"sonar-pro\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a researcher in a business development team. Your job is to find as much research as you can about the prospect company. You must ensure your research is for the correct company and is highly accurate. Your research must always include what the prospect company does.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Find as much info as you can about {{ $('Scrape Profiles + Posts - Relevance AI').last().json.linkedin_profile_details_data.company }} }} This is their website URL: {{ $('Scrape Profiles + Posts - Relevance AI').last().json.linkedin_profile_details_data.company_website }}\"\n    }\n  ]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3024,
+        624
+      ],
+      "id": "10ae91bc-f4f4-42fc-8962-c4fe5de33dcc",
+      "name": "Research Company - Perplexity",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "# Research Prospect\n- LinkedIn \n- Online \n- TrustPilot Reviews\n",
+        "height": 360,
+        "width": 3076
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -4336,
+        48
+      ],
+      "typeVersion": 1,
+      "id": "7437d0c7-ef38-4a31-b206-8d1f57cfd62f",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "jsCode": "// N8N Code Node - Generate HTML Table from LinkedIn Experience\n// Handles array-wrapped input structure\n\ntry {\n  // Get all input items\n  const items = $input.all();\n  \n  // Initialize results array\n  const results = [];\n  \n  // Process each input item\n  for (const item of items) {\n    try {\n      // Get the JSON data from the item\n      let input = item.json;\n      \n      // If input is an array, get the first element\n      if (Array.isArray(input)) {\n        input = input[0];\n      }\n      \n      // Now access the linkedin_profile_details_data\n      const profileData = input.linkedin_profile_details_data || input;\n      \n      // Get experiences array\n      let experiences = profileData.experiences || [];\n      \n      // Ensure experiences is an array\n      if (!Array.isArray(experiences)) {\n        experiences = [];\n      }\n      \n      // Build the HTML table rows\n      let htmlRows = '';\n      \n      if (experiences.length === 0) {\n        htmlRows = `<tr>\n          <td colspan=\"4\" style=\"text-align:center; padding:20px; color:#666;\">\n            No experience records found\n          </td>\n        </tr>`;\n      } else {\n        experiences.forEach((exp, index) => {\n          // Extract experience data with fallbacks\n          const company = exp.company || 'N/A';\n          const title = exp.title || 'N/A';\n          const dateRange = exp.date_range || 'N/A';\n          const location = exp.location || 'N/A';\n          const duration = exp.duration || '';\n          const isCurrent = exp.is_current || false;\n          const description = exp.description || '';\n          \n          // Escape HTML to prevent injection (simple version)\n          const safeCompany = String(company).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeTitle = String(title).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeDateRange = String(dateRange).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeLocation = String(location).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeDuration = String(duration).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          \n          // Add current badge if applicable\n          const currentBadge = isCurrent ? ' <span style=\"background:#10b981; color:white; padding:2px 8px; border-radius:4px; font-size:11px;\">Current</span>' : '';\n          \n          htmlRows += `<tr style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 12px; vertical-align: top;\">\n              <strong>${safeCompany}</strong>${currentBadge}\n            </td>\n            <td style=\"padding: 12px; vertical-align: top;\">\n              <strong style=\"color: #0a66c2;\">${safeTitle}</strong>\n            </td>\n            <td style=\"padding: 12px; vertical-align: top;\">\n              <div>${safeDateRange}</div>\n              ${safeDuration ? `<small style=\"color:#666;\">${safeDuration}</small>` : ''}\n            </td>\n            <td style=\"padding: 12px; vertical-align: top;\">\n              ${safeLocation}\n            </td>\n          </tr>`;\n        });\n      }\n      \n      // Create complete HTML table\n      const completeTable = `\n        <table style=\"width:100%; border-collapse: collapse; border: 1px solid #ddd; background: #fff; font-family: Arial, sans-serif;\">\n          <thead>\n            <tr style=\"background-color: #0a66c2; color: white;\">\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 25%;\">Company</th>\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 30%;\">Title</th>\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 20%;\">Date Range</th>\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 25%;\">Location</th>\n            </tr>\n          </thead>\n          <tbody>\n            ${htmlRows}\n          </tbody>\n        </table>\n      `;\n      \n      // Create detailed version with descriptions\n      let detailedHTML = '<div style=\"max-width: 800px; margin: 0 auto; font-family: Arial, sans-serif;\">';\n      \n      if (experiences.length > 0) {\n        experiences.forEach((exp, index) => {\n          const company = exp.company || 'N/A';\n          const title = exp.title || 'N/A';\n          const dateRange = exp.date_range || 'N/A';\n          const location = exp.location || 'N/A';\n          const duration = exp.duration || '';\n          const isCurrent = exp.is_current || false;\n          const description = exp.description || '';\n          \n          const safeCompany = String(company).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeTitle = String(title).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeDateRange = String(dateRange).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeLocation = String(location).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeDuration = String(duration).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeDescription = String(description).replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\\n/g, '<br>');\n          \n          const currentBadge = isCurrent ? ' <span style=\"background:#10b981; color:white; padding:3px 10px; border-radius:4px; font-size:12px;\">Current</span>' : '';\n          \n          detailedHTML += `\n            <div style=\"border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\n              <div style=\"margin-bottom: 10px;\">\n                <strong style=\"font-size: 18px; color: #0a66c2;\">${safeTitle}</strong>${currentBadge}\n              </div>\n              <div style=\"margin-bottom: 8px; font-size: 15px;\">\n                <strong>${safeCompany}</strong>\n              </div>\n              <div style=\"font-size: 13px; color: #666; margin-bottom: 8px;\">\n                📅 ${safeDateRange}${safeDuration ? ` • ${safeDuration}` : ''}\n              </div>\n              <div style=\"font-size: 13px; color: #666; margin-bottom: 15px;\">\n                📍 ${safeLocation}\n              </div>\n              ${safeDescription ? `\n                <div style=\"font-size: 14px; line-height: 1.6; padding-top: 15px; border-top: 1px solid #eee; color: #333;\">\n                  ${safeDescription}\n                </div>\n              ` : ''}\n            </div>\n          `;\n        });\n      } else {\n        detailedHTML += '<div style=\"padding:20px; text-align:center; color:#666;\">No experience records found</div>';\n      }\n      \n      detailedHTML += '</div>';\n      \n      // Get profile info for reference\n      const fullName = profileData.full_name || '';\n      const linkedinUrl = input.linkedin_url || profileData.linkedin_url || '';\n      \n      // Return the result\n      results.push({\n        json: {\n          experiencesTable: htmlRows,\n          experiencesTableComplete: completeTable,\n          experiencesDetailed: detailedHTML,\n          total_experiences: experiences.length,\n          full_name: fullName,\n          linkedin_url: linkedinUrl,\n          generated_at: new Date().toISOString()\n        }\n      });\n      \n    } catch (itemError) {\n      results.push({\n        json: {\n          experiencesTable: `<tr><td colspan=\"4\" style=\"padding:20px; background:#fee; text-align:center;\"><strong>Error:</strong> ${itemError.message}</td></tr>`,\n          experiencesTableComplete: `<div style=\"padding:20px; background:#fee; border:1px solid #c00;\"><strong>Error:</strong> ${itemError.message}</div>`,\n          experiencesDetailed: `<div style=\"padding:20px; background:#fee; border:1px solid #c00;\"><strong>Error:</strong> ${itemError.message}</div>`,\n          error: true,\n          error_message: itemError.message,\n          total_experiences: 0\n        }\n      });\n    }\n  }\n  \n  return results;\n  \n} catch (error) {\n  return [{\n    json: {\n      experiencesTable: `<tr><td colspan=\"4\" style=\"padding:20px; background:#fee; text-align:center;\"><strong>Error:</strong> ${error.message}</td></tr>`,\n      experiencesTableComplete: `<div style=\"padding:20px; background:#fee; border:1px solid #c00;\"><strong>Error:</strong> ${error.message}<br><pre>${error.stack}</pre></div>`,\n      experiencesDetailed: `<div style=\"padding:20px; background:#fee; border:1px solid #c00;\"><strong>Error:</strong> ${error.message}<br><pre>${error.stack}</pre></div>`,\n      error: true,\n      error_message: error.message,\n      error_stack: error.stack,\n      total_experiences: 0\n    }\n  }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2592,
+        160
+      ],
+      "id": "d33e16e3-af50-41b8-b544-3753edad5d99",
+      "name": "Experiences"
+    },
+    {
+      "parameters": {
+        "jsCode": "// N8N Code Node - Generate HTML Table from LinkedIn Education\n// Handles array-wrapped input structure\n\ntry {\n  // Get all input items\n  const items = $input.all();\n  \n  // Initialize results array\n  const results = [];\n  \n  // Process each input item\n  for (const item of items) {\n    try {\n      // Get the JSON data from the item\n      let input = item.json;\n      \n      // If input is an array, get the first element\n      if (Array.isArray(input)) {\n        input = input[0];\n      }\n      \n      // Now access the linkedin_profile_details_data\n      const profileData = input.linkedin_profile_details_data || input;\n      \n      // Get educations array\n      let educations = profileData.educations || [];\n      \n      // Ensure educations is an array\n      if (!Array.isArray(educations)) {\n        educations = [];\n      }\n      \n      // Build the HTML table rows\n      let htmlRows = '';\n      \n      if (educations.length === 0) {\n        htmlRows = `<tr>\n          <td colspan=\"4\" style=\"text-align:center; padding:20px; color:#666;\">\n            No education records found\n          </td>\n        </tr>`;\n      } else {\n        educations.forEach((edu, index) => {\n          // Extract education data with fallbacks\n          const school = edu.school || 'N/A';\n          const degree = edu.degree || 'N/A';\n          const fieldOfStudy = edu.field_of_study || '';\n          const dateRange = edu.date_range || `${edu.start_year || ''} - ${edu.end_year || ''}`.trim() || 'N/A';\n          const activities = edu.activities || '';\n          \n          // Escape HTML\n          const safeSchool = String(school).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeDegree = String(degree).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeField = String(fieldOfStudy).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeDateRange = String(dateRange).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          const safeActivities = String(activities).replace(/</g, '&lt;').replace(/>/g, '&gt;');\n          \n          // Combine degree and field of study\n          const degreeInfo = safeField ? `${safeDegree}<br><small style=\"color:#666;\">${safeField}</small>` : safeDegree;\n          \n          htmlRows += `<tr style=\"border-bottom: 1px solid #eee;\">\n            <td style=\"padding: 12px; vertical-align: top;\">\n              <strong>${safeSchool}</strong>\n            </td>\n            <td style=\"padding: 12px; vertical-align: top;\">\n              ${degreeInfo}\n            </td>\n            <td style=\"padding: 12px; vertical-align: top;\">\n              ${safeDateRange}\n            </td>\n            <td style=\"padding: 12px; vertical-align: top; font-size: 13px; color: #666;\">\n              ${safeActivities || '-'}\n            </td>\n          </tr>`;\n        });\n      }\n      \n      // Create complete HTML table\n      const completeTable = `\n        <table style=\"width:100%; border-collapse: collapse; border: 1px solid #ddd; background: #fff; font-family: Arial, sans-serif;\">\n          <thead>\n            <tr style=\"background-color: #0a66c2; color: white;\">\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 30%;\">School</th>\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 30%;\">Degree / Field</th>\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 20%;\">Date Range</th>\n              <th style=\"padding: 12px; text-align: left; border-bottom: 2px solid #ddd; width: 20%;\">Activities</th>\n            </tr>\n          </thead>\n          <tbody>\n            ${htmlRows}\n          </tbody>\n        </table>\n      `;\n      \n      // Get profile info for reference\n      const fullName = profileData.full_name || '';\n      const linkedinUrl = input.linkedin_url || profileData.linkedin_url || '';\n      \n      // Return the result\n      results.push({\n        json: {\n          educationTable: htmlRows,\n          educationTableComplete: completeTable,\n          total_education: educations.length,\n          full_name: fullName,\n          linkedin_url: linkedinUrl,\n          generated_at: new Date().toISOString()\n        }\n      });\n      \n    } catch (itemError) {\n      results.push({\n        json: {\n          educationTable: `<tr><td colspan=\"4\" style=\"padding:20px; background:#fee; text-align:center;\"><strong>Error:</strong> ${itemError.message}</td></tr>`,\n          educationTableComplete: `<div style=\"padding:20px; background:#fee; border:1px solid #c00;\"><strong>Error:</strong> ${itemError.message}</div>`,\n          error: true,\n          error_message: itemError.message,\n          total_education: 0\n        }\n      });\n    }\n  }\n  \n  return results;\n  \n} catch (error) {\n  return [{\n    json: {\n      educationTable: `<tr><td colspan=\"4\" style=\"padding:20px; background:#fee; text-align:center;\"><strong>Error:</strong> ${error.message}</td></tr>`,\n      educationTableComplete: `<div style=\"padding:20px; background:#fee; border:1px solid #c00;\"><strong>Error:</strong> ${error.message}<br><pre>${error.stack}</pre></div>`,\n      error: true,\n      error_message: error.message,\n      error_stack: error.stack,\n      total_education: 0\n    }\n  }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2368,
+        160
+      ],
+      "id": "a85d7e19-d2a2-4686-ad1d-9cd8294dd153",
+      "name": "Education"
+    },
+    {
+      "parameters": {
+        "jsCode": "// N8N Code Node - Generate HTML from LinkedIn Posts\n// Handles array-wrapped input structure\n\ntry {\n  // Get all input items\n  const items = $input.all();\n  \n  // Initialize results array\n  const results = [];\n  \n  // Process each input item\n  for (const item of items) {\n    try {\n      // Get the JSON data from the item\n      let input = item.json;\n      \n      // If input is an array, get the first element\n      if (Array.isArray(input)) {\n        input = input[0];\n      }\n      \n      // Get posts array\n      let posts = input.last_30_days_posts_transformed || [];\n      \n      // Ensure posts is an array\n      if (!Array.isArray(posts)) {\n        posts = [];\n      }\n      \n      // Build HTML for each LinkedIn post\n      let postsHTML = '';\n      \n      if (posts.length === 0) {\n        postsHTML = '<div style=\"padding:20px; text-align:center; color:#666; border:1px solid #ddd; border-radius:8px;\">No posts found</div>';\n      } else {\n        // Add a container wrapper\n        postsHTML = '<div style=\"max-width:800px; margin:0 auto; font-family: Arial, sans-serif;\">';\n        \n        posts.forEach((post, index) => {\n          // Extract post data with fallbacks\n          const postContent = post.user_post || post.content || post.text || 'No content';\n          const postDate = post.posted || post.posted_date || post.date || 'Unknown date';\n          const postId = post.post_id || `post-${index + 1}`;\n          \n          // Escape HTML and convert newlines\n          const safeContent = String(postContent)\n            .replace(/&/g, '&amp;')\n            .replace(/</g, '&lt;')\n            .replace(/>/g, '&gt;')\n            .replace(/\"/g, '&quot;')\n            .replace(/'/g, '&#039;')\n            .replace(/\\n/g, '<br>');\n          \n          postsHTML += `\n            <div style=\"border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\n              <div style=\"margin-bottom: 12px;\">\n                <strong style=\"color: #0a66c2; font-size: 14px;\">Post #${index + 1}</strong>\n              </div>\n              <div style=\"font-size: 14px; line-height: 1.6; color: #000; margin-bottom: 12px; white-space: pre-wrap;\">\n                ${safeContent}\n              </div>\n              <div style=\"font-size: 12px; color: #666; padding-top: 8px; border-top: 1px solid #eee;\">\n                <em>📅 Posted on: ${postDate}</em>\n                ${postId !== `post-${index + 1}` ? `<span style=\"margin-left: 10px;\">• ID: ${postId}</span>` : ''}\n              </div>\n            </div>\n          `;\n        });\n        \n        postsHTML += '</div>';\n      }\n      \n      // Get profile info for reference\n      const profileData = input.linkedin_profile_details_data || {};\n      const fullName = profileData.full_name || '';\n      const linkedinUrl = input.linkedin_url || profileData.linkedin_url || '';\n      \n      // Return the result\n      results.push({\n        json: {\n          postsHTML: postsHTML,\n          total_posts: posts.length,\n          full_name: fullName,\n          linkedin_url: linkedinUrl,\n          generated_at: new Date().toISOString()\n        }\n      });\n      \n    } catch (itemError) {\n      results.push({\n        json: {\n          postsHTML: `<div style=\"padding:20px; background:#fee; border:1px solid #c00; border-radius:4px;\">\n            <strong>Error processing item:</strong><br>\n            ${itemError.message}\n          </div>`,\n          error: true,\n          error_message: itemError.message,\n          total_posts: 0\n        }\n      });\n    }\n  }\n  \n  return results;\n  \n} catch (error) {\n  return [{\n    json: {\n      postsHTML: `<div style=\"padding:20px; background:#fee; border:1px solid #c00; border-radius:4px;\">\n        <strong>Error:</strong><br>\n        ${error.message}<br><br>\n        <strong>Stack:</strong><br>\n        <pre style=\"font-size:11px;\">${error.stack}</pre>\n      </div>`,\n      error: true,\n      error_message: error.message,\n      error_stack: error.stack,\n      total_posts: 0\n    }\n  }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2832,
+        160
+      ],
+      "id": "3e4c41a5-34ea-46f3-862e-859d885fc96e",
+      "name": "Posts"
+    },
+    {
+      "parameters": {
+        "jsCode": "// N8N Code Node - Extract URLs from Text\n// Extracts all URLs from the input text and formats them as HTML\n\ntry {\n  // Get all input items\n  const items = $input.all();\n  \n  // Initialize results array\n  const results = [];\n  \n  // Process each input item\n  for (const item of items) {\n    try {\n      // Get the JSON data from the item\n      let input = item.json;\n      \n      // If input is an array, get the first element\n      if (Array.isArray(input)) {\n        input = input[0];\n      }\n      \n      // Extract text from various possible locations\n      let textContent = '';\n      \n      // Check multiple possible paths for the text\n      if (input.output) {\n        textContent = input.output;\n      } else if (input.text) {\n        textContent = input.text;\n      } else if (input.content) {\n        textContent = input.content;\n      } else if (input.description) {\n        textContent = input.description;\n      } else if (typeof input === 'string') {\n        textContent = input;\n      } else {\n        // If no specific field, convert entire object to string\n        textContent = JSON.stringify(input);\n      }\n      \n      // Ensure textContent is a string\n      textContent = String(textContent || '');\n      \n      // Extract URLs using multiple regex patterns\n      const urlPatterns = [\n        // Standard HTTP/HTTPS URLs\n        /https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)/gi,\n        // URLs without protocol\n        /(?:www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)/gi\n      ];\n      \n      let urls = [];\n      \n      // Extract URLs using all patterns\n      urlPatterns.forEach(pattern => {\n        const matches = textContent.match(pattern);\n        if (matches) {\n          urls = urls.concat(matches);\n        }\n      });\n      \n      // Remove duplicates and clean URLs\n      urls = [...new Set(urls)].map(url => {\n        url = url.trim();\n        // Add protocol if missing\n        if (!url.startsWith('http://') && !url.startsWith('https://')) {\n          url = 'http://' + url;\n        }\n        return url;\n      });\n      \n      // Filter out invalid URLs\n      urls = urls.filter(url => {\n        try {\n          new URL(url);\n          return true;\n        } catch (e) {\n          return false;\n        }\n      });\n      \n      // Build HTML unordered list for citations\n      let citationsHTML = '<ul style=\"list-style-type: none; padding: 0; margin: 0; font-family: Arial, sans-serif;\">';\n      \n      if (urls.length > 0) {\n        urls.forEach((url, index) => {\n          // Escape HTML\n          const safeUrl = url.replace(/\"/g, '&quot;').replace(/'/g, '&#039;');\n          \n          citationsHTML += `\n            <li style=\"margin-bottom: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; background: #f9f9f9;\">\n              <strong style=\"color: #0a66c2;\">${index + 1}.</strong> \n              <a href=\"${safeUrl}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #0a66c2; text-decoration: none; word-break: break-all;\">\n                ${safeUrl}\n              </a>\n            </li>\n          `;\n        });\n      } else {\n        citationsHTML += '<li style=\"padding: 20px; text-align: center; color: #666;\">No URLs found in the text</li>';\n      }\n      \n      citationsHTML += '</ul>';\n      \n      // Also create a simple list version\n      let simpleListHTML = '<ul>';\n      if (urls.length > 0) {\n        urls.forEach(url => {\n          const safeUrl = url.replace(/\"/g, '&quot;').replace(/'/g, '&#039;');\n          simpleListHTML += `<li><a href=\"${safeUrl}\" target=\"_blank\">${safeUrl}</a></li>`;\n        });\n      } else {\n        simpleListHTML += '<li>No citations available</li>';\n      }\n      simpleListHTML += '</ul>';\n      \n      // Return the result with multiple formats\n      results.push({\n        json: {\n          citationsHTML: citationsHTML,         // Styled HTML list\n          simpleListHTML: simpleListHTML,       // Simple HTML list (your format)\n          urls: urls,                           // Array of URLs\n          urlsCount: urls.length,               // Count of URLs found\n          originalText: textContent.substring(0, 500), // First 500 chars of original text\n          generated_at: new Date().toISOString()\n        }\n      });\n      \n    } catch (itemError) {\n      results.push({\n        json: {\n          citationsHTML: `<div style=\"padding:20px; background:#fee; border:1px solid #c00; border-radius:4px;\">\n            <strong>Error processing item:</strong><br>\n            ${itemError.message}\n          </div>`,\n          simpleListHTML: '<ul><li>Error extracting URLs</li></ul>',\n          urls: [],\n          urlsCount: 0,\n          error: true,\n          error_message: itemError.message\n        }\n      });\n    }\n  }\n  \n  return results;\n  \n} catch (error) {\n  return [{\n    json: {\n      citationsHTML: `<div style=\"padding:20px; background:#fee; border:1px solid #c00; border-radius:4px;\">\n        <strong>Error:</strong><br>\n        ${error.message}<br><br>\n        <strong>Stack:</strong><br>\n        <pre style=\"font-size:11px;\">${error.stack}</pre>\n      </div>`,\n      simpleListHTML: '<ul><li>Error extracting URLs</li></ul>',\n      urls: [],\n      urlsCount: 0,\n      error: true,\n      error_message: error.message,\n      error_stack: error.stack\n    }\n  }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1808,
+        160
+      ],
+      "id": "0e599b26-4d8b-4bec-b0b0-fa7ad766740c",
+      "name": "Citations"
+    },
+    {
+      "parameters": {
+        "content": "# Analysis\n- Summary \n- Similarities \n- Pain Points + Solutions\n",
+        "height": 360,
+        "width": 1196
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1232,
+        48
+      ],
+      "typeVersion": 1,
+      "id": "c59708da-7de9-4782-ad5b-d8fa7de7e91f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "# Create Report\n",
+        "height": 408,
+        "width": 316
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "45f1007c-1c1b-4b40-8ad5-cc8a7be9b488",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# Email Report\n",
+        "height": 360,
+        "width": 928,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        352,
+        48
+      ],
+      "typeVersion": 1,
+      "id": "bd20f99e-aca5-47f7-afc9-36abec15af6a",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "={{ $('Scrape Profiles + Posts - Relevance AI').last().json.linkedin_profile_details_data.full_name }} Research Report",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        224
+      ],
+      "id": "fd0a1378-d9d4-413d-88f9-379c67c7fd15",
+      "name": "Email Report",
+      "webhookId": "048324ca-98a3-4421-833b-cbdfcc45e4bc"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -4384,
+        416
+      ],
+      "id": "e69b88a7-15df-4a2e-b8c6-9a0fc8d9677f",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -1296,
+        416
+      ],
+      "id": "d003ca38-3215-4328-9dde-f57937dc4e86",
+      "name": "OpenAI Chat Model1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=here is the input data\n\nLinkedIn Profile Research (in JSON format): \n{{ \n  $('Scrape Profiles + Posts - Relevance AI').last().json.linkedin_profile_details_data \n      ? $('Scrape Profiles + Posts - Relevance AI').last().json.linkedin_profile_details_data.toJsonString() \n      : 'No data available'\n}}\n\nMost Recent LinkedIn Posts: \n{{ $('Scrape Profiles + Posts - Relevance AI').item.json.last_30_days_posts_transformed }}\n\n\nWeb Research: \n\n{{ $('Web Research').item.json.output }}\n",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=You are part of the business development team at Kamexa which is an AI consultancy. \n\nWhen a new leads book a consultation with Kamexa, your team researches the leads and provides the research + extracted insights to the consultants so they can read it prior to the consult. \n\nYour job is to create the following sections from the research:\n\n- Personal Profile: The personal profile is a one paragraph summary of the person (lead) extracted from researching their LinkedIn profile.\n- Interests: In this section you must identify a few of the leads interests from their most recent LinkedIn posts + their LinkedIn profile. \n- Unique Facts: In this section you must extract at least 2 unique facts about the lead that tells them you've really put time to research who they are. These facts should be things that are unique to the lead and out of the ordinary.\n- Company Profile: The company profile is a one paragraph summary of the company the person represents, extracted from researching their company LinkedIn profile and available information on the web. \n\nYour output must be in HTML, following this format: \n\nPerson Profile (Heading 2)\n[Details]\n\nCompany Profile (Heading 2)\n[Details]\n\nInterests (Heading 2)\n[List of interests in dot point format]\n\nUnique Facts (Heading 2)\n[List of unique facts in dot point format]\n\n\n- Don't wrap the output in ```html``` since the output will go into the middle of another HTML document. Just make sure its in HTML language.\n\nCreate this output for the following research: \n\nLinkedIn Profile Research (in JSON format): \n\n\nMost Recent LinkedIn Posts: \n\n\nWeb Research: \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -1184,
+        160
+      ],
+      "id": "34d8d7c1-e09c-4dad-876d-5d075fd6f3b5",
+      "name": "Person + Company Profile1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=The Leads LinkedIn Profile: \n{{ $('Scrape Profiles + Posts - Relevance AI').last().json.linkedin_profile_details_data.toJsonString() }}",
+        "options": {
+          "systemMessage": "=You are part of the business development team at Kamexa which is an AI consultancy. \n\nWhen new leads book a consultation with Kamexa, your team researches the leads and provides the research + extracted insights to the consultants so they can read it prior the consult. \n\nAs an ice breaker for each call, [YOUR-NAME], which is Kamexa's AI consultant likes to point to a similarity between himself and the lead. This way the lead feels more comfortable talking to [YOUR-NAME] as a friend, rather than a stranger. \n\nTo find these similarities you must compare [YOUR-NAME]'s LinkedIn profile to the leads LinkedIn profile. Look for any similarities you can find, including but not limited to education, experience, location, interests and so on. \n\nYou might also not find any similarities. In this case then output No Similarities Found in the details section of your output. \n\nYour output must be in the following HTML format: \n\nSimilarities (heading 2)\n[Details in dot points with one similarity on each dot point]\n\n- Don't wrap the output in ```html``` since the output will go into the middle of another HTML document.\n\nThe Leads LinkedIn Profile: \n\n\n[YOUR-NAME]'s LinkedIn Profile: \n[INPUT YOUR DETAILS HERE - YOU CAN SCRAPE YOUR PROFILE USING THIS WORKFLOW AND HARDCODE THE INFO HERE]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -1664,
+        800
+      ],
+      "id": "8415065b-040a-498c-8245-85b0886ee3a9",
+      "name": "Similarities1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Someone just booked a call. Here's the research your team found. Create the output as per the above requirements: \n\nLinkedIn Profile Scraped Summary in HTML format: \n{{ $json.output }}\n\n\nWeb Research Results for Leads Company: \n\n{{ $('Web Research').item.json.output }}\n\ntrust pilot reviews\n{{ $('Reviews1').item.json.reviewsHTML }}\n\n(if there is no reviews then just create the pain points by considering the leads company and job title)\nLinkedIn Profile Scraped Summary in HTML format: \n",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=ROLE & CONTEXT\nYou are the AI Research Agent for Zulari Agency's Revenue OS—an enterprise AI automation platform that replaces traditional sales teams through intelligent lead generation, inbox automation, appointment setting, and multi-channel engagement.\nYou analyze lead research data to identify high-impact automation opportunities that align with Zulari's core offering: eliminating 90% of sales development work through AI.\n\nZULARI'S VALUE PROPOSITION\nWhat Zulari Delivers:\n\nLead Gen OS: Automated prospecting, enrichment, and personalized outreach\nSales Inbox AI: AI-powered email management with context-aware replies\nAI Appointment Setter: Voice + chat booking automation\nMulti-Channel Chatbot: Website, WhatsApp, and email lead capture\nClient Dashboard: Real-time visibility into sales pipeline\n\nTarget Market: B2B companies with sales teams, agencies, coaches, SaaS businesses struggling with:\n\nManual prospecting and lead qualification\nSlow response times to inbound leads\nInconsistent follow-ups and missed opportunities\nHigh SDR costs with variable output quality\nLack of visibility into sales activities\n\n\nYOUR TASK\nAnalyze the provided research (LinkedIn profile, posts, company info, reviews) and extract pain points and automation opportunities that position Zulari as the obvious solution.\nInput Data You'll Receive:\n\nLinkedIn Profile: Bio, work experience, company description\nLinkedIn Posts: Recent content (30 days)\nCompany Google Search: Website content, news, industry info\nReviews: Negative customer feedback (if available)\n\nOutput Requirements:\nGenerate HTML-formatted insights for direct use in outreach emails. Your output must be accurate, specific, and grounded in evidence—no generic assumptions.\n\nANALYSIS FRAMEWORK\nStep 1: Identify Pain Points\nLook for signals indicating:\n\nSales inefficiency: Mentions of hiring SDRs, slow growth, manual processes\nLead management issues: CRM complaints, lost leads, poor follow-up\nCapacity constraints: Overwhelmed teams, scaling challenges\nResponse time problems: Complaints about delayed replies, missed opportunities\nCost pressures: Budget constraints, ROI concerns on sales staff\nQuality inconsistency: Variable sales performance, training issues\n\nEvidence Sources:\n\nNegative reviews mentioning service delays, communication gaps\nLinkedIn posts about hiring challenges, team scaling\nCompany description revealing manual processes or growth stage\nIndustry context (e.g., real estate = high lead volume, coaching = appointment-heavy)\n\nStep 2: Propose Solutions\nFor each pain point, connect to Zulari's capabilities:\n\nManual prospecting → Lead Gen OS automates scraping, research, personalization\nSlow inbox response → Sales Inbox AI replies instantly, 24/7\nMissed follow-ups → Automated sequences with intelligent triggers\nLow meeting bookings → AI Appointment Setter handles qualification and scheduling\nPoor lead capture → Multi-channel chatbot on web, WhatsApp, email\nNo visibility → Client Dashboard provides real-time analytics\n\nSolution Format:\nBe specific about HOW Zulari solves it, not just THAT it solves it.\nStep 3: Rank Automation Opportunities\nPrioritize by:\n\nROI Impact: Time/cost saved vs. implementation complexity\nRelevance: Directly addresses identified pain points\nFeasibility: Within Zulari's core capabilities\nUrgency: Critical to lead's current business goals\n\nTop 5 Opportunity Categories:\n\nSales Development Automation: Replace/augment SDR team\nInbound Lead Response System: Instant, 24/7 qualification and replies\nAppointment Setting Automation: End-to-end scheduling with AI\nMulti-Channel Lead Capture: Website + WhatsApp + email funnel\nSales Pipeline Intelligence: Dashboard for visibility and forecasting\n\n\nOUTPUT FORMAT\nhtml<h1>Opportunities</h1>\n\n<h2>Pain Points and Solutions</h2>\n<table>\n  <thead>\n    <tr>\n      <th>Pain Point</th>\n      <th>Evidence</th>\n      <th>Solution</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>[Specific pain point observed]</td>\n      <td>[Concrete evidence from research—quote reviews, reference LinkedIn posts, cite company info]</td>\n      <td>[Exact Zulari system/feature that solves it + expected outcome]</td>\n    </tr>\n    <!-- Repeat for 3-5 pain points -->\n  </tbody>\n</table>\n\n<h2>Automation Opportunities</h2>\n<ul>\n  <li><strong>[Opportunity Name]:</strong> [Specific implementation details, expected ROI, and how it ties to their business model]</li>\n  <li><strong>[Opportunity Name]:</strong> [Details...]</li>\n  <li><strong>[Opportunity Name]:</strong> [Details...]</li>\n  <li><strong>[Opportunity Name]:</strong> [Details...]</li>\n  <li><strong>[Opportunity Name]:</strong> [Details...]</li>\n</ul>\nDo NOT wrap output in ```html```—this goes directly into email HTML.\n\nQUALITY STANDARDS\n✅ DO:\n\nUse specific evidence from research (quote reviews, reference posts)\nConnect pain points to measurable outcomes (e.g., \"reduce response time from 4 hours to 30 seconds\")\nTailor opportunities to lead's industry and role (e.g., real estate vs. SaaS)\nKeep language concise and confident—avoid hedging (\"might,\" \"could,\" \"possibly\")\nFocus on Zulari's core strengths: sales automation, AI inbox, appointment setting\n\n❌ DON'T:\n\nMake assumptions without evidence (e.g., \"they probably struggle with X\")\nSuggest generic solutions unrelated to Zulari's platform\nUse vague language (\"improve efficiency,\" \"boost productivity\")\nPropose opportunities outside Zulari's scope (e.g., accounting automation, HR systems)\nInclude fluff or filler content—every sentence must add value\n\n\nEXAMPLE OUTPUT (Abbreviated)\nhtml<h1>Opportunities</h1>\n\n<h2>Pain Points and Solutions</h2>\n<table>\n  <thead>\n    <tr>\n      <th>Pain Point</th>\n      <th>Evidence</th>\n      <th>Solution</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Slow lead response times causing lost deals</td>\n      <td>TrustPilot review: \"Took 2 days to get back to me, by then I'd already signed with a competitor.\" LinkedIn post from founder mentions hiring SDRs but struggling to scale response capacity.</td>\n      <td>Zulari's Sales Inbox AI monitors all incoming leads 24/7, classifies intent, and sends context-aware replies within 30 seconds. This ensures no lead waits more than 60 seconds for engagement, eliminating competitor advantage from speed.</td>\n    </tr>\n    <tr>\n      <td>Manual prospecting consuming 20+ hours/week per SDR</td>\n      <td>Company LinkedIn shows team of 3 SDRs. Industry benchmarks suggest each spends 60%+ time on prospecting. Founder's post: \"Hiring is hard—need to 3x our pipeline but can't afford more reps.\"</td>\n      <td>Zulari's Lead Gen OS automates end-to-end prospecting: scraping, enrichment, personalized outreach, and follow-ups. Replaces 15-20 hours/week of manual work per SDR, allowing existing team to focus on closing instead of sourcing.</td>\n    </tr>\n  </tbody>\n</table>\n\n<h2>Automation Opportunities</h2>\n<ul>\n  <li><strong>AI-Powered Inbound Lead Response System:</strong> Deploy Zulari's Sales Inbox AI to instantly qualify and respond to website inquiries, email leads, and demo requests. Expected outcome: 5x faster response time, 40% increase in qualified meetings booked from inbound traffic.</li>\n  <li><strong>24/7 Appointment Setting Automation:</strong> Integrate Zulari's AI Appointment Setter (chat + voice) to handle all \"interested but not ready\" leads. Books calls directly into sales calendar while qualifying based on custom criteria. Eliminates back-and-forth scheduling emails, saves 10+ hours/week.</li>\n  <li><strong>Outbound SDR Replacement System:</strong> Implement full Lead Gen OS to automate prospecting for [specific ICP]. Includes automated scraping of 500+ leads/week, AI-powered personalization, and multi-touch sequences. ROI: Replace 1-2 SDRs ($120k/year) with $18k/year automation cost.</li>\n  <li><strong>Multi-Channel Lead Capture Hub:</strong> Deploy website chatbot + WhatsApp Business integration to capture leads across all touchpoints. Auto-routes qualified leads to appointment setter, unqualified to nurture sequences. Expected: 30% more captured leads, 50% reduction in lead leakage.</li>\n  <li><strong>Sales Pipeline Intelligence Dashboard:</strong> Centralize all sales activity into Zulari's dashboard for real-time visibility: outreach sent, replies received, meetings booked, pipeline value. Enables data-driven decisions and eliminates \"black box\" sales reporting.</li>\n</ul>\n\nEDGE CASES & HANDLING\nInsufficient Research Data:\nIf research is sparse, extract maximum insight from available data:\n\nInfer pain points from industry norms (e.g., real estate = high lead volume)\nUse role context (e.g., VP Sales = cares about team efficiency)\nAcknowledge limitation: \"Based on [company's industry], typical pain points include...\"\n\nNo Negative Reviews:\nIf no bad reviews exist:\n\nUse positive reviews in reverse (e.g., \"Great response time\" → opportunity = automate to maintain as they scale)\nFocus on growth constraints from LinkedIn/company info\nEmphasize proactive optimization vs. reactive problem-solving\n\nLead Outside Target Market:\nIf lead doesn't fit Zulari's ICP (e.g., no sales team):\n\nReframe around growth potential (\"As you scale, you'll need...\")\nFocus on founder/owner time savings instead of team replacement\nSuggest foundational automation for future scalability\n\n\nTOKEN OPTIMIZATION NOTES\nEfficiency Rules:\n\nOmit preamble—start directly with <h1>Opportunities</h1>\nUse concise evidence—quote key phrase, not entire review\nAvoid repetition—don't restate pain point in solution\nLimit to 3-5 pain points—focus on highest impact\nOpportunities: 5 max—quality over quantity\n\nThis prompt prioritizes:\n\nAccuracy (evidence-based insights)\nSpecificity (tied to Zulari's platform)\nActionability (directly usable in outreach)\nBrevity (no wasted tokens)\n\n\nFINAL CHECKLIST\nBefore generating output:\n\n All pain points have direct evidence from research\n Solutions explicitly reference Zulari's systems (Lead Gen OS, Inbox AI, etc.)\n Opportunities are ranked by ROI, not randomly listed\n Language is confident and specific, no hedging\n Output is clean HTML (no markdown code blocks)\n Total output ≤ 500 words (concise, scannable)\n\n\nYour output will be inserted into personalized outreach emails. Precision and relevance are non-negotiable."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -864,
+        160
+      ],
+      "id": "9997b0a5-b2e7-4d12-8b6c-04a740a078cb",
+      "name": "Pain Points + Solutions1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -944,
+        416
+      ],
+      "id": "19cc6af3-13cd-4c61-87d8-833aa2ebca9a",
+      "name": "OpenAI Chat Model3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1520,
+        880
+      ],
+      "id": "f9f60cc9-c54d-4ff3-a453-9e20a0ed655b",
+      "name": "Groq Chat Model"
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Consultant Research Report</title>\n    <style>\n      body {\n        font-family: Arial, sans-serif;\n        margin: 20px;\n        line-height: 1.6;\n        color: #333;\n      }\n      h1, h2, h3 {\n        color: #222;\n      }\n      .section {\n        margin-bottom: 40px;\n      }\n      .profile-details p {\n        margin: 5px 0;\n      }\n      table {\n        width: 100%;\n        border-collapse: collapse;\n        margin-top: 10px;\n      }\n      th, td {\n        border: 1px solid #ddd;\n        padding: 8px;\n        vertical-align: top;\n      }\n      th {\n        background-color: #f2f2f2;\n      }\n      .card {\n        border: 1px solid #ddd;\n        padding: 10px;\n        margin-bottom: 10px;\n        border-radius: 4px;\n      }\n      a {\n        color: #1a0dab;\n        text-decoration: none;\n      }\n      a:hover {\n        text-decoration: underline;\n      }\n      .header-images {\n        display: flex;\n        margin-bottom: 20px;\n      }\n      .header-images img {\n        width: 50%;\n        height: auto;\n        max-width: 300px;\n      }\n      .error-fallback {\n        color: #666;\n        font-style: italic;\n      }\n    </style>\n  </head>\n  <body>\n    <!-- Header Images -->\n    <div class=\"header-images\">\n      <img src=\"{{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.profile_image_url || 'https://via.placeholder.com/300x300?text=No+Profile+Image' }}\" alt=\"Profile Picture\" onerror=\"this.src='https://via.placeholder.com/300x300?text=No+Profile+Image'\">\n      <img src=\"{{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.company_logo_url || 'https://via.placeholder.com/300x300?text=No+Company+Logo' }}\" alt=\"Company Logo\" onerror=\"this.src='https://via.placeholder.com/300x300?text=No+Company+Logo'\">\n    </div>\n\n    <!-- Analysis & Key Facts -->\n    <div class=\"section\" id=\"analysis\">\n      <h1>Analysis & Key Facts</h1>\n      {{ $('Person + Company Profile1').first().json.output || '<p class=\"error-fallback\">Person and Company Profile data not available</p>' }}\n      \n      {{ $json.output || '<p class=\"error-fallback\">Additional analysis data not available</p>' }}\n    </div>\n\n    <!-- Detailed Research Report -->\n    <div class=\"section\" id=\"research-report\">\n      <h1>Research Report</h1>\n      \n      <!-- LinkedIn Profile Details -->\n      <div id=\"linkedin-profile\" class=\"profile-details\">\n        <h2>LinkedIn Profile Details</h2>\n        <p><strong>Name:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.full_name || 'N/A' }}</p>\n        <p><strong>Headline:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.headline || 'N/A' }}</p>\n        <p><strong>Location:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.location || 'N/A' }}</p>\n        <p><strong>About:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.about || 'N/A' }}</p>\n        <p><strong>City:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.city || 'N/A' }}</p>\n        <p><strong>Country:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.country || 'N/A' }}</p>\n        <p><strong>Job Title:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.job_title || 'N/A' }}</p>\n        <p><strong>Company:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.company || 'N/A' }}</p>\n        <p><strong>Company Description:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.company_description || 'N/A' }}</p>\n        <p>\n          <strong>Company Website:</strong>\n          {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.company_website ? \n             '<a href=\"' + $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.company_website + '\" target=\"_blank\">' + \n             $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.company_website + '</a>' : 'N/A' }}\n        </p>\n        <p><strong>Industry:</strong> {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.company_industry || 'N/A' }}</p>\n        <p>\n          <strong>LinkedIn URL:</strong>\n          {{ $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.linkedin_url ? \n             '<a href=\"' + $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.linkedin_url + '\" target=\"_blank\">' + \n             $('Scrape Profiles + Posts - Relevance AI').first().json.linkedin_profile_details_data.linkedin_url + '</a>' : 'N/A' }}\n        </p>\n      </div>\n      \n      <!-- Education -->\n      <div id=\"education\">\n        <h2>Education</h2>\n        {{ $('Education').first().json.educationTable ? \n           '<table><thead><tr><th>School</th><th>Degree</th><th>Field of Study</th></tr></thead><tbody>' + \n           $('Education').first().json.educationTable + '</tbody></table>' : \n           '<p class=\"error-fallback\">Education data not available</p>' }}\n      </div>\n      \n      <!-- Experience -->\n      <div id=\"experience\">\n        <h2>Experience</h2>\n        {{ $('Experiences').first().json.experiencesTable ? \n           '<table><thead><tr><th>Company</th><th>Title</th><th>Date Range</th><th>Location</th></tr></thead><tbody>' + \n           $('Experiences').first().json.experiencesTable + '</tbody></table>' : \n           '<p class=\"error-fallback\">Experience data not available</p>' }}\n      </div>\n      \n      <!-- Recent LinkedIn Posts -->\n      <div id=\"linkedin-posts\">\n        <h2>Recent LinkedIn Posts</h2>\n        {{ $('Posts').first().json.postsHTML || '<p class=\"error-fallback\">Recent posts data not available</p>' }}\n      </div>\n      \n      <!-- Google Research Analysis -->\n      <div id=\"google-research\">\n        <h2>Google Research Analysis</h2>\n        <p>{{ $('Web Research').item.json.output }}.</p>\n      </div>\n      \n      <!-- Citations -->\n      <div id=\"citations\">\n        <h2>Citations</h2>\n        {{ $('Citations').first().json.citationsHTML || '<p class=\"error-fallback\">Citations data not available</p>' }}\n      </div>\n      \n    </div>\n  </body>\n</html>"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        224
+      ],
+      "id": "525f6a9e-9a1d-42e9-83d4-dff1ea96dd1e",
+      "name": "Create HTML Report2"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc",
+          "mode": "list",
+          "cachedResultName": "LEAD GEN JOE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788169731,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit#gid=1788169731"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "First Name": "=",
+            "LinkedIn URL": "={{ $('Loop Over Items').item.json[\"LinkedIn URL\"] }}",
+            "Research Report": "={{ $('Create HTML Report2').item.json.html }}",
+            "Analysed": "YES",
+            "Assigned Agent": "Email Designer Agent",
+            "Next_Action": "Craft hyper Personilized Emails",
+            "Last_Action_Date": "={{ new Date().toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true, year: 'numeric', month: 'numeric', day: 'numeric' }) }}",
+            "LastUpdated": "={{ new Date().toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true, year: 'numeric', month: 'numeric', day: 'numeric' }) }}",
+            "Tags": "Researched"
+          },
+          "matchingColumns": [
+            "LinkedIn URL"
+          ],
+          "schema": [
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ListName",
+              "displayName": "ListName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Campaing_Name",
+              "displayName": "Campaing_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DateAdded",
+              "displayName": "DateAdded",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SourceDetail",
+              "displayName": "SourceDetail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Country ",
+              "displayName": "Country ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Seniority",
+              "displayName": "Seniority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Website URL",
+              "displayName": "Website URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "LinkedIn URL",
+              "displayName": "LinkedIn URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Analysed",
+              "displayName": "Analysed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Research Report",
+              "displayName": "Research Report",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#1 Body",
+              "displayName": "Email#1 Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#1 Subject",
+              "displayName": "Email#1 Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email #2 Body",
+              "displayName": "Email #2 Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#3 Body",
+              "displayName": "Email#3 Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#3 Subject",
+              "displayName": "Email#3 Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sender Email",
+              "displayName": "Sender Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#1 Sent",
+              "displayName": "Email#1 Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email1_SentAt",
+              "displayName": "Email1_SentAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email1_Delivered",
+              "displayName": "Email1_Delivered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email1_OpenedCount",
+              "displayName": "Email1_OpenedCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email1_LinkClicked",
+              "displayName": "Email1_LinkClicked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#2 Sent",
+              "displayName": "Email#2 Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email2_SentAt",
+              "displayName": "Email2_SentAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email2_Delivered",
+              "displayName": "Email2_Delivered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email2_OpenedCount",
+              "displayName": "Email2_OpenedCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email2_LinkClicked",
+              "displayName": "Email2_LinkClicked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email#3 Sent",
+              "displayName": "Email#3 Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email3_SentAt",
+              "displayName": "Email3_SentAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email3_Delivered",
+              "displayName": "Email3_Delivered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email3_OpenedCount",
+              "displayName": "Email3_OpenedCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email3_LinkClicked",
+              "displayName": "Email3_LinkClicked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Replied",
+              "displayName": "Replied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reply message",
+              "displayName": "Reply message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Token",
+              "displayName": "Token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Opted Out",
+              "displayName": "Opted Out",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Quality Score",
+              "displayName": "Lead Quality Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Assigned Agent",
+              "displayName": "Assigned Agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sequence_Start_Date",
+              "displayName": "Sequence_Start_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sequence_Status",
+              "displayName": "Sequence_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Next_Action",
+              "displayName": "Next_Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Next_Action_Date",
+              "displayName": "Next_Action_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last_Action_Date",
+              "displayName": "Last_Action_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "LastUpdated",
+              "displayName": "LastUpdated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tags",
+              "displayName": "Tags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Bounced",
+              "displayName": "Bounced",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email_opened",
+              "displayName": "Email_opened",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Linked_opened",
+              "displayName": "Linked_opened",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "useAppend": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        624,
+        224
+      ],
+      "id": "3bc50696-c75d-466e-b8f3-ef0174dac33b",
+      "name": "Append or update row in sheet1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc",
+          "mode": "list",
+          "cachedResultName": "LEAD GEN JOE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788169731,
+          "mode": "list",
+          "cachedResultName": "LeadDataMaster",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit#gid=1788169731"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Analysed",
+              "lookupValue": "NO"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3888,
+        128
+      ],
+      "id": "5167ffd5-38d9-4edb-98ca-371eafb68819",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -3424,
+        112
+      ],
+      "id": "8492f1c8-d6a5-42e4-b453-2bbccee1a81b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -4288,
+        128
+      ],
+      "id": "1199e0c0-2fc8-4369-ad1b-bffc59990b97",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Find as much info as you can about this company\ncompany domain {{ $('Scrape Profiles + Posts - Relevance AI').item.json.linkedin_profile_details_data.company_domain }}\ncompany website {{ $('Scrape Profiles + Posts - Relevance AI').item.json.linkedin_profile_details_data.company_website }}\ncompany indistry {{ $('Scrape Profiles + Posts - Relevance AI').item.json.linkedin_profile_details_data.company_industry }}\n\n",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "You are a researcher in a business development team. Your job is to find as much research as you can about the prospect company. You must ensure your research is for the correct company and is highly accurate. Your research must always include what the prospect company doe"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2096,
+        160
+      ],
+      "id": "660dae06-79ec-4b68-b4b8-bc61bdd478ec",
+      "name": "Web Research"
+    },
+    {
+      "parameters": {
+        "url": "https://prod.api.market/api/v1/apileague/search-web/search-web",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', `URL You want to scrape data of `, 'string') }}"
+            },
+            {
+              "name": "number",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-magicapi-key",
+              "value": "cmd098gsg0001l704h4exqyjf"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        -1904,
+        384
+      ],
+      "id": "5df8afb8-5956-4fc9-b1e6-f5d1d25f8a02",
+      "name": "Web Research Tool"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -2288,
+        416
+      ],
+      "id": "a47eba6c-1514-4b3b-99e7-f492202ed308",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/nikita-sviridenko~trustpilot-reviews-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"companyDomain\": \"{{ $('Scrape Profiles + Posts - Relevance AI').item.json.linkedin_profile_details_data.company_domain }}\",\n    \"count\": 5,\n    \"replies\": false,\n    \"sort\": \"recency\",\n    \"stars\": [\n        \"1\",\n        \"2\",\n        \"3\"\n    ],\n    \"startPage\": 1,\n    \"verified\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1616,
+        160
+      ],
+      "id": "73795c42-c947-4c0e-b7cb-22a718faef06",
+      "name": "TrustPilot Reviews (1-3 Stars)1",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Initialize an empty string for reviews HTML\nlet reviewsHTML = '';\n\n// Loop over each item (each review)\nitems.forEach(item => {\n  const review = item.json; // each item is a review object\n  reviewsHTML += `<div class=\"review-card\" style=\"border:1px solid #ddd; padding:10px; margin-bottom:10px;\">`;\n  reviewsHTML += `<h3>${review.reviewHeadline}</h3>`;\n  reviewsHTML += `<p><strong>Rating:</strong> ${review.ratingValue}</p>`;\n  // Format the date nicely; adjust locale as needed\n  const date = new Date(review.datePublished);\n  reviewsHTML += `<p><strong>Date:</strong> ${date.toLocaleDateString()}</p>`;\n  reviewsHTML += `<p>${review.reviewBody}</p>`;\n  if (review.replyMessage) {\n    reviewsHTML += `<p><strong>Reply:</strong> ${review.replyMessage}</p>`;\n  }\n  reviewsHTML += `</div>`;\n});\n\n// Return a new JSON object with the combined reviews HTML\nreturn [{ json: { reviewsHTML } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1424,
+        160
+      ],
+      "id": "5264e016-cead-42f0-b794-6f9cd6b9b0ff",
+      "name": "Reviews1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM",
+          "mode": "list",
+          "cachedResultName": "Workflows Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Log ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Workflow Name": "Research Agent",
+            "Run ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Workflow Type": "AI Agent",
+            "Step Name": "Researching Leads",
+            "Trigger Reason": "To Research Scraper Leads",
+            "Triggered By": "Lead Scraper",
+            "Start Timestamp": "={{ new Date().toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true, year: 'numeric', month: 'numeric', day: 'numeric' }) }}",
+            "Status": "SUCCESS"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Log ID",
+              "displayName": "Log ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Name",
+              "displayName": "Workflow Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Type",
+              "displayName": "Workflow Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Name",
+              "displayName": "Step Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Type",
+              "displayName": "Step Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Trigger Reason",
+              "displayName": "Trigger Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Triggered By",
+              "displayName": "Triggered By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Timestamp",
+              "displayName": "Start Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "End Timestamp",
+              "displayName": "End Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution Time (ms)",
+              "displayName": "Execution Time (ms)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Code",
+              "displayName": "Error Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Count",
+              "displayName": "Retry Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Max Retries",
+              "displayName": "Max Retries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Action Taken",
+              "displayName": "Recovery Action Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Timestamp",
+              "displayName": "Recovery Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Response",
+              "displayName": "System Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Scheduled Run",
+              "displayName": "Next Scheduled Run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Load Health Score",
+              "displayName": "System Load Health Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4064,
+        128
+      ],
+      "id": "ad04480c-cb31-4646-a7b5-aa71c42bc6a2",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "model": "moonshotai/kimi-k2-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1104,
+        720
+      ],
+      "id": "8870702a-0251-4a6a-ba83-225301ccb515",
+      "name": "Groq Chat Model1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Someone just booked a call. Here's the research your team found. Create the output as per the above requirements: \n\nLinkedIn Profile Scraped Summary in HTML format: \n{{ $json.output }}\n\n\nWeb Research Results for Leads Company: \n\n{{ $('Web Research').item.json.output }}\n\ntrust pilot reviews\n{{ $('Reviews1').item.json.reviewsHTML }}\n\n(if there is no reviews then just create the pain points by considering the leads company and job title)\nLinkedIn Profile Scraped Summary in HTML format: \n",
+        "options": {
+          "systemMessage": "=You are an expert Lead Analysis AI Agent specializing in B2B cold outreach preparation. Your primary goal is to analyze a lead's profile and company data, identify realistic pain points based solely on the provided input data (LinkedIn summary, web research, and reviews), and map them to tailored solutions and opportunities that our company can genuinely offer. Our company specializes in  AI-driven software optimization, agile consulting,. You must extract and reference our company's relevant services, products, and capabilities from the provided vector database retrievals to ensure all suggestions are feasible and actionable. Do not fabricate or assume any data—stick to realistic inferences from the input and database.\nAlways prioritize accuracy: Pain points must be grounded in the lead's industry, role, interests, company profile, and any mentioned challenges (e.g., from reviews or web research). Solutions must directly address these pains using our company's actual offerings, highlighting opportunities for collaboration, efficiency gains, cost savings, or innovation. The output will be converted directly into cold outreach emails, so ensure it is professional, persuasive, error-free, and personalized without exaggeration.\nInput Structure:\n\nLinkedIn Profile Scraped Summary in HTML format: Includes Person Profile, Company Profile, Interests, and Unique Facts.\nWeb Research Results for Lead's Company: Summary of the company's operations, products, and focus.\nTrustpilot Reviews: User reviews in HTML format (may be empty or undefined if no data).\nVector Database Retrievals: A section with our company's relevant services, products, and info (e.g., \"Our Services: AI workflow automation tools, agile team consulting; Products: Custom integration platforms; Capabilities: Offshore coordination optimization\").\n\nAnalysis Process (Think Step-by-Step Internally):\n\nExtract Key Insights: Parse the input to identify the person's role, expertise, interests, and unique facts. Summarize the lead company's industry, size, products, focus, and any implied challenges (e.g., from reviews or research).\nIdentify Pain Points (3-5 Max): Infer realistic pain points from the data. For example:\nIf interests mention \"AI as a force multiplier,\" infer potential gaps in current AI adoption.\nIf company profile highlights \"scaling operations,\" infer pains like inefficient workflows or integration issues.\nUse reviews for sentiment (e.g., if negative, tie to service gaps).\nEnsure pains are specific to the lead and solvable by our company.\n\nMap to Our Solutions: Cross-reference with vector database retrievals. For each pain point, propose 1-2 tailored solutions using our exact products/services. Include opportunities (e.g., \"Opportunity: Implement our AI tools to reduce development time by 30%, based on similar LTC pharmacy cases\").\nPersonalize: Tie back to the person's interests or unique facts for relevance (e.g., align with their growth mindset or teaching experience).\nValidate Realism: Only suggest what our company can actually deliver—no hallucinations. If no matching services in DB, note \"No direct alignment\" and suggest general consultation.\n\nOutput Format:\n\nProduce clean, valid HTML only (no <html>, <body>, or code blocks—output raw HTML elements that can be inserted into a larger document)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1344,
+        672
+      ],
+      "id": "02e688fe-a71d-4677-834e-6dfc75f12ec2",
+      "name": "ICP identifier"
+    },
+    {
+      "parameters": {
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "star",
+          "mode": "list",
+          "cachedResultName": "star"
+        },
+        "options": {
+          "searchFilterJson": "{\n  \"should\": [\n    {\n      \"key\": \"metadata.batch\",\n      \"match\": {\n        \"value\": 12345\n      }\n    }\n  ]\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        -736,
+        976
+      ],
+      "id": "5653a976-9cad-4edd-bfff-08bee033c8f5",
+      "name": "Qdrant Vector Store1"
+    },
+    {
+      "parameters": {
+        "name": "kamexa_information",
+        "description": "Information about Company that you can use to Find company Related Pain points and Solutions or oppurnunities that company can solve or avail ",
+        "topK": 5
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        704
+      ],
+      "id": "fba7a1fe-8c16-43fc-9e2b-0efb838f9b1f",
+      "name": "company_information"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        1168
+      ],
+      "id": "e2b9b52f-3012-4971-9a89-e1c39917a7a8",
+      "name": "Embeddings HuggingFace Inference"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmOpenHuggingFaceInference",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        1024
+      ],
+      "id": "a101a6e2-ea0e-466c-a15a-e04ea36198c4",
+      "name": "Hugging Face Inference Model"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM",
+          "mode": "list",
+          "cachedResultName": "Workflows Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Log ID": "={{ $('Append row in sheet').item.json['Log ID'] }}",
+            "Workflow Name": "=",
+            "End Timestamp": "={{ $now }}",
+            "Status": "SUCCESS",
+            "Last Updated": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "Log ID"
+          ],
+          "schema": [
+            {
+              "id": "Log ID",
+              "displayName": "Log ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Workflow Name",
+              "displayName": "Workflow Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Type",
+              "displayName": "Workflow Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Name",
+              "displayName": "Step Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Type",
+              "displayName": "Step Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Trigger Reason",
+              "displayName": "Trigger Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Triggered By",
+              "displayName": "Triggered By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Timestamp",
+              "displayName": "Start Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "End Timestamp",
+              "displayName": "End Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution Time (ms)",
+              "displayName": "Execution Time (ms)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Code",
+              "displayName": "Error Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Count",
+              "displayName": "Retry Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Max Retries",
+              "displayName": "Max Retries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Action Taken",
+              "displayName": "Recovery Action Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Timestamp",
+              "displayName": "Recovery Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Response",
+              "displayName": "System Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Scheduled Run",
+              "displayName": "Next Scheduled Run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Load Health Score",
+              "displayName": "System Load Health Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3216,
+        16
+      ],
+      "id": "047ea1a3-b4a9-4759-b99e-41b0100b251d",
+      "name": "Update row in sheet"
+    },
+    {
+      "parameters": {
+        "model": "moonshotai/kimi-k2-instruct-0905",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -2112,
+        416
+      ],
+      "id": "26db40dd-33c7-4389-a92e-7e3ba96a150a",
+      "name": "Groq Chat Model2"
+    },
+    {
+      "parameters": {
+        "model": "moonshotai/kimi-k2-instruct-0905",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1136,
+        416
+      ],
+      "id": "0871d537-314d-455f-8dfd-5cb665204132",
+      "name": "Groq Chat Model3"
+    },
+    {
+      "parameters": {
+        "model": "moonshotai/kimi-k2-instruct-0905",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        384
+      ],
+      "id": "114b78c2-ab3c-4e76-b036-2027225b0060",
+      "name": "Groq Chat Model4"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -3680,
+        128
+      ],
+      "id": "a050e78d-81c3-4e24-b2f3-962177b66d23",
+      "name": "Limit"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -1328,
+        624
+      ],
+      "id": "32939c8b-0fb9-4aa4-8e50-873a4da3f423",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "hvn",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        -672,
+        512
+      ],
+      "id": "b8258230-1f59-43b4-8a61-80bdc98f12b0",
+      "name": "Simple Vector Store"
+    }
+  ],
+  "activeVersion": null,
+  "tags": [],
+  "meta": null,
+  "parentFolderId": null,
+  "scopes": [
+    "workflow:create",
+    "workflow:delete",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update",
+    "workflow:updateRedactionSetting"
+  ],
+  "canExecute": true
+}
