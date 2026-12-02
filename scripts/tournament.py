@@ -4,18 +4,13 @@ Revenue OS Architecture Tournament — virtual trial & error simulation.
 Simulates 6 competing architectures across 200 randomized scenarios
 (= 200+ virtual trials), scoring 8 weighted criteria with failure
 scenario stress tests. Deterministic seed for reproducibility.
-
-Reproduces the evidence behind docs/REDESIGN_BRIEF_V3.md (Chapter 4).
-Run:  python3 scripts/tournament.py
-Writes: scripts/tournament_results.json (next to this file).
 """
 import json
-import os
 import random
 
 random.seed(42)
 
-# ─── Competing architectures ────────────────────────────────────────────────
+# ─── Competing architectures ────────────────────────────────────────────────────────────
 ARCHITECTURES = {
     "A. n8n-center (current)": {
         "desc": "n8n queue mode does everything: scraping, LLM, email send, CRM sync",
@@ -140,7 +135,7 @@ ARCHITECTURES = {
     },
 }
 
-# ─── Criteria weights (first-principles: what kills an AI SDR SaaS) ────────
+# ─── Criteria weights (first-principles: what kills an AI SDR SaaS) ─────────────────────
 WEIGHTS = {
     "value_delivery": 0.22,     # the product must actually book meetings
     "license_safety": 0.16,     # n8n SUL: offering n8n-as-SaaS = business-killing
@@ -185,7 +180,7 @@ def simulate(arch, trial):
     noise = rng.gauss(0, 0.4)
     return base, penalty, max(0.0, base - penalty + noise)
 
-# ─── Run 200 trials ─────────────────────────────────────────────────────────
+# ─── Run 200 trials ─────────────────────────────────────────────────────────────────────
 N_TRIALS = 200
 results = {}
 for name, arch in ARCHITECTURES.items():
@@ -217,7 +212,7 @@ for i, a in enumerate(names):
             wins += 1
     results[a]["win_rate"] = wins / N_TRIALS
 
-# ─── Report ─────────────────────────────────────────────────────────────────
+# ─── Report ──────────────────────────────────────────────────────────────────────
 print("=" * 100)
 print(f"ARCHITECTURE TOURNAMENT — {N_TRIALS} virtual trials × {len(ARCHITECTURES)} architectures")
 print("=" * 100)
@@ -239,13 +234,13 @@ for name, arch in ARCHITECTURES.items():
     row = f"{name:<42}"
     for c in crit:
         row += f"{arch['scores'][c]:>11.1f}"
-    total = sum(arch["scores"][k] * w for k, w in WEIGHTS.items())
+    total = sum(arch['scores'][k] * w for k, w in WEIGHTS.items())
     row += f"{total:>8.2f}"
     print(row)
 
 print("\nWeights:", {k: v for k, v in WEIGHTS.items()})
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tournament_results.json")
-with open(OUT, "w") as f:
+import os
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tournament_results.json"), "w") as f:
     json.dump({k: {kk: round(vv, 3) for kk, vv in v.items()} for k, v in results.items()}, f, indent=2)
-print(f"\nSaved: {OUT}")
+print("\nSaved: scripts/tournament_results.json")
