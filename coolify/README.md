@@ -1,77 +1,129 @@
-# Coolify Deployment Manual — Revenue OS v3
+# Coolify deployment blueprints
 
-Blueprints for running the approved v3 architecture (see `docs/REDESIGN_BRIEF_V3.md`) on Coolify. The manual follows the four-phase roadmap; **per `docs/AGENT_PROTOCOL.md` section 6, no production deployment happens without explicit human instruction for that phase** — the human runs or approves each step below.
+This directory is the operations blueprint for the v3 architecture approved in
+`docs/REDESIGN_BRIEF_V3.md` (Decision 5). It contains the deployment manual
+(this file) and `.env.example`. Everything runs on Coolify (Apache 2.0) on
+Hetzner-class VPS instances. Software licensing cost is zero: every component
+is Apache 2.0, MIT, BSD or AGPL (AGPL components are used over the network
+only, never redistributed).
 
-## 0. Prerequisites
+## Service inventory
 
-- One VPS, 2 vCPU / 4 GB minimum (Hetzner CX-class or equivalent), Ubuntu 24.04 LTS, SSH key access. The pilot fits one box; Coolify multi-server mode absorbs growth.
-- A domain with DNS on Cloudflare (or similar) pointing an A record at the VPS.
-- Panel access secured behind a VPN (Tailscale/Wireguard) — never expose the Coolify panel publicly.
-- Firewall: allow only 22, 80, 443. **Port 25 is not needed** — Decision 2 uses tenant-owned mailboxes; Amazon SES is the overflow fallback only.
+| Service | Role | Plane | License | Phase |
+|---------|------|-------|---------|-------|
+| PostgreSQL 16 (+ pgvector) | Single source of truth, RLS multi-tenancy | Data | PostgreSQL | 1 |
+| Valkey | Queues, cache, rate-limit counters | Data | BSD-3 | 1 |
+| LiteLLM | AI gateway: fallback, budgets, rate limits, spend tracking | Intelligence | MIT | 1 |
+| n8n | Internal operations orchestrator ONLY — tenants never touch it | Orchestration | SUL (free for internal use) | 1 |
+| Warmbly | Delivery engine: warmup pool, campaigns, caps, suppression, inbox triage | Delivery | Apache 2.0 | 2 |
+| Reacher | Email verification gate before sequence entry | Data | AGPL-3.0 (backend) / MIT (core lib) | 2 |
+| Crawl4AI (+ Playwright) | Public-web research scraping; no LinkedIn | Intelligence | Apache 2.0 | 3 |
+| Cal.com | Self-hosted meeting scheduling | Product | AGPL-3.0 | 4 |
+| NocoDB | Tenant data views / operator CRM views | Product | AGPL-3.0 | 4 |
+| Uptime Kuma | Service health monitoring | Operations | MIT | 1 |
+| Grafana + Prometheus | Metrics: queue depth, bounce rates, LLM spend per tenant | Operations | AGPL-3.0 / Apache 2.0 | 4 |
 
-## 1. Install Coolify
+## Prerequisites
 
-```bash
-curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
-```
+1. One VPS for the pilot: 2 vCPU / 4 GB RAM (Hetzner CX-class, ~EUR 6-26/month
+   depending on stage; see the cost model in Chapter 7 of the brief). Ubuntu
+   24.04 LTS.
+2. Install Coolify on the VPS with the official one-line installer, then
+   **put the Coolify panel behind a VPN or firewall allow-list** — the panel
+   is the keys to the fleet and is never exposed publicly.
+3. Enable automatic TLS through the built-in Traefik proxy for every service
+   that gets a public hostname (Warmbly UI, Cal.com, NocoDB). Data-plane and
+   orchestration services (Postgres, Valkey, n8n, Reacher, LiteLLM) listen on
+   the Coolify private network or localhost only.
+4. Copy `.env.example` into Coolify's environment settings (or per-service
+   environment blocks) and fill in the real values. Never commit real
+   secrets; the repo carries only `.env.example`.
 
-Create the admin account, enable automatic (or weekly) self-updates, and confirm the built-in Traefik proxy issues TLS for the first service.
+## Deployment order (matches the roadmap in Chapter 8)
 
-## 2. Phase 1 — Platform core (weeks 1–2)
+### Phase 1 — Foundation (weeks 1-2)
 
-Deploy as Coolify resources (one-click templates or the Docker Compose blueprint in `coolify/docker-compose.blueprint.yml`; pin every image tag before production):
+1. **PostgreSQL 16** via the Coolify one-click service. Enable the `pgvector`
+   extension on init (one-time SQL: `CREATE EXTENSION IF NOT EXISTS vector;`).
+   RLS policies are delivered by `db/` migrations (Lane C); every platform
+   table carries `tenant_id` with an RLS policy.
+2. **Valkey** via the Coolify one-click service. Keep it on the private
+   network; set a max-memory policy (`allkeys-lru` for cache keys).
+3. **LiteLLM** from its Docker image. Configure the primary + fallback model
+   list, per-tenant budgets and rate limits in its config. Point `LITELLM_MASTER_KEY`
+   at a strong secret; platform services call the gateway, tenants never do.
+4. **n8n**: redeploy as an internal-only instance. No public hostname (bind to
+   the Coolify internal network or protect with an auth proxy). Concurrency
+   zero, and obey the instance rules in `docs/INSTANCE_NOTES.md` (no If/Switch
+   branching, chained two-input merges, Postgres memory tables). Run exactly
+   one internal flow end-to-end as the phase-1 exit gate.
+5. **Uptime Kuma**: add monitors for every service above.
 
-| Service | Image (pin before prod) | Notes |
-|---------|--------------------------|-------|
-| Postgres 16 + pgvector | `pgvector/pgvector:pg16` | Platform data plane. Enable RLS per `docs/PATTERNS.md` pattern 9. Nightly `pg_dump` + Coolify backup, off-site copy (Restic/S3), monthly restore drill |
-| Valkey | `valkey/valkey:8.1-alpine` | Queues, cache, rate-limit counters |
-| LiteLLM | `ghcr.io/berriai/litellm:main-stable` | AI gateway: model fallback, per-tenant budgets, spend tracking |
-| n8n (internal-only) | `docker.n8n.io/n8nio/n8n` | **No public domain.** Reachable via VPN only. Sustainable Use License: internal use |
-| Uptime Kuma | `louislam/uptime-kuma:1` | Monitors: Postgres, Valkey, LiteLLM, n8n, Warmbly API, Cal.com, NocoDB, TLS expiry |
-| Grafana + Prometheus | `grafana/grafana`, `prom/prometheus` | Queue depth, bounce rate, LLM spend per tenant |
+Exit gate: all services green in Uptime Kuma; one n8n internal flow runs
+end-to-end.
 
-Load every secret from `coolify/.env.example` into Coolify environment variables (generate with `openssl rand -hex 32`). Never commit real values.
+### Phase 2 — Engine (weeks 3-4)
 
-**Phase 1 exit criteria:** all services green in Uptime Kuma; n8n runs one internal flow end-to-end.
+6. **Warmbly** self-hosted via its Docker Compose deployment (control plane:
+   API, consumer, its own Postgres, Redis-compatible store, event bus;
+   execution plane: Go workers that scale horizontally). Verify health with
+   the included `make doctor` check and the `warmblyctl` CLI. Connect the
+   first tenant's mailboxes and start warmup immediately — warmup takes two
+   weeks of wall-clock time and gates everything downstream.
+7. **Reacher** from its Docker image, on the private network. Wire it as the
+   verification gate: no lead enters a Warmbly sequence until Reacher accepts
+   the address. Import the existing suppression list into Warmbly.
 
-## 3. Phase 2 — Warmbly engine (weeks 3–4)
+Exit gate: mailboxes warm for 2 weeks; a test campaign delivers with zero
+spam-folder placement.
 
-Warmbly manages its own control-plane/worker stack; install it with its official one-command installer rather than mixing it into the platform compose file:
+### Phase 3 — Intelligence (weeks 5-6)
 
-```bash
-curl -fsSL https://warmbly.com/install.sh | sh
-```
+8. **Crawl4AI** (+ Playwright) as a worker service for public-web research.
+   LinkedIn is never scraped — compliance red line (Decision 3).
+9. ICP scoring is deterministic SQL in the platform Postgres (six dimensions:
+   industry fit, company size, hiring signals, tech-stack match, trigger
+   events, geography) — no extra service to deploy.
+10. The drafting service calls LiteLLM with JSON-schema-constrained output,
+    `dry_run` defaults to true, and the first send to any new lead requires
+    human approval.
 
-1. Point the installer at the Warmbly hostname (e.g. `outreach.<tenant-domain>`); it pulls images, schedules backups and reports health for backend, worker and tracking services.
-2. Connect the first tenant's mailboxes (Google Workspace / Microsoft 365 / SMTP+IMAP). Verify SPF, DKIM and DMARC on each sending domain; configure the tracking domain.
-3. Start warmup immediately — it runs ~2 weeks before the first campaign send (`docs/PATTERNS.md` pattern 3).
-4. Import the existing suppression history (the `opted_out` workflow's sheet) into Warmbly suppression lists.
-5. Wire the Reacher verification gate: addresses from the research pipeline are verified (`reacher` service from phase 1) before they may enter any sequence.
-6. Health check: `warmblyctl status` and `make doctor` inside the backend image.
+Exit gate: 100 leads researched, scored, drafted, approved and sent through
+Warmbly.
 
-**Phase 2 exit criteria:** mailbox warm for 2 weeks; first test campaign delivered with zero spam-folder placement.
+### Phase 4 — Productization (weeks 7-8)
 
-## 4. Phase 3 — Intelligence (weeks 5–6)
+11. **Cal.com** self-hosted: booking pages per tenant; webhooks feed n8n
+    meeting flows.
+12. **NocoDB** against the platform Postgres for tenant data views.
+13. **Grafana + Prometheus**: queue depth, bounce rates, LLM spend per tenant.
+14. Warmbly REST API integration for tenant provisioning; runbook written;
+    backup/restore drill completed.
 
-- Build the research worker container (Crawl4AI + Playwright, public web only, robots-compliant, **LinkedIn excluded**) and deploy it as a Coolify service; store results in the platform Postgres + pgvector.
-- Create the six-dimension SQL scoring views (`docs/REDESIGN_BRIEF_V3.md` 5.3); review scores in NocoDB.
-- Deploy the drafting flow through LiteLLM: JSON-schema-validated output, dry-run default, human approval queue on first contact.
+Exit gate: a second tenant onboarded end-to-end in under one day without
+engineering help.
 
-**Phase 3 exit criteria:** first 100 leads researched, scored, drafted, approved and sent through Warmbly.
+## Networking and exposure rules
 
-## 5. Phase 4 — Productization (weeks 7–8)
+| Publicly exposed (Traefik TLS) | Internal only |
+|--------------------------------|---------------|
+| Warmbly UI (tenant-facing) | n8n, Postgres (platform), Postgres (Warmbly), Valkey |
+| Cal.com (booking pages) | Reacher, LiteLLM, Crawl4AI |
+| NocoDB (data views) | Grafana (operator-only, VPN) |
+| | Coolify panel (VPN only) |
 
-- Cal.com (Coolify one-click template or the compose blueprint) with per-tenant event types; n8n internal flows handle booking → preparation → reminders.
-- NocoDB per-tenant views for lead/score/draft review; Grafana per-tenant dashboards.
-- Tenant provisioning through the Warmbly REST API (official n8n node + Go SDK available).
-- Runbook + backup/restore drill; onboard a second tenant end-to-end as the gate.
+Tenants interact with Warmbly, Cal.com and NocoDB — never with n8n. This is
+the boundary that keeps the n8n Sustainable Use License valid (Decision 1 and
+Chapter 3 of the brief).
 
-**Phase 4 exit criteria:** second tenant onboarded in under one day without engineering help.
+## Backups and operations
 
-## 6. Operational rules
-
-- **Secrets** live only in Coolify env vars; issues and docs refer to them by name (e.g. `LITELLM_MASTER_KEY`), never values.
-- **Updates:** Coolify panel weekly; pinned service images reviewed monthly; Warmbly updated per its release notes; changes staged on a second Coolify server or during a maintenance window.
-- **Backups:** Postgres nightly dump + WAL, Warmbly scheduled backups (installer-managed), off-site copy, monthly restore drill with checklist in the runbook.
-- **Incidents:** Uptime Kuma alerting to Slack via the internal n8n webhook; bounce/complaint spikes auto-throttle in Warmbly; suppression gate violations are treated as production incidents.
-- **Compliance red lines** (`docs/PATTERNS.md` pattern 10) apply to every deployment change: LinkedIn never scraped, RFC 8058 unsubscribe honored, dry-run default on anything new.
+- Coolify-managed volume snapshots plus Postgres logical dumps (`pg_dump`) on
+  a schedule; **restore-tested monthly** — a backup that has never been
+  restored is not a backup.
+- Warmbly: run `make doctor` after every upgrade; pin the Warmbly version in
+  Coolify and read the changelog before bumping (Apache 2.0 is irrevocable
+  for existing versions, so upgrades are deliberate, not automatic).
+- Amazon SES remains configured as overflow fallback only (Decision 2).
+- Fleet growth beyond one VPS: use Coolify's multi-server mode; Warmbly Go
+  workers scale horizontally by design.
