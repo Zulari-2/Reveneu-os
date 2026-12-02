@@ -1,0 +1,1410 @@
+{
+  "id": "DysRSTKrn5GLcOZV",
+  "name": "Meeting Reminder AI Agent",
+  "active": false,
+  "isArchived": false,
+  "versionId": "470810ae-7908-4437-8c7c-e3d9f7a0a7fa",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "createdAt": "2026-12-02T10:41:46.763Z",
+  "updatedAt": "2026-12-02T10:54:37.825Z",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Check Time Remaining",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Time Remaining": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Send a message9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message3": {
+      "main": [
+        [
+          {
+            "node": "Send a message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message4": {
+      "main": [
+        [
+          {
+            "node": "Send a message7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message7": {
+      "main": [
+        [
+          {
+            "node": "Vixa AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message8": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1616,
+        528
+      ],
+      "id": "72c5fd89-3778-48aa-9e16-513cb7f8f25c"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1376,
+        592
+      ],
+      "id": "5a9cc2ad-f68c-4653-9e96-825ec9c6eec0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk",
+          "mode": "list",
+          "cachedResultName": "Sales AI Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1336467031,
+          "mode": "list",
+          "cachedResultName": "Full_context test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk/edit#gid=1336467031"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Meeting Booked By ",
+              "lookupValue": "Appointment Setter"
+            },
+            {
+              "lookupColumn": "Meeting Confirmation Sent",
+              "lookupValue": "Yes"
+            },
+            {
+              "lookupColumn": "Reschedule_Meeting ",
+              "lookupValue": "No"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1168,
+        592
+      ],
+      "id": "f0ce1f11-5e63-4691-a679-2f060aa02d33",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -960,
+        608
+      ],
+      "id": "00117053-a7ea-45d8-8691-d8ed19ba766b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code Node: Intelligent Meeting Reminder Logic\n// This code processes each lead, calculates time to meeting start,\n// and checks against defined reminder windows (10-minute poll interval).\n// Only outputs items for reminders that are due and not yet sent (\"Yes\").\n// Outputs include the full lead data + 'reminderType' for downstream branching (e.g., email templates).\n\nconst output = [];\nconst now = new Date(); // Assumes server time aligns with meeting timezones (PKT recommended; adjust if needed)\n\n// Define reminder thresholds in minutes (maxMin = upper bound, minMin = lower bound for 10-min window)\n// - Sends only if time left is within the window AND flag != \"Yes\"\n// - Windows prevent duplicates and handle polling timing\n// - For 5-min: allow slight overrun (-5) to catch edge cases\nconst thresholds = [\n  { type: '24_hour_reminder', maxMin: 1440, minMin: 1430, column: ' Reminder_24 hrs' },\n  { type: '12_hour_reminder', maxMin: 720, minMin: 710, column: 'Reminder_12Hrs' },\n  { type: '1_hour_reminder', maxMin: 60, minMin: 50, column: 'Reminder_1Hr' },\n  { type: '20_min_reminder', maxMin: 20, minMin: 10, column: 'Reminder_20mins' },\n  { type: '5_min_reminder', maxMin: 5, minMin: -5, column: 'Reminder_5mins' }\n];\n\nfor (const item of items) {\n  const json = item.json;\n\n  // Basic eligibility checks\n  if (!json['Meeting Booked'] || json['Meeting Booked'] !== true) continue;\n  if (!json['Meeting Date'] || !json['Meeting Start Time']) continue;\n\n  // Parse meeting datetime (format: YYYY-MM-DD + HH:MM → assumes local/server timezone)\n  const meetingStr = `${json['Meeting Date']}T${json['Meeting Start Time']}:00`;\n  const meetingTime = new Date(meetingStr);\n  if (isNaN(meetingTime.getTime())) continue; // Invalid date/time → skip\n\n  const timeToMeetingMs = meetingTime.getTime() - now.getTime();\n  if (timeToMeetingMs <= 0) continue; // Meeting already started/passed\n\n  const timeToMeetingMin = timeToMeetingMs / (1000 * 60);\n\n  // Check each reminder independently\n  for (const th of thresholds) {\n    // Reminder due if within window AND not already sent\n    if (\n      timeToMeetingMin <= th.maxMin &&\n      timeToMeetingMin > th.minMin &&\n      json[th.column] !== 'Yes'\n    ) {\n      output.push({\n        json: {\n          ...json,\n          reminderType: th.type,          // Used downstream for email subject/body branching\n          row_number: json.row_number     // For Google Sheets update later\n        }\n      });\n      // Note: Multiple reminders could output if overlapping (rare), but downstream can handle\n    }\n  }\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        256
+      ],
+      "id": "1abb983e-95f7-4d6e-8c46-403e91aefce2",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af1670c1-384c-4ceb-8498-287665daf19c",
+              "name": "Time Remaining ",
+              "value": "={{ \n  (() => {\n    const now = DateTime.now();\n    const meetingDate = $json[\"Meeting Date\"];\n    const startTime = DateTime.fromFormat(`${meetingDate} ${$json[\"Meeting Start Time\"]}`, \"yyyy-MM-dd HH:mm\");\n    const endTime = DateTime.fromFormat(`${meetingDate} ${$json[\"Meeting End Time\"]}`, \"yyyy-MM-dd HH:mm\");\n    \n    // Check if the meeting start time is after the current time\n    if (now < startTime) {\n      const remainingTime = startTime.diff(now, ['hours', 'minutes']).toObject();\n      const hours = Math.floor(remainingTime.hours || 0);\n      const minutes = Math.floor(remainingTime.minutes || 0);\n      \n      if (hours > 0) {\n        return `${hours} Hour${hours === 1 ? '' : 's'} Remaining`;\n      } else if (minutes > 0) {\n        return `${minutes} Minute${minutes === 1 ? '' : 's'} Remaining`;\n      }\n    } else if (now < endTime) {\n      // If the meeting has started but not ended, it's still ongoing\n      return \"Meeting is ongoing\";\n    } else {\n      // Meeting has ended\n      return \"Meeting Ended\";\n    }\n  })()\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -752,
+        688
+      ],
+      "id": "bdee345b-9807-4944-a00d-f36ffd4962e4",
+      "name": "Check Time Remaining"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "7a910876-368e-45ae-93b6-5165ab55dc12",
+                    "leftValue": "={{ parseInt($json[\"Time Remaining \"].split(' ')[0]) <= 24 && parseInt($json[\"Time Remaining \"].split(' ')[0]) > 12 ? true : false }}",
+                    "rightValue": "true",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Reminder_24hrs"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c435da60-1716-407f-9127-827e3cfb6ac5",
+                    "leftValue": "={{ parseInt($json[\"Time Remaining \"].split(' ')[0]) <= 12 && parseInt($json[\"Time Remaining \"].split(' ')[0]) > 1 ? true : false }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Reminder_12hrs"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5ef8df52-c9fd-44d2-97ab-c0d26613e76b",
+                    "leftValue": "={{ parseInt($json[\"Time Remaining \"].split(' ')[0]) <= 12 && parseInt($json[\"Time Remaining \"].split(' ')[0]) > 1 ? true : false }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Reminder_1hr"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0a910879-7749-4342-bfaa-26ed2630b547",
+                    "leftValue": "={{ parseInt($json[\"Time Remaining \"].split(' ')[0]) <= 12 && parseInt($json[\"Time Remaining \"].split(' ')[0]) > 1 ? true : false }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Reminder_20mins"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f8a09d55-ecd1-46f9-8f56-1ec4d38ca995",
+                    "leftValue": "={{ $json[\"Time Remaining \"].includes('Minute') && parseInt($json[\"Time Remaining \"].split(' ')[0]) <= 10 && parseInt($json[\"Time Remaining \"].split(' ')[0]) > 0 ? true : false }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5min_reminder"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6c81a902-3d23-4df6-98f1-c9ff9de2a40d",
+                    "leftValue": "={{ $json[\"Time Remaining \"] }}",
+                    "rightValue": "Meeting Ended",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Meeting Ended"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -560,
+        624
+      ],
+      "id": "117a581c-2c0f-4f4e-9463-f9295ad3af86",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "45a8556d-b2d7-43e5-a93f-19150339953c",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "No",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "5126c6ae-486b-40a1-81ad-24e5f5741180",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -320,
+        96
+      ],
+      "id": "850b10e1-b898-4dae-a8be-b548d59e81f6",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ddf29a35-31a1-4c73-bce0-a333b56473d7",
+      "name": "Send a message",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "45a8556d-b2d7-43e5-a93f-19150339953c",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "No",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "5126c6ae-486b-40a1-81ad-24e5f5741180",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -272,
+        384
+      ],
+      "id": "b18a3b36-763f-425e-9d27-88c951dcbb60",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        208
+      ],
+      "id": "431a3313-e3dd-4a28-8958-8c0f8af5e6f2",
+      "name": "Send a message1",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "45a8556d-b2d7-43e5-a93f-19150339953c",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "No",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "5126c6ae-486b-40a1-81ad-24e5f5741180",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -144,
+        528
+      ],
+      "id": "4e8d5ce2-1a84-48b7-ba28-3a260e19e339",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        352
+      ],
+      "id": "f256ebf1-d340-41be-9d1c-f17ae1fba8f9",
+      "name": "Send a message2",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "45a8556d-b2d7-43e5-a93f-19150339953c",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "No",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "5126c6ae-486b-40a1-81ad-24e5f5741180",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        704
+      ],
+      "id": "a623a7a9-9ec4-4c75-9c1e-0c90224f1c6f",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        688
+      ],
+      "id": "9cb72650-2d69-42ef-a3ec-b19e28789f1c",
+      "name": "Send a message3",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "45a8556d-b2d7-43e5-a93f-19150339953c",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "No",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "5126c6ae-486b-40a1-81ad-24e5f5741180",
+              "leftValue": "={{ $('Loop Over Items').item.json[\" Reminder_24 hrs\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -96,
+        960
+      ],
+      "id": "6e010d19-5ab0-4dcc-ad6b-e149db298864",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        896
+      ],
+      "id": "29f2dffb-6b79-4909-8580-7b3fc39c52d9",
+      "name": "Send a message4",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc",
+          "mode": "list",
+          "cachedResultName": "LEAD GEN JOE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788169731,
+          "mode": "list",
+          "cachedResultName": "LeadDataMaster",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit#gid=1788169731"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email Address"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        512
+      ],
+      "id": "f9d71755-34fe-496f-9f1d-9aadd4bf89b1",
+      "name": "Get row(s) in sheet1"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "! hour left",
+        "message": "Report",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        512
+      ],
+      "id": "992443aa-cae7-46f9-a1c6-1a57ec854a4a",
+      "name": "Send a message5",
+      "webhookId": "985184d7-e4bf-4e8a-ae18-744c25a7bff6"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "! hour left",
+        "message": "Report",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        496,
+        688
+      ],
+      "id": "984fcac3-ed99-4476-9251-6684679c6fe3",
+      "name": "Send a message6",
+      "webhookId": "985184d7-e4bf-4e8a-ae18-744c25a7bff6"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        896
+      ],
+      "id": "a858ba30-f872-4376-840d-8018bcc35d0d",
+      "name": "Send a message7",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        0
+      ],
+      "id": "200a8d69-226b-4e74-8eab-4c7640b1d300",
+      "name": "Send a message8",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "= {{ $json[\"Time Remaining \"] }} Till meeting ",
+        "emailType": "text",
+        "message": "zxc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        208
+      ],
+      "id": "e9e57abf-73a6-46c2-bd47-237394daf4ac",
+      "name": "Send a message9",
+      "webhookId": "97883915-f36b-4462-8b79-45b6fc348082"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "KDDXdRb26b3X8Lr0",
+          "mode": "list",
+          "cachedResultName": "My Sub-Workflow 1",
+          "cachedResultUrl": "/workflow/KDDXdRb26b3X8Lr0"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        528,
+        896
+      ],
+      "id": "be9e32f7-5027-42f5-bf39-0e5c1d985d33",
+      "name": "Vixa AI"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk",
+          "mode": "list",
+          "cachedResultName": "Sales AI Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1336467031,
+          "mode": "list",
+          "cachedResultName": "Full_context test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk/edit#gid=1336467031"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Channel",
+              "displayName": "Channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message Direction",
+              "displayName": "Message Direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message Type",
+              "displayName": "Message Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message Body",
+              "displayName": "Message Body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Reasoning",
+              "displayName": "AI Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Response",
+              "displayName": "AI Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message_ID",
+              "displayName": "Message_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Context Thread ID",
+              "displayName": "Context Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Processed_At",
+              "displayName": "Processed_At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Interaction Date",
+              "displayName": "Last Interaction Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Agent Action",
+              "displayName": "Last Agent Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Calendly Link",
+              "displayName": "Last Calendly Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Calendly Clicked",
+              "displayName": "Calendly Clicked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Include AI Appointment Link",
+              "displayName": "Include AI Appointment Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Appointment Clicks",
+              "displayName": "AI Appointment Clicks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Opened",
+              "displayName": "Email Opened",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Booked By ",
+              "displayName": "Meeting Booked By ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Booked",
+              "displayName": "Meeting Booked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Date",
+              "displayName": "Meeting Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Start Time",
+              "displayName": "Meeting Start Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting End Time",
+              "displayName": "Meeting End Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event-link",
+              "displayName": "Event-link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting_Platform ",
+              "displayName": "Meeting_Platform ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Support Tag",
+              "displayName": "Support Tag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Requires Human",
+              "displayName": "Requires Human",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Resolution Status",
+              "displayName": "Resolution Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Confirmation Sent",
+              "displayName": "Meeting Confirmation Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Replied to Confirmation",
+              "displayName": "Lead Replied to Confirmation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reschedule_Meeting ",
+              "displayName": "Reschedule_Meeting ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " Reminder_24 hrs",
+              "displayName": " Reminder_24 hrs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder_12Hrs",
+              "displayName": "Reminder_12Hrs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder_1Hr",
+              "displayName": "Reminder_1Hr",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder_20mins",
+              "displayName": "Reminder_20mins",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder_5mins",
+              "displayName": "Reminder_5mins",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting_Attended",
+              "displayName": "Meeting_Attended",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        592,
+        0
+      ],
+      "id": "925aadcc-65f1-46bb-913a-bee569f43a8f",
+      "name": "Append row in sheet"
+    }
+  ],
+  "activeVersion": null,
+  "tags": [],
+  "meta": null,
+  "parentFolderId": null,
+  "scopes": [
+    "workflow:create",
+    "workflow:delete",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update",
+    "workflow:updateRedactionSetting"
+  ],
+  "canExecute": true
+}
