@@ -1,0 +1,128 @@
+# Revenue OS v3 — platform core blueprint (Coolify "Docker Compose" resource).
+#
+# This file is a REFERENCE BLUEPRINT: pin every moving tag (:latest/:main)
+# to an exact released version before production, and prefer Coolify
+# one-click templates where available. Warmbly is NOT in this file — it
+# installs and manages its own control-plane/worker stack via its official
+# installer (see coolify/README.md, phase 2).
+#
+# Exposure rule: Coolify's Traefik issues TLS per service. Public domains
+# ONLY for Warmbly UI/API, Cal.com and tracking. n8n gets NO public domain.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16      # PIN exact version before production
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  valkey:
+    image: valkey/valkey:8.1-alpine    # PIN
+    command: ["valkey-server", "--requirepass", "${VALKEY_PASSWORD}"]
+    volumes:
+      - valkeydata:/data
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable   # PIN
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
+      DATABASE_URL: ${DATABASE_URL}
+      # provider keys + model routing config are set in Coolify
+    volumes:
+      - litellm-config:/app/config
+
+  reacher:
+    image: reacherhq/backend:latest    # PIN — AGPL backend; core library MIT
+    environment:
+      REACHER_SECRET_TOKEN: ${REACHER_SECRET_TOKEN}
+    # listens on 8080 internally; no public domain
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest   # PIN — internal-only (SUL)
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_HOST: ${N8N_HOST}
+      N8N_PROTOCOL: ${N8N_PROTOCOL}
+      WEBHOOK_URL: ${WEBHOOK_URL}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_DB}
+      DB_POSTGRESDB_USER: ${POSTGRES_USER}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - n8ndata:/home/node/.n8n
+    # NO public domain label here — VPN access only
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1      # PIN
+    volumes:
+      - kumadata:/app/data
+
+  nocodb:
+    image: nocodb/nocodb:latest        # PIN — AGPL, used over network only
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NC_DB: ${NOCODB_DB_URL}
+    volumes:
+      - nocodbdata:/usr/app/data
+
+  calcom:
+    image: calcom/cal.com:latest       # PIN — or deploy via Coolify one-click template
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      CALCOM_ENCRYPTION_KEY: ${CALCOM_ENCRYPTION_KEY}
+      NEXT_PUBLIC_WEBAPP_URL: ${NEXT_PUBLIC_WEBAPP_URL}
+      DATABASE_URL: ${CALCOM_DATABASE_URL}
+    # public domain via Coolify proxy (tenant-facing booking pages)
+
+  grafana:
+    image: grafana/grafana:latest      # PIN — AGPL, used over network only
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    volumes:
+      - grafanadata:/var/lib/grafana
+
+  prometheus:
+    image: prom/prometheus:latest      # PIN
+    volumes:
+      - promconfig:/etc/prometheus
+      - promdata:/prometheus
+
+  # Phase 3: research worker (Crawl4AI + Playwright, public web only, no
+  # LinkedIn). Built from the repo's research-worker Dockerfile when the
+  # phase 3 code lands — placeholder kept here for planning.
+  # research-worker:
+  #   build: ./research-worker
+
+volumes:
+  pgdata:
+  valkeydata:
+  litellm-config:
+  n8ndata:
+  kumadata:
+  nocodbdata:
+  grafanadata:
+  promconfig:
+  promdata:
