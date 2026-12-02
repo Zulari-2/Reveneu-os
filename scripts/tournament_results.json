@@ -1,0 +1,50 @@
+{
+  "A. n8n-center (current)": {
+    "base_score": 3.14,
+    "avg_penalty": 6.836,
+    "final_mean": 0.0,
+    "final_p10": 0.0,
+    "final_p90": 0.0,
+    "win_rate": 0.0
+  },
+  "B. Code-first (all custom)": {
+    "base_score": 6.56,
+    "avg_penalty": 2.89,
+    "final_mean": 3.669,
+    "final_p10": 2.404,
+    "final_p90": 4.837,
+    "win_rate": 0.0
+  },
+  "C. Full open-stack (Warmbly core)": {
+    "base_score": 8.32,
+    "avg_penalty": 1.471,
+    "final_mean": 6.825,
+    "final_p10": 5.753,
+    "final_p90": 7.804,
+    "win_rate": 0.095
+  },
+  "D. Temporal + custom workers": {
+    "base_score": 7.425,
+    "avg_penalty": 2.097,
+    "final_mean": 5.339,
+    "final_p10": 4.17,
+    "final_p90": 6.52,
+    "win_rate": 0.01
+  },
+  "E. Windmill + scripts": {
+    "base_score": 7.13,
+    "avg_penalty": 2.426,
+    "final_mean": 4.728,
+    "final_p10": 3.515,
+    "final_p90": 5.936,
+    "win_rate": 0.0
+  },
+  "F. Hybrid: n8n orchestration + Warmbly engine + Coolify ops": {
+    "base_score": 8.59,
+    "avg_penalty": 1.385,
+    "final_mean": 7.174,
+    "final_p10": 6.201,
+    "final_p90": 8.161,
+    "win_rate": 0.895
+  }
+}
