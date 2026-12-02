@@ -1,0 +1,3909 @@
+{
+  "id": "ZCc0tV0d9nex4rqP",
+  "name": "Inbox AI Agent",
+  "active": false,
+  "isArchived": false,
+  "versionId": "f642ae67-0659-414b-bade-d8230c3490f9",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "createdAt": "2026-12-02T10:37:24.535Z",
+  "updatedAt": "2026-12-02T10:54:10.341Z",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "connections": {
+    "Extract Email Address": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Categorisation": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Call Sales Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call CSR Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark as Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Sales Agent": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call CSR Agent": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Importance Scoring": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Categorisation",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Email Address",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "THREAD",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser6": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Fix Email Format",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fix Email Format": {
+      "main": [
+        [
+          {
+            "node": "Categorisation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Importance Scoring",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Note - Input": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Contact": {
+      "main": [
+        [
+          {
+            "node": "Create Note - Input1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Name Finder",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Name Finder": {
+      "main": [
+        [
+          {
+            "node": "Create Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Note - Input1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "In CRM?": {
+      "main": [
+        [
+          {
+            "node": "Create Note - Input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Name Finder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Fix Email Format",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Categorisation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Format Notes into Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Name Finder",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Importance Scoring",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Split Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "THREAD": {
+      "main": [
+        [
+          {
+            "node": "Code3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code3": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "List Unread Messages": {
+      "main": [
+        [
+          {
+            "node": "Check if Messages Exist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Messages Exist": {
+      "main": [
+        [
+          {
+            "node": "Extract Message IDs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Message IDs": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Messages": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Limit3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Full Message Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Full Message Details": {
+      "main": [
+        [
+          {
+            "node": "Parse Email Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Email Data": {
+      "main": [
+        [
+          {
+            "node": "Split Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as Read": {
+      "main": [
+        [
+          {
+            "node": "Importance Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Advanced Filter": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing Contact?": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Existing Contact?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Field": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Fix Email Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "In CRM?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "List Unread Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Split Messages1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Unread Messages1": {
+      "main": [
+        [
+          {
+            "node": "Check if Messages Exist1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Messages Exist1": {
+      "main": [
+        [
+          {
+            "node": "Extract Message IDs1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Messages1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Message IDs1": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Messages1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Limit2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Full Message Details1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Full Message Details1": {
+      "main": [
+        [
+          {
+            "node": "Parse Email Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Email Data1": {
+      "main": [
+        [
+          {
+            "node": "Split Messages1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "List Unread Messages1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Advanced Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out2": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Unread Messages2": {
+      "main": [
+        [
+          {
+            "node": "Check if Messages Exist2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Messages Exist2": {
+      "main": [
+        [
+          {
+            "node": "Extract Message IDs2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Messages2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Message IDs2": {
+      "main": [
+        [
+          {
+            "node": "Split Out2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Messages2": {
+      "main": [
+        [
+          {
+            "node": "Limit1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Full Message Details2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Full Message Details2": {
+      "main": [
+        [
+          {
+            "node": "Parse Email Data2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Email Data2": {
+      "main": [
+        [
+          {
+            "node": "Split Messages2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger3": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "List Unread Messages2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Split Messages2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit1": {
+      "main": [
+        [
+          {
+            "node": "Sender_Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sender_Email": {
+      "main": [
+        [
+          {
+            "node": "sender_email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit2": {
+      "main": [
+        [
+          {
+            "node": "Sender_Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit3": {
+      "main": [
+        [
+          {
+            "node": "Sender_Email2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sender_Email2": {
+      "main": [
+        [
+          {
+            "node": "sender_email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sender_Email1": {
+      "main": [
+        [
+          {
+            "node": "sender_email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sender_email": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "/**\n * n8n Function node – Group e‑mails by thread + add dateTime\n * Output structure:\n * [\n *   {\n *     threadId: '…',\n *     emails: [\n *       { dateTime:'2025‑04‑19T17:56:43+10:00', from:'rep'|'customer', message:'…' },\n *       …\n *     ]\n *   },\n *   …\n * ]\n */\n\nconst REP_ADDRESSES = [\n  'kiaghasem.dev@gmail.com'\n].map(a => a.toLowerCase());\n\n/* ---------- helpers ---------- */\nfunction decodeBody(payload) {\n  if (payload?.body?.data) return b64(payload.body.data);\n\n  if (Array.isArray(payload?.parts)) {\n    const part =\n      payload.parts.find(p => p.mimeType === 'text/plain' && p.body?.data) ??\n      payload.parts.find(p => p.mimeType === 'text/html'  && p.body?.data);\n    if (part) return b64(part.body.data);\n  }\n  return '';\n}\n\nfunction b64(str) {\n  const normalised = str.replace(/-/g, '+').replace(/_/g, '/');\n  return Buffer.from(normalised, 'base64').toString('utf8');\n}\n\nfunction whoIsSender(fromHeader) {\n  const match = fromHeader.match(/<([^>]+)>/);\n  const email = (match ? match[1] : fromHeader).trim().toLowerCase();\n  return REP_ADDRESSES.includes(email) ? 'rep' : 'customer';\n}\n\n/** Convert Gmail internalDate (ms since epoch) ➜ ISO‑8601 in Australia/Sydney */\nfunction formatDateTime(internalDate) {\n  const date = new Date(Number(internalDate));\n  return new Intl.DateTimeFormat('en-AU', {\n    timeZone: 'Australia/Sydney',\n    year:   'numeric',\n    month:  '2-digit',\n    day:    '2-digit',\n    hour:   '2-digit',\n    minute: '2-digit',\n    second: '2-digit',\n    hour12: false,\n  }).format(date)                         // \"19/04/2025, 17:56:43\"\n    .replace(',', '')                     // remove comma\n    .replace(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/, '$3-$2-$1') // to YYYY‑MM‑DD\n    .replace(' ', 'T') + '+10:00';        // add ISO T separator + offset\n}\n\n/* ---------- main ---------- */\nconst rawItems = $input.all();\nconst threads = new Map();\nconst orderedThreads = [];\n\nfor (const { json } of rawItems) {\n  const threadId = json.threadId;\n  if (!threads.has(threadId)) {\n    const newThread = { threadId, emails: [] };\n    threads.set(threadId, newThread);\n    orderedThreads.push(newThread);\n  }\n\n  const emailObj = {\n    dateTime: formatDateTime(json.internalDate),\n    from:     whoIsSender(json.From ?? json.from ?? ''),\n    message:  decodeBody(json.payload),\n  };\n\n  threads.get(threadId).emails.push(emailObj);\n}\n\nreturn orderedThreads.map(t => ({ json: t }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3376,
+        592
+      ],
+      "id": "cf149205-8a54-4417-928a-4a46c0b58f5a",
+      "name": "Reformat Thread"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7e33598c-17cb-497a-88f5-9cd3583211f7",
+              "name": "emailAddress",
+              "value": "={{ $json.From }}",
+              "type": "string"
+            },
+            {
+              "id": "3ee95587-c503-42bf-8625-ce60b28569d7",
+              "name": "threadIdToMatch",
+              "value": "={{ $json.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "3c21c0cc-06d4-41b0-86c2-fee9032fdc12",
+              "name": "messageId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3904,
+        912
+      ],
+      "id": "f2eccf4f-a34e-4222-b260-5cd26f548f37",
+      "name": "Extract Email Address"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=A new email has just been received. \n\nHere's the email:\n\n{{ $json.output.newProspectEmail }}\n\nHere's the summary of the email thread: \n\n{{ $json.output.previousEmails || \"No previous emails in this thread\"}}\n\nWe checked the email address in our CRM. Here's all the notes we found on the account associated with the email address: \n\n{{ $('Edit Fields').item.json.notes }}\n\nCategorise according to instructions. ",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You work at Kamexa which is an AI Automation Agency. \n\nYou're responsible for categorising inbound emails as Sales, Customer Service or Other. \n\nTo do this you must read through the thread of that email (previous emails) and classify accordingly. \n\n1. Sales: \nSales emails are those should be handled by the sales department of Kamexa. They will be related to a potential sales or revenue opportunity for Kamexa. \n\n2. Customer Service: \nThese emails are those that should be handles by the CSR team at Kamexa. They are support emails that should be handled by the admin team. \n\n3. Other: \nThese are all other emails not related to Sales or CSR. They might be finance related, promotional, spam etc. \n\n# Additional Instructions\n\n- Your output must follow the schema defined. \n- If the email is just a \"thank you\" email or does not require a reply, then classify it as 'Other'. "
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        6896,
+        864
+      ],
+      "id": "3e67b6b9-f212-4dc6-be0b-76adfd7661ad",
+      "name": "Categorisation"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.category }}",
+                    "rightValue": "Sales",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ac58a9f7-d5fd-43d0-81c1-97ba407e58d3"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sales"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3171ef88-047f-4219-bbb9-47d8df055f05",
+                    "leftValue": "={{ $json.output.category }}",
+                    "rightValue": "Customer Service",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Customer Service"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1138c384-3766-450a-8097-13e484b0b2bc",
+                    "leftValue": "={{ $json.output.category }}",
+                    "rightValue": "Other",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Other"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        7616,
+        864
+      ],
+      "id": "2c551ca4-a558-4a40-9830-a0582a3f64f3",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "sKOdI1101ltZR10Y",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/sKOdI1101ltZR10Y",
+          "cachedResultName": "Quick Reply Ruby"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "threadId": "={{ $('Merge1').item.json.threadId }}",
+            "messageId": "={{ $('Merge1').item.json.messageId }}",
+            "emailAddress": "={{ $('Merge1').item.json.emailAddress }}",
+            "notes": "={{ $('Edit Field').item.json.notes }}",
+            "newEmail": "={{ $('Fix Email Format').item.json.output.newProspectEmail }}",
+            "contactId": "={{ $('Merge1').item.json.emailAddress }}",
+            "threadSummary": "={{ $('Fix Email Format').item.json.output.previousEmails || \"No prior emails in thread\"}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "emailAddress",
+              "displayName": "emailAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "threadId",
+              "displayName": "threadId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "messageId",
+              "displayName": "messageId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "notes",
+              "displayName": "notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "newEmail",
+              "displayName": "newEmail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "threadSummary",
+              "displayName": "threadSummary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "contactId",
+              "displayName": "contactId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "accesstoken",
+              "displayName": "accesstoken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        8096,
+        160
+      ],
+      "id": "7be27ab1-e1a0-4177-9a82-5f1c267383cd",
+      "name": "Call Sales Agent"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "mqRbXbjHD1XGWnV1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/mqRbXbjHD1XGWnV1",
+          "cachedResultName": "Quick Reply Sally"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        8416,
+        1056
+      ],
+      "id": "8151a41b-e615-4dcf-b3ae-5f9047ad15b9",
+      "name": "Call CSR Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an email-triage assistant. Your job is to read an incoming email (subject and body) and decide whether it is important/urgent or not. \n\nCriteria for “important” include, but are not limited to:\n- Requests or questions from executives, VIP clients, stakeholders, or regulators  \n- Deadline-driven tasks, legal matters, compliance issues, billing or payment problems  \n- System outages, security incidents, or anything impacting operations or reputation  \n- Explicit markers like “urgent,” “ASAP,” “immediately,” or “time-sensitive”  \n- Issues requiring coordination across teams or elevated visibility  \n- Any email from a current, past, future or potential customer \n\nOtherwise, it's 'Not'.\n\nPromotional emails or other companies selling us a service via email is Not important. \n\nYour output must follow the defined schema. \n\nDo not output anything else—no explanations, no extra text.\n  \n",
+        "hasOutputParser": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        7952,
+        1824
+      ],
+      "id": "0cc7aada-1c67-4eb4-8ce5-6c077a5a3a65",
+      "name": "Importance Scoring"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.label }}",
+                    "rightValue": "Important",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "4ca65b81-0ba9-4818-9206-102af38cc525"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Important"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ff128519-0bef-4f70-833a-37bdb6f459d6",
+                    "leftValue": "={{ $json.output.label }}",
+                    "rightValue": "Not",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Not Important"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        8416,
+        1824
+      ],
+      "id": "7dde8630-6bb2-4f5f-9fd4-f55a450052d4",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"category\": {\n      \"type\": \"string\",\n      \"description\": \"'Sales', 'Customer Service' or 'Other'.\"\n    }\n  },\n  \"required\": [\n    \"category\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        7120,
+        1104
+      ],
+      "id": "163c8db6-c9cc-472d-ba55-064c1ad8bc3b",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $json.contacts[0].id }}/notes",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR-API-HERE"
+            },
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Version",
+              "value": "2021-07-28  "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4432,
+        208
+      ],
+      "id": "22c3a2ab-284f-4792-8189-0219c5de7bbc",
+      "name": "Get All Notes"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * n8n - Function node\n * Converts the “notes” array on each item into a single Markdown string.\n * Resulting items look like:  { json: { notes: \"Note#1:\\n2025-04-26T03:56:06.568Z\\n…\\n\\nNote#2:\\n…\" } }\n */\n\nreturn items.map(item => {\n\t// Guard against missing or malformed data\n\tconst noteArray = Array.isArray(item.json.notes) ? item.json.notes : [];\n\n\t//  Build the combined note string\n\tconst combinedNotes = noteArray\n\t\t.map((note, idx) =>\n\t\t\t`Note#${idx + 1}:\\n${note.dateAdded}\\n${note.body || ''}`)\n\t\t.join('\\n\\n');          // blank line between notes\n\n\t//  Output a brand-new item that keeps only the “notes” field\n\treturn {\n\t\tjson: {\n\t\t\tnotes: combinedNotes,\n\t\t},\n\t};\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4784,
+        192
+      ],
+      "id": "3b624d6c-771e-4c6d-9ea3-4777977238ee",
+      "name": "Format Notes into Markdown"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3216,
+        896
+      ],
+      "id": "45c4ea59-74bd-46b3-9d6a-dc589e40e74e",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3744,
+        1472
+      ],
+      "id": "f01ad9e3-1e1d-4f24-8e23-a423934225d8",
+      "name": "Done"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"newProspectEmail\": {\n      \"type\": \"string\",\n      \"description\": \"The body content of the new email received by the prospect which we need to answer.\"\n    },\n      \"previousEmails\": {\n      \"type\": \"string\",\n      \"description\": \"Summary of previous emails in the same thread in dotpoint format. If only one email then leave this empty.\"\n    }\n  },\n  \"required\": [\n    \"newProspectEmail\",\n    \"previousEmails\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        6528,
+        1056
+      ],
+      "id": "7c2575b3-4412-4dc0-ba8a-ad4c5ba2af67",
+      "name": "Structured Output Parser6"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Here's a new email thread in JSON String: \n\n{{ $('Merge1').item.json.emails.toJsonString() }}\n\nLead Previous Emails (If Any)\n{{ $json.notes }}\n",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You're an inbox manager. A new email was received in your inbox.   \n\nThe emails are given to you in JSON String formatting.   \n\nYour job is to reformat them into an easier readable format by following below steps.   \n\nYou must:   \n\n1. Identify the newest email which was just recived and extract this email.   \nThis email will be have just been received just now (exact time now = {{ $now }}). Each email has the previous email at the end of it so you must determine when it is referencing a previous email and remove that so the final output is just the new email body. Put this in the newPorspectEmail parameter of your output. This email will always be from the Customer. \n\n2. Summarise the previous emails in the thread in dotpoint format so your manager can quickly read over it for context. Put this in the previousEmails parameter.   \nSometimes the email won't have previous emails. In this case just leave the previousEmails parameter empty.\n\nKeep in mind the thread goes from oldest email at top to newest email at the bottom. \n\nYour output must follow the schema defined."
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        6320,
+        864
+      ],
+      "id": "ad7171eb-9fd3-4d34-b6e6-b5ea62ddbab2",
+      "name": "Fix Email Format"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"label\": {\n      \"type\": \"string\",\n      \"description\": \"'Important' for important/urgent emails. 'Not' for all other emails.\"\n    }\n  },\n  \"required\": [\n    \"label\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        8256,
+        2000
+      ],
+      "id": "170cfdd4-3a97-491c-99e0-6e13962e39ab",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $('Search Contact').item.json.contacts[0].id }}/notes",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR-API-HERE"
+            },
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "userId",
+              "value": "YOUR-UID-HERE"
+            },
+            {
+              "name": "body",
+              "value": "=Type: Email\nFrom: Customer\nThreadId: {{ $('Merge1').item.json.threadId }}\n\n{{ $('Fix Email Format').item.json.output.newProspectEmail }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9936,
+        1552
+      ],
+      "id": "755a1a8c-8372-4bc1-9b87-4a5c574664c9",
+      "name": "Create Note - Input",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/contacts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR-API-HERE"
+            },
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"firstName\": \"{{ $json.output.name }}\",\n  \"email\": \"{{ $('Merge1').item.json.emailAddress }}\",\n  \"locationId\": \"YOUR-ID-HERE\"\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        10624,
+        1984
+      ],
+      "id": "6c3d8972-3957-4993-a5ab-d35750f9b3a7",
+      "name": "Create Contact",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"description\": \"name of the person\"\n    }\n  },\n  \"required\": [\n    \"name\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        10464,
+        2176
+      ],
+      "id": "81eb1dc8-aa9a-4f63-8a21-1b8275a82282",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Here's the email: \n\n{{ $('Fix Email Format').item.json.output.newProspectEmail }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=Your job is to read an email and identify the name of the sender. \n\nThey usually put this at the bottom of their email.\n\nYour output must follow the defined schema."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        10208,
+        1984
+      ],
+      "id": "21995118-f00b-4699-9389-600e859eade1",
+      "name": "Name Finder"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $json.contact.id }}/notes",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR-API-HERE"
+            },
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "userId",
+              "value": "YOUR-UID-HERE"
+            },
+            {
+              "name": "body",
+              "value": "=Type: Email\nFrom: Customer\nThreadId: {{ $('Merge1').item.json.threadId }}\n\n{{ $('Fix Email Format').item.json.output.newProspectEmail }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        10928,
+        1984
+      ],
+      "id": "bac715ed-f10d-4f78-9370-4b7630cf0a39",
+      "name": "Create Note - Input1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3aa4ee05-7c16-4513-928d-61dae542a4c3",
+              "leftValue": "={{ $('Search Contact').item.json.contacts[0].id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        9488,
+        1792
+      ],
+      "id": "1923cc03-e7a3-4d4d-806f-4ed54b3ac725",
+      "name": "In CRM?"
+    },
+    {
+      "parameters": {
+        "content": "# FILTER",
+        "height": 968,
+        "width": 2212,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1760,
+        416
+      ],
+      "typeVersion": 1,
+      "id": "d53a10ac-49a7-4876-a82b-6dd4b5be03c3",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# Categorisation ",
+        "height": 1000,
+        "width": 1420,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5392,
+        416
+      ],
+      "typeVersion": 1,
+      "id": "4660d180-9ad8-4a0d-85fb-d5137ac10f52",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# Quick Reply Ruby ",
+        "height": 432,
+        "width": 500,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7888,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "91392a78-a769-4b31-abf8-67887040310a",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "# Quick Support Sally",
+        "height": 400,
+        "width": 500,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        8240,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "042d4bb3-93bc-4361-85e5-a62413aac5fc",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "# Other - Notification",
+        "height": 760,
+        "width": 1580,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7040,
+        1600
+      ],
+      "typeVersion": 1,
+      "id": "c571ca32-1478-43a2-b5cb-bd3ee684868b",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "# Full Context",
+        "height": 1000,
+        "width": 1840,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        8752,
+        1424
+      ],
+      "typeVersion": 1,
+      "id": "85fc315e-4635-46ba-a373-d5d2f49f6d13",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        6208,
+        1072
+      ],
+      "id": "399a3624-210a-4a77-b717-0d5ca5deaf5e",
+      "name": "Groq Chat Model"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        6848,
+        1120
+      ],
+      "id": "50c71f04-097c-4a7f-ae1b-15e3893b4c7f",
+      "name": "Groq Chat Model1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc",
+          "mode": "list",
+          "cachedResultName": "LEAD GEN JOE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1788169731,
+          "mode": "list",
+          "cachedResultName": "LeadDataMaster",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1f17Nk09znGFR-3YYt4Wggq_gyIQsDm9GLygx2jhtypc/edit#gid=1788169731"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email Address",
+              "lookupValue": "={{ $json.emailAddress }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        4560,
+        768
+      ],
+      "id": "6eb8ddfc-16e2-425b-9fbc-987b6cb35a4a",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1llVqvz6BjkEi764Yf7HJEazjkjERaREQxa86sVx5P70",
+          "mode": "list",
+          "cachedResultName": "SALES FULL CONTEXT MEMORY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1llVqvz6BjkEi764Yf7HJEazjkjERaREQxa86sVx5P70/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1llVqvz6BjkEi764Yf7HJEazjkjERaREQxa86sVx5P70/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "EMAIL",
+              "lookupValue": "={{ $json.EMAIL }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        4608,
+        192
+      ],
+      "id": "e135999a-7b56-460a-8d29-3a033c0affdf",
+      "name": "Get row(s) in sheet1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        10208,
+        2176
+      ],
+      "id": "7c5dab72-1b3a-44b2-ad98-bad640f9d676",
+      "name": "Groq Chat Model3"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        7840,
+        2032
+      ],
+      "id": "9c5ca304-afc5-4eb6-bc8a-849a59113738",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "messages",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        736
+      ],
+      "id": "8f651f36-8dc8-4f82-bac3-61e3cf8a09a9",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/threads/{{ $json.threadId }}?format=full\n",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer "
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3472,
+        704
+      ],
+      "id": "f6c7964b-4da8-4316-b879-576ff61263f9",
+      "name": "THREAD"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get Gmail API response\nconst thread = items[0].json;\n\n// Gmail \"full\" format returns messages[] array\n// We take the first message (or loop through all if needed)\nconst message = thread.messages?.[0] || thread;\n\n// Helper: decode Base64URL\nfunction decodeBase64Url(str) {\n  return Buffer.from(str, 'base64').toString('utf-8');\n}\n\nreturn [\n  {\n    json: {\n      id: message.id,\n      threadId: message.threadId,\n      snippet: message.snippet,\n      payload: {\n        partId: message.payload.partId || '',\n        mimeType: message.payload.mimeType || '',\n        filename: message.payload.filename || '',\n        body: {\n          size: message.payload.body.size || 0,\n        },\n        parts: (message.payload.parts || []).map((part, index) => ({\n          partId: part.partId || '',\n          mimeType: part.mimeType || '',\n          filename: part.filename || '',\n          headers: (part.headers || []).map(h => ({\n            name: h.name,\n            value: h.value\n          })),\n          body: {\n            size: part.body.size || 0,\n            data: part.body.data ? decodeBase64Url(part.body.data) : ''\n          }\n        }))\n      }\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3040,
+        560
+      ],
+      "id": "b02bd738-634d-4689-966b-b69b150865c6",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const REP_ADDRESSES = [\n  'kiaghasem.dev@gmail.com'\n].map(a => a.toLowerCase());\n\n// --- Helpers ---\nfunction whoIsSender(headers) {\n  if (!Array.isArray(headers)) return 'customer';\n  const fromHeaderObj = headers.find(h => h.name?.toLowerCase() === 'from');\n  if (!fromHeaderObj) return 'customer';\n  const match = fromHeaderObj.value.match(/<([^>]+)>/);\n  const email = (match ? match[1] : fromHeaderObj.value).trim().toLowerCase();\n  return REP_ADDRESSES.includes(email) ? 'rep' : 'customer';\n}\n\nfunction formatDateTime(internalDate) {\n  if (!internalDate || isNaN(Number(internalDate))) {\n    return new Date().toISOString();\n  }\n  const date = new Date(Number(internalDate));\n  return new Intl.DateTimeFormat('en-AU', {\n    timeZone: 'Australia/Sydney',\n    year: 'numeric',\n    month: '2-digit',\n    day: '2-digit',\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit',\n    hour12: false,\n  }).format(date)\n    .replace(',', '')\n    .replace(/(\\d{2})\\/(\\d{2})\\/(\\d{4})/, '$3-$2-$1')\n    .replace(' ', 'T') + '+10:00';\n}\n\n// --- Main ---\nconst rawItems = $input.all();\nconst threads = new Map();\nconst orderedThreads = [];\n\nfor (const { json } of rawItems) {\n  // --- If it's a Gmail thread API response, messages[0] holds snippet ---\n  const firstMessage = json.messages?.[0] || json;\n  const threadId = firstMessage.threadId || json.threadId || json.id || 'unknown-thread';\n  const snippet = firstMessage.snippet || '';\n\n  if (!threads.has(threadId)) {\n    const newThread = {\n      threadId,\n      threadIdToMatch: threadId, // for merge node\n      emails: []\n    };\n    threads.set(threadId, newThread);\n    orderedThreads.push(newThread);\n  }\n\n  const headersArray = firstMessage.payload?.headers || [];\n  const emailObj = {\n    dateTime: formatDateTime(firstMessage.internalDate),\n    from: whoIsSender(headersArray),\n    message: snippet // now guaranteed from messages[0].snippet\n  };\n\n  threads.get(threadId).emails.push(emailObj);\n}\n\nreturn orderedThreads.map(t => ({ json: t }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3888,
+        704
+      ],
+      "id": "fadee79b-8a5d-4c2c-8e7d-efe18138abcc",
+      "name": "Code3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de29be5b-b778-481a-a2d5-752030296072",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "stickbolt28@gmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "23b76f9e-f425-4761-a291-ed90b5a31891",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "hello@info.n8n.io",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "74ffe6d0-b2d6-4aec-a1ae-4fc9f9682ed8",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "stickbolt1@gmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "88eeacef-cba4-41c8-a878-2fc4155c898f",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "contact@mail.replit.com",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        704
+      ],
+      "id": "1dc54cb1-97c2-4033-80ac-02e806af07db",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "content": "## Getting NEW EMAILS\n**Double click** to edit me. [Guide](https://docs.n8n.io/workflows/sticky-notes/)",
+        "height": 848,
+        "width": 3264,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1696,
+        496
+      ],
+      "typeVersion": 1,
+      "id": "e550a9c5-03ca-4e5e-aedc-c27ceec2e026",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk",
+          "mode": "list",
+          "cachedResultName": "Sales AI Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1336467031,
+          "mode": "list",
+          "cachedResultName": "Full_context test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZlvyF1V3r18DcvK-Icpz7NbixaWFsKC4Xe5KfVrm9rk/edit#gid=1336467031"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email Address",
+              "lookupValue": "={{ $json.emailAddress }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4560,
+        976
+      ],
+      "id": "69dc03cf-bf66-4365-b593-11eb4622ccff",
+      "name": "Get row(s) in sheet2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "is:unread"
+            },
+            {
+              "name": "maxResults",
+              "value": "10"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dc9dc6b2-8104-4f35-b109-a1944d40304d",
+      "name": "List Unread Messages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -1184,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "condition1",
+              "leftValue": "={{ $json.messages }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d7a7bac9-bdb7-4c1a-ba4c-f5768355b987",
+      "name": "Check if Messages Exist",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -816,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b91906e5-323c-41a9-99be-28cb7bace148",
+      "name": "Extract Message IDs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [
+        -576,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "48bcbddd-cd0f-4338-87e8-7b5cf0e1e318",
+      "name": "Split Messages",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -160,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages/{{ $json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "full"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8b5762cd-6bab-47cf-844e-892f25d5a169",
+      "name": "Get Full Message Details",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        96,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Use $json for the incoming Gmail message\nconst message = $json;\n\n// Helper to find header value by name\nfunction getHeader(name) {\n  const headers = message.payload?.headers || [];\n  const header = headers.find(h => h.name?.toLowerCase() === name.toLowerCase());\n  return header ? header.value : '';\n}\n\nconst formatted = {\n  id: message.id || '',\n  threadId: message.threadId || '',\n  snippet: message.snippet || '',\n  payload: {\n    mimeType: message.payload?.mimeType || 'multipart/alternative',\n  },\n  sizeEstimate: message.sizeEstimate || 0,\n  historyId: message.historyId || '',\n  internalDate: message.internalDate || '',\n  labels: (message.labelIds || []).map(label => ({\n    id: label,\n    name: label\n  })),\n  From: getHeader('From'),\n  Subject: getHeader('Subject'),\n  To: getHeader('To')\n};\n\nreturn [{ json: formatted }];\n"
+      },
+      "id": "6f46f371-24d4-4fdf-a704-223b26fecbc0",
+      "name": "Parse Email Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages/{{ $('Merge1').item.json.threadId }}/modify",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "removeLabelIds",
+              "value": "={{\"UNREAD\"}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "81bba258-6ccc-47fa-aac5-30e510468060",
+      "name": "Mark as Read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        7712,
+        1824
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "07540e26-5aa2-4f35-ae89-e2138617e0a8",
+      "name": "No New Messages",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "cccf2e5b-60a4-484e-8a2b-2db3a85b7c24",
+      "name": "Schedule Trigger1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1584,
+        736
+      ],
+      "webhookId": "workflow-trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Advanced Email Filter for n8n\n// Filters out automated, promotional, and non-actionable emails\n// Returns only emails that require AI processing\n\nconst emails = $input.all();\n\n// ========================================\n// FILTER PATTERNS AND RULES\n// ========================================\n\n// 1. Email addresses to filter (sender patterns)\nconst FILTER_SENDER_PATTERNS = [\n  // No-reply addresses\n  /no-?reply@/i,\n  /noreply@/i,\n  /do-?not-?reply@/i,\n  /donotreply@/i,\n  \n  // Mailer daemon and system emails\n  /mailer-daemon@/i,\n  /mail-daemon@/i,\n  /postmaster@/i,\n  /MAILER-DAEMON@/i,\n  \n  // Common automated systems\n  /notifications?@/i,\n  /alerts?@/i,\n  /updates?@/i,\n  /news@/i,\n  /newsletter@/i,\n  /info@/i,\n  /support@/i,\n  /help@/i,\n  /automated?@/i,\n  /auto-?response@/i,\n  \n  // Social media platforms\n  /facebook\\.com/i,\n  /twitter\\.com/i,\n  /x\\.com/i,\n  /linkedin\\.com/i,\n  /instagram\\.com/i,\n  /youtube\\.com/i,\n  /tiktok\\.com/i,\n  /reddit\\.com/i,\n  /pinterest\\.com/i,\n  \n  // Marketing and promotional services\n  /mailchimp\\.com/i,\n  /sendgrid\\.net/i,\n  /amazonses\\.com/i,\n  /mailgun\\.org/i,\n  /sparkpostmail/i,\n  /mandrillapp\\.com/i,\n  /postmarkapp\\.com/i,\n  \n  // Common service providers\n  /google\\.com/i,\n  /accounts\\.google/i,\n  /google-analytics/i,\n  /googlemail\\.com/i,\n  /email\\.openai\\.com/i,\n  /slack\\.com/i,\n  /github\\.com/i,\n  /gitlab\\.com/i,\n  /bitbucket\\.org/i,\n  /atlassian\\.com/i,\n  /zoom\\.us/i,\n  /dropbox\\.com/i,\n  /microsoft\\.com/i,\n  /apple\\.com/i,\n  /amazonses\\.com/i,\n];\n\n// 2. Subject line patterns to filter\nconst FILTER_SUBJECT_PATTERNS = [\n  // Delivery failures and bounces\n  /delivery status notification/i,\n  /delivery failure/i,\n  /mail delivery/i,\n  /undelivered mail/i,\n  /returned mail/i,\n  /bounce notification/i,\n  /address not found/i,\n  /message not delivered/i,\n  /failure notice/i,\n  /non-delivery/i,\n  /NDR:/i,\n  \n  // Auto-replies\n  /out of office/i,\n  /automatic reply/i,\n  /auto-?reply/i,\n  /away from/i,\n  /vacation response/i,\n  /currently unavailable/i,\n  /I am out/i,\n  \n  // Security and account notifications\n  /security alert/i,\n  /security notification/i,\n  /password reset/i,\n  /password change/i,\n  /verify your/i,\n  /verification code/i,\n  /confirm your/i,\n  /account activity/i,\n  /suspicious activity/i,\n  /login attempt/i,\n  /new sign-?in/i,\n  /access granted/i,\n  /permission granted/i,\n  \n  // Marketing and promotional\n  /unsubscribe/i,\n  /newsletter/i,\n  /weekly digest/i,\n  /daily digest/i,\n  /special offer/i,\n  /limited time/i,\n  /don't miss/i,\n  /act now/i,\n  /exclusive deal/i,\n  /sale/i,\n  /discount/i,\n  /% off/i,\n  \n  // Social media notifications\n  /liked your/i,\n  /commented on/i,\n  /mentioned you/i,\n  /tagged you/i,\n  /friend request/i,\n  /connection request/i,\n  /new follower/i,\n  /invitation to connect/i,\n  \n  // System updates and notifications\n  /system update/i,\n  /software update/i,\n  /maintenance scheduled/i,\n  /service notification/i,\n  /backup complete/i,\n  /report ready/i,\n  \n  // Receipts and confirmations\n  /receipt for/i,\n  /order confirmation/i,\n  /payment received/i,\n  /invoice/i,\n  /billing statement/i,\n  /subscription/i,\n  /renewal notice/i,\n  \n  // Calendar and meeting\n  /meeting invitation/i,\n  /calendar/i,\n  /event reminder/i,\n  /rsvp/i,\n];\n\n// 3. Snippet/body content patterns to filter\nconst FILTER_SNIPPET_PATTERNS = [\n  // Delivery failures\n  /wasn't delivered/i,\n  /couldn't be delivered/i,\n  /failed to deliver/i,\n  /unable to deliver/i,\n  /address couldn't be found/i,\n  /recipient not found/i,\n  /550 5\\.1\\.1/i,\n  /552 5\\.2\\.2/i,\n  /554 5\\.7\\.1/i,\n  \n  // Auto-responses\n  /I am currently out of/i,\n  /I will respond when I return/i,\n  /automated response/i,\n  /this is an automatic/i,\n  \n  // Permission/access notifications\n  /allowed.*access to/i,\n  /granted access/i,\n  /permission to access/i,\n  \n  // Generic promotional content\n  /click here to unsubscribe/i,\n  /you're receiving this email because/i,\n  /manage your preferences/i,\n];\n\n// 4. Category labels to filter (Gmail categories)\nconst FILTER_CATEGORIES = [\n  'CATEGORY_UPDATES',\n  'CATEGORY_PROMOTIONS',\n  'CATEGORY_SOCIAL',\n  'CATEGORY_FORUMS',\n];\n\n// ========================================\n// FILTER LOGIC\n// ========================================\n\nfunction shouldFilterEmail(email) {\n  const from = email.From || '';\n  const subject = email.Subject || '';\n  const snippet = email.snippet || '';\n  const labels = email.labels || [];\n  \n  // 1. Check sender patterns\n  for (const pattern of FILTER_SENDER_PATTERNS) {\n    if (pattern.test(from)) {\n      return {\n        filter: true,\n        reason: `Filtered sender: ${from}`,\n        pattern: pattern.toString()\n      };\n    }\n  }\n  \n  // 2. Check subject patterns\n  for (const pattern of FILTER_SUBJECT_PATTERNS) {\n    if (pattern.test(subject)) {\n      return {\n        filter: true,\n        reason: `Filtered subject: ${subject}`,\n        pattern: pattern.toString()\n      };\n    }\n  }\n  \n  // 3. Check snippet/body patterns\n  for (const pattern of FILTER_SNIPPET_PATTERNS) {\n    if (pattern.test(snippet)) {\n      return {\n        filter: true,\n        reason: `Filtered snippet content`,\n        pattern: pattern.toString()\n      };\n    }\n  }\n  \n  // 4. Check Gmail category labels\n  const hasFilteredCategory = labels.some(label => \n    FILTER_CATEGORIES.includes(label.id)\n  );\n  \n  if (hasFilteredCategory) {\n    const filteredCats = labels\n      .filter(l => FILTER_CATEGORIES.includes(l.id))\n      .map(l => l.id);\n    return {\n      filter: true,\n      reason: `Filtered category: ${filteredCats.join(', ')}`,\n      pattern: 'category_filter'\n    };\n  }\n  \n  // 5. Check if email is from Mail Delivery Subsystem (additional check)\n  if (from.toLowerCase().includes('mail delivery subsystem')) {\n    return {\n      filter: true,\n      reason: 'Mail Delivery Subsystem bounce',\n      pattern: 'mail_delivery_subsystem'\n    };\n  }\n  \n  // Email passed all filters\n  return { filter: false };\n}\n\n// ========================================\n// PROCESS EMAILS\n// ========================================\n\nconst filteredEmails = [];\nconst rejectedEmails = [];\n\nfor (const item of emails) {\n  const email = item.json;\n  const filterResult = shouldFilterEmail(email);\n  \n  if (filterResult.filter) {\n    // Email should be filtered out\n    rejectedEmails.push({\n      id: email.id,\n      from: email.From,\n      subject: email.Subject,\n      reason: filterResult.reason,\n      pattern: filterResult.pattern\n    });\n  } else {\n    // Email passed filters - keep it\n    filteredEmails.push(item);\n  }\n}\n\n// ========================================\n// OUTPUT RESULTS\n// ========================================\n\n// Log statistics\nconsole.log('=== EMAIL FILTER RESULTS ===');\nconsole.log(`Total emails received: ${emails.length}`);\nconsole.log(`Emails passing filter: ${filteredEmails.length}`);\nconsole.log(`Emails rejected: ${rejectedEmails.length}`);\n\nif (rejectedEmails.length > 0) {\n  console.log('\\n=== REJECTED EMAILS ===');\n  rejectedEmails.forEach((email, index) => {\n    console.log(`${index + 1}. ${email.subject}`);\n    console.log(`   From: ${email.from}`);\n    console.log(`   Reason: ${email.reason}`);\n    console.log('---');\n  });\n}\n\n// Return only the filtered (valid) emails in the same format as input\n// If no emails pass the filter, return empty array\nif (filteredEmails.length === 0) {\n  return [];\n}\n\nreturn filteredEmails;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2112,
+        704
+      ],
+      "id": "b4f42dcb-4990-4dc6-ba97-d6105674b0f1",
+      "name": "Advanced Filter"
+    },
+    {
+      "parameters": {
+        "jsCode": "// JavaScript code for n8n Code node to extract conversation thread for AI summarization\n// Outputs only the back-and-forth communications between Kamexa and the lead\n\nconst lead = $input.item.json;\n\n// ============================================\n// HELPER FUNCTIONS\n// ============================================\n\nfunction wasEmailSent(sentField) {\n  if (!sentField) return false;\n  const sent = String(sentField).toLowerCase().trim();\n  return sent === 'yes' || sent === 'true' || sent === '1';\n}\n\nfunction stripHtmlTags(html) {\n  if (!html) return '';\n  return html.replace(/<br\\s*\\/?>/gi, '\\n')\n             .replace(/<[^>]+>/g, '')\n             .trim();\n}\n\n// ============================================\n// BUILD CONVERSATION THREAD\n// ============================================\n\nconst conversationThread = [];\n\n// Email #1\nif (wasEmailSent(lead['Email#1 Sent'])) {\n  const body = lead['Email#1 Body'] || lead['Email #1 Body'] || '';\n  const subject = lead['Email#1 Subject'] || lead['Email #1 Subject'] || '';\n  const timestamp = lead['Email1_SentAt'] || '';\n  \n  if (body) {\n    conversationThread.push({\n      from: 'Kamexa',\n      to: 'Lead',\n      subject: subject,\n      message: stripHtmlTags(body),\n      timestamp: timestamp,\n      emailNumber: 1\n    });\n  }\n}\n\n// Email #2\nif (wasEmailSent(lead['Email#2 Sent'])) {\n  const body = lead['Email#2 Body'] || lead['Email #2 Body'] || '';\n  const subject = lead['Email#2 Subject'] || lead['Email #2 Subject'] || 'Re: ' + (lead['Email#1 Subject'] || '');\n  const timestamp = lead['Email2_SentAt'] || '';\n  \n  if (body) {\n    conversationThread.push({\n      from: 'Kamexa',\n      to: 'Lead',\n      subject: subject,\n      message: stripHtmlTags(body),\n      timestamp: timestamp,\n      emailNumber: 2\n    });\n  }\n}\n\n// Email #3\nif (wasEmailSent(lead['Email#3 Sent'])) {\n  const body = lead['Email#3 Body'] || lead['Email #3 Body'] || '';\n  const subject = lead['Email#3 Subject'] || lead['Email #3 Subject'] || '';\n  const timestamp = lead['Email3_SentAt'] || lead['Email3_SentAt'] || '';\n  \n  if (body) {\n    conversationThread.push({\n      from: 'Kamexa',\n      to: 'Lead',\n      subject: subject,\n      message: stripHtmlTags(body),\n      timestamp: timestamp,\n      emailNumber: 3\n    });\n  }\n}\n\n// Lead's Response\nconst leadMessage = lead['Message Body'] || lead['Reply message'] || '';\nconst leadTimestamp = lead['Timestamp'] || lead['Last Interaction Date'] || '';\n\nif (leadMessage) {\n  conversationThread.push({\n    from: 'Lead',\n    to: 'Kamexa',\n    subject: 'Re: ' + (lead['Email#3 Subject'] || lead['Email#2 Subject'] || lead['Email#1 Subject'] || ''),\n    message: stripHtmlTags(leadMessage),\n    timestamp: leadTimestamp\n  });\n}\n\n// Previous AI Response (if any)\nconst aiResponse = lead['AI Response'] || '';\nif (aiResponse) {\n  conversationThread.push({\n    from: 'Kamexa (AI)',\n    to: 'Lead',\n    subject: 'Re: ' + (lead['Email#3 Subject'] || lead['Email#2 Subject'] || lead['Email#1 Subject'] || ''),\n    message: stripHtmlTags(aiResponse),\n    timestamp: lead['Processed_At'] || ''\n  });\n}\n\n// ============================================\n// FORMAT FOR AI SUMMARIZATION\n// ============================================\n\nconst formattedThread = conversationThread.map((msg, index) => {\n  return `Message ${index + 1}:\nFrom: ${msg.from}\nTo: ${msg.to}\n${msg.subject ? 'Subject: ' + msg.subject : ''}\n${msg.timestamp ? 'Time: ' + msg.timestamp : ''}\n\n${msg.message}`;\n}).join('\\n\\n' + '='.repeat(80) + '\\n\\n');\n\n// ============================================\n// OUTPUT: MINIMAL DATA FOR SUMMARIZATION\n// ============================================\n\nreturn {\n  json: {\n    // Basic Lead Info\n    leadName: lead['Name'] || `${lead['First Name'] || ''} ${lead['Last Name'] || ''}`.trim(),\n    leadEmail: lead['Email Address'] || '',\n    company: lead['Company Name'] || '',\n    \n    // Conversation Thread (formatted for AI)\n    conversationThread: formattedThread,\n    \n    // Conversation Thread (structured array)\n    threadArray: conversationThread,    \n\n    \n    // Thread Metadata\n    totalMessages: conversationThread.length,\n    emailsSentByKamexa: conversationThread.filter(m => m.from === 'Kamexa').length,\n    repliesFromLead: conversationThread.filter(m => m.from === 'Lead').length,\n    lastMessageFrom: conversationThread.length > 0 ? conversationThread[conversationThread.length - 1].from : '',\n    lastMessageTimestamp: conversationThread.length > 0 ? conversationThread[conversationThread.length - 1].timestamp : '',\n    \n    // Thread IDs for reference\n    threadId: lead['Thread ID'] || lead['Context Thread ID'] || '',\n    messageId: lead['Message ID'] || lead['Message_ID'] || ''\n  }\n};;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4960,
+        208
+      ],
+      "id": "eee5b324-1819-40fd-82a2-497abfb68349",
+      "name": "Lead Data Extracter"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "threadId",
+              "field2": "threadIdToMatch"
+            }
+          ]
+        },
+        "options": {
+          "multipleMatches": "all"
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        4208,
+        880
+      ],
+      "id": "97646f76-3946-4207-b79a-1ea74b8c92eb",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e8e0ecc9-1e2a-4a44-bb37-d52fca6cebfb",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4976,
+        880
+      ],
+      "id": "1343ed6b-5572-408a-8c3a-f0cf660b2589",
+      "name": "Existing Contact?"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4784,
+        880
+      ],
+      "id": "31b7d818-1122-4b12-8327-99ead3901c48",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "12f486c9-d046-4f05-b8fd-f3573f3d521a",
+              "name": "notes",
+              "value": "=Previous lead has Email threads\nhere is the Full context of lead email thread send from our end and replied of lead\n\n{{ $json.fullContext }}",
+              "type": "string"
+            },
+            {
+              "id": "d9d2509e-b519-44c1-b084-43b3f5c0518e",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5440,
+        656
+      ],
+      "id": "a2e03ae2-aef8-43e0-8915-00dc60467a91",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5fa8682a-b96b-4927-8f02-0b478f4ce166",
+              "name": "notes",
+              "value": "={{ $json.notes || \"New lead - no notes\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5584,
+        896
+      ],
+      "id": "ee868250-e6fb-4dfa-b8b4-d24981d7034b",
+      "name": "Edit Field"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7d1301c-94e2-4299-b3a3-f76587885b57",
+              "name": "notes",
+              "value": "={{ $json.notes }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5952,
+        896
+      ],
+      "id": "515ef608-a6eb-4df8-88fb-e083fb4fe30f",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code Node: Enhanced Lead Email History Processor\n// Intelligently merges data from CRM and conversation database for AI context\n\n// Input: Array of lead objects from multiple sources (CRM + Conversation DB)\nconst leads = $input.all();\n\n// Group leads by Lead ID to merge data from different sources\nconst leadMap = new Map();\n\n// First pass: Group all records by Lead ID\nfor (const leadItem of leads) {\n  const lead = leadItem.json;\n  const leadId = lead.Lead_ID || lead[\"Lead ID\"] || \"UNKNOWN\";\n  \n  if (!leadMap.has(leadId)) {\n    leadMap.set(leadId, {\n      crmData: null,\n      conversationHistory: []\n    });\n  }\n  \n  const leadGroup = leadMap.get(leadId);\n  \n  // Determine if this is CRM data or conversation data\n  // CRM data has campaign/list fields, conversation data has Message_ID/Thread_ID\n  const isCRMData = lead.Campaing_Name || lead.ListName || lead[\"Research Report\"];\n  const isConversationData = lead.Message_ID || lead[\"Message_ID\"] || lead[\"Context Thread ID\"];\n  \n  if (isCRMData) {\n    // This is the main CRM record with campaign emails\n    leadGroup.crmData = lead;\n  } else if (isConversationData) {\n    // This is a conversation record (lead message + AI response)\n    leadGroup.conversationHistory.push(lead);\n  } else {\n    // Ambiguous - store as CRM if we don't have it, otherwise as conversation\n    if (!leadGroup.crmData) {\n      leadGroup.crmData = lead;\n    } else {\n      leadGroup.conversationHistory.push(lead);\n    }\n  }\n}\n\n// Second pass: Process each lead with merged data\nconst processedLeads = [];\n\nfor (const [leadId, leadGroup] of leadMap) {\n  const crmData = leadGroup.crmData || {};\n  const conversations = leadGroup.conversationHistory || [];\n  \n  // Sort conversations by timestamp (newest first)\n  conversations.sort((a, b) => {\n    const dateA = new Date(a.Timestamp || a[\"Last Interaction Date\"] || 0);\n    const dateB = new Date(b.Timestamp || b[\"Last Interaction Date\"] || 0);\n    return dateB - dateA;\n  });\n  \n  // Initialize the comprehensive interaction history\n  const interactionHistory = {\n    // Lead identification\n    leadId: leadId,\n    leadName: crmData[\"First Name\"] && crmData[\"Last Name\"] \n      ? `${crmData[\"First Name\"]} ${crmData[\"Last Name\"]}`\n      : crmData.Name || conversations[0]?.Name || \"Unknown Lead\",\n    email: crmData[\"Email Address\"] || \"\",\n    company: crmData[\"Company Name\"] || \"\",\n    jobTitle: crmData[\"Job Title\"] || \"\",\n    country: crmData[\"Country \"] || crmData.Country || \"\",\n    industry: crmData.Industry || \"\",\n    \n    // Campaign context\n    campaignName: crmData.Campaing_Name || \"\",\n    sourceDetail: crmData.SourceDetail || \"\",\n    dateAdded: crmData.DateAdded || \"\",\n    \n    // Outbound campaign emails (from CRM)\n    campaignEmails: [],\n    \n    // Two-way conversations (from conversation database)\n    conversationThread: [],\n    \n    // Engagement metrics\n    totalEmailsOpened: 0,\n    totalLinksClicked: 0,\n    calendlyLinkShared: [],\n    calendlyClicked: false,\n    \n    // Meeting status\n    meetingBooked: crmData[\"Meeting Booked\"] === true || crmData.Meeting_Booked === true,\n    meetingDate: crmData[\"Meeting Date\"] || crmData.Meeting_Date || \"\",\n    meetingConfirmationSent: crmData[\"Meeting Confirmation Sent\"] || \"\",\n    leadRepliedToConfirmation: crmData[\"Lead Replied to Confirmation\"] === true,\n    \n    // Lead status and behavior\n    leadStatus: crmData[\"Lead Status\"] || \"unknown\",\n    leadQualityScore: crmData[\"Lead Quality Score\"] || \"\",\n    replied: crmData.Replied === \"YES\" || crmData.Replied === true || conversations.length > 0,\n    optedOut: crmData[\"Opted Out\"] === \"Yes\" || crmData[\"Opted Out\"] === true,\n    bounced: crmData.Bounced === \"YES\" || crmData.Bounced === true,\n    \n    // AI context\n    lastInteractionDate: null,\n    lastAIAction: \"\",\n    lastAIReasoning: \"\",\n    lastDraftEmail: \"\",\n    requiresHuman: false,\n    resolutionStatus: \"\",\n    supportTag: false,\n    \n    // Full formatted context for AI\n    fullContext: \"\",\n    \n    // Summary for quick AI reference\n    quickSummary: \"\"\n  };\n  \n  // Helper function to check if email was sent\n  const isEmailSent = (sentField) => {\n    if (!sentField) return false;\n    return sentField === \"Yes\" || sentField === \"YES\" || sentField === true || sentField === \"SENT\";\n  };\n  \n  // Helper to strip HTML tags\n  const stripHTML = (html) => {\n    if (!html) return \"\";\n    return html.replace(/<br\\s*\\/?>/gi, '\\n')\n              .replace(/<[^>]*>/g, '')\n              .trim();\n  };\n  \n  // ===== PROCESS CAMPAIGN EMAILS (Outbound sequence) =====\n  \n  if (isEmailSent(crmData[\"Email#1 Sent\"])) {\n    interactionHistory.campaignEmails.push({\n      emailNumber: 1,\n      type: \"outbound_campaign\",\n      subject: crmData[\"Email#1 Subject\"] || \"No Subject\",\n      body: stripHTML(crmData[\"Email#1 Body\"] || \"\"),\n      htmlBody: crmData[\"Email#1 Body\"] || \"\",\n      sentAt: crmData[\"Email1_SentAt\"] || crmData.DateAdded || \"Unknown\",\n      delivered: crmData[\"Email1_Delivered\"] || \"\",\n      openedCount: parseInt(crmData[\"Email1_OpenedCount\"]) || 0,\n      linkClicked: crmData[\"Email1_LinkClicked\"] === \"YES\" || crmData[\"Email1_LinkClicked\"] === true\n    });\n    interactionHistory.totalEmailsOpened += parseInt(crmData[\"Email1_OpenedCount\"]) || 0;\n  }\n  \n  if (isEmailSent(crmData[\"Email#2 Sent\"])) {\n    interactionHistory.campaignEmails.push({\n      emailNumber: 2,\n      type: \"outbound_campaign\",\n      subject: crmData[\"Email#2 Subject\"] || \"Follow-up\",\n      body: stripHTML(crmData[\"Email #2 Body\"] || \"\"),\n      htmlBody: crmData[\"Email #2 Body\"] || \"\",\n      sentAt: crmData[\"Email2_SentAt\"] || \"\",\n      delivered: crmData[\"Email2_Delivered\"] || \"\",\n      openedCount: parseInt(crmData[\"Email2_OpenedCount\"]) || 0,\n      linkClicked: crmData[\"Email2_LinkClicked\"] === \"YES\" || crmData[\"Email2_LinkClicked\"] === true\n    });\n    interactionHistory.totalEmailsOpened += parseInt(crmData[\"Email2_OpenedCount\"]) || 0;\n  }\n  \n  if (isEmailSent(crmData[\"Email#3 Sent\"])) {\n    interactionHistory.campaignEmails.push({\n      emailNumber: 3,\n      type: \"outbound_campaign\",\n      subject: crmData[\"Email#3 Subject\"] || \"Follow-up\",\n      body: stripHTML(crmData[\"Email#3 Body\"] || \"\"),\n      htmlBody: crmData[\"Email#3 Body\"] || \"\",\n      sentAt: crmData[\"Email3_SentAt\"] || \"\",\n      delivered: crmData[\"Email3_Delivered\"] || \"\",\n      openedCount: parseInt(crmData[\"Email3_OpenedCount\"]) || 0,\n      linkClicked: crmData[\"Email3_LinkClicked\"] === \"YES\" || crmData[\"Email3_LinkClicked\"] === true\n    });\n    interactionHistory.totalEmailsOpened += parseInt(crmData[\"Email3_OpenedCount\"]) || 0;\n  }\n  \n  // Check for CRM reply message\n  if (crmData[\"Reply message\"] && crmData[\"Reply message\"].trim() !== \"\") {\n    interactionHistory.conversationThread.push({\n      timestamp: crmData[\"Last Interaction Date\"] || crmData.Timestamp || \"Unknown\",\n      direction: \"inbound\",\n      type: \"lead_reply\",\n      messageBody: crmData[\"Reply message\"],\n      sender: interactionHistory.leadName,\n      messageId: crmData[\"Message ID\"] || \"\",\n      channel: \"Email\",\n      hasAIResponse: !!(crmData[\"Draft Email\"] && crmData[\"Draft Email\"].trim() !== \"\")\n    });\n    \n    // Add AI response if it exists in CRM data\n    if (crmData[\"Draft Email\"] && crmData[\"Draft Email\"].trim() !== \"\") {\n      interactionHistory.conversationThread.push({\n        timestamp: crmData[\"Processed_At\"] || crmData[\"Last Interaction Date\"] || \"Unknown\",\n        direction: \"outbound\",\n        type: \"ai_response\",\n        messageBody: crmData[\"Draft Email\"],\n        sender: \"AI Agent\",\n        messageId: crmData[\"Message ID\"] || \"\",\n        channel: \"Email\",\n        aiReasoning: crmData[\"AI Reasoning\"] || \"\",\n        inResponseTo: crmData[\"Reply message\"] || \"\"\n      });\n    }\n  }\n  \n  // ===== PROCESS CONVERSATION HISTORY (Two-way interactions) =====\n  \n  for (const conv of conversations) {\n    // Lead's inbound message\n    if (conv[\"Message Body\"] && conv[\"Message Body\"].trim() !== \"\") {\n      interactionHistory.conversationThread.push({\n        timestamp: conv.Timestamp || conv[\"Last Interaction Date\"] || \"Unknown\",\n        direction: conv[\"Message Direction\"] || \"inbound\",\n        type: conv[\"Message Type\"] || \"message\",\n        messageBody: conv[\"Message Body\"],\n        sender: conv.Name || interactionHistory.leadName,\n        messageId: conv.Message_ID || conv[\"Message_ID\"] || \"\",\n        threadId: conv[\"Context Thread ID\"] || \"\",\n        channel: conv.Channel || \"Email\",\n        emailOpened: conv[\"Email Opened\"] === true,\n        aiReasoning: conv[\"AI Reasoning\"] || \"\"\n      });\n    }\n    \n    // AI's response (Draft Email)\n    if (conv[\"Draft Email\"] && conv[\"Draft Email\"].trim() !== \"\") {\n      interactionHistory.conversationThread.push({\n        timestamp: conv[\"Processed_At\"] || conv.Timestamp || \"Unknown\",\n        direction: \"outbound\",\n        type: \"ai_response\",\n        messageBody: conv[\"Draft Email\"],\n        sender: \"AI Agent\",\n        messageId: conv.Message_ID || conv[\"Message_ID\"] || \"\",\n        threadId: conv[\"Context Thread ID\"] || \"\",\n        channel: conv.Channel || \"Email\",\n        aiReasoning: conv[\"AI Reasoning\"] || \"\"\n      });\n      \n      // Track the most recent AI action and response\n      if (!interactionHistory.lastAIAction && (conv[\"Last Agent Action\"] || hasAIResponse)) {\n        interactionHistory.lastAIAction = conv[\"Last Agent Action\"] || \"Sent AI response\";\n        interactionHistory.lastAIReasoning = conv[\"AI Reasoning\"] || \"\";\n        interactionHistory.lastDraftEmail = conv[\"Draft Email\"] || \"\";\n      }\n    }\n    \n    // Track Calendly links (even if other fields are empty)\n    if (conv[\"Last Calendly Link\"] && conv[\"Last Calendly Link\"].trim() !== \"\") {\n      if (!interactionHistory.calendlyLinkShared.includes(conv[\"Last Calendly Link\"])) {\n        interactionHistory.calendlyLinkShared.push(conv[\"Last Calendly Link\"]);\n      }\n      if (conv[\"Calendly Clicked\"] === true) {\n        interactionHistory.calendlyClicked = true;\n      }\n    }\n    \n    // Update other conversation-specific fields (even if messages are empty)\n    if (conv[\"Requires Human\"] === true) {\n      interactionHistory.requiresHuman = true;\n    }\n    if (conv[\"Resolution Status\"] && conv[\"Resolution Status\"].trim() !== \"\") {\n      interactionHistory.resolutionStatus = conv[\"Resolution Status\"];\n    }\n    if (conv[\"Support Tag\"] === true) {\n      interactionHistory.supportTag = true;\n    }\n  }\n  \n  // Sort conversation thread by timestamp (chronological order)\n  interactionHistory.conversationThread.sort((a, b) => {\n    const dateA = new Date(a.timestamp);\n    const dateB = new Date(b.timestamp);\n    return dateA - dateB;\n  });\n  \n  // Determine last interaction date\n  const allDates = [\n    ...interactionHistory.conversationThread.map(c => c.timestamp),\n    crmData[\"Last Interaction Date\"],\n    crmData[\"Email3_SentAt\"],\n    crmData[\"Email2_SentAt\"],\n    crmData[\"Email1_SentAt\"]\n  ].filter(d => d && d !== \"Unknown\" && d.trim() !== \"\");\n  \n  if (allDates.length > 0) {\n    const sortedDates = allDates.sort((a, b) => new Date(b) - new Date(a));\n    interactionHistory.lastInteractionDate = sortedDates[0];\n  }\n  \n  // ===== BUILD COMPREHENSIVE CONTEXT STRING FOR AI =====\n  \n  let contextString = \"\";\n  \n  // Header with lead information\n  contextString += \"═══════════════════════════════════════════════════════\\n\";\n  contextString += `LEAD PROFILE: ${interactionHistory.leadName}\\n`;\n  contextString += \"═══════════════════════════════════════════════════════\\n\\n\";\n  \n  contextString += `📧 Email: ${interactionHistory.email}\\n`;\n  contextString += `🏢 Company: ${interactionHistory.company}\\n`;\n  contextString += `💼 Title: ${interactionHistory.jobTitle}\\n`;\n  contextString += `🌍 Location: ${interactionHistory.country}\\n`;\n  contextString += `🏭 Industry: ${interactionHistory.industry}\\n`;\n  contextString += `📊 Status: ${interactionHistory.leadStatus}\\n`;\n  contextString += `⭐ Quality Score: ${interactionHistory.leadQualityScore || \"N/A\"}\\n\\n`;\n  \n  // Campaign context\n  if (interactionHistory.campaignName) {\n    contextString += `📢 Campaign: ${interactionHistory.campaignName}\\n`;\n    contextString += `📅 Added: ${interactionHistory.dateAdded}\\n`;\n    contextString += `📍 Source: ${interactionHistory.sourceDetail}\\n\\n`;\n  }\n  \n  // Engagement summary\n  contextString += \"─────────────────────────────────────────────────────\\n\";\n  contextString += \"ENGAGEMENT METRICS\\n\";\n  contextString += \"─────────────────────────────────────────────────────\\n\";\n  contextString += `✉️  Campaign Emails Sent: ${interactionHistory.campaignEmails.length}\\n`;\n  contextString += `👀 Total Opens: ${interactionHistory.totalEmailsOpened}\\n`;\n  contextString += `🔗 Links Clicked: ${interactionHistory.totalLinksClicked}\\n`;\n  contextString += `💬 Replied: ${interactionHistory.replied ? \"YES\" : \"NO\"}\\n`;\n  contextString += `📅 Calendly Clicked: ${interactionHistory.calendlyClicked ? \"YES\" : \"NO\"}\\n`;\n  contextString += `🤝 Meeting Booked: ${interactionHistory.meetingBooked ? \"YES\" : \"NO\"}\\n`;\n  if (interactionHistory.meetingDate) {\n    contextString += `📆 Meeting Date: ${interactionHistory.meetingDate}\\n`;\n  }\n  contextString += `🕐 Last Interaction: ${interactionHistory.lastInteractionDate || \"Unknown\"}\\n\\n`;\n  \n  // Important flags\n  const flags = [];\n  if (interactionHistory.optedOut) flags.push(\"⚠️ OPTED OUT\");\n  if (interactionHistory.bounced) flags.push(\"⚠️ BOUNCED\");\n  if (interactionHistory.requiresHuman) flags.push(\"👤 REQUIRES HUMAN\");\n  if (interactionHistory.supportTag) flags.push(\"🎫 SUPPORT TAG\");\n  \n  if (flags.length > 0) {\n    contextString += \"🚩 FLAGS: \" + flags.join(\" | \") + \"\\n\\n\";\n  }\n  \n  // Campaign emails section\n  if (interactionHistory.campaignEmails.length > 0) {\n    contextString += \"═══════════════════════════════════════════════════════\\n\";\n    contextString += \"OUTBOUND CAMPAIGN SEQUENCE\\n\";\n    contextString += \"═══════════════════════════════════════════════════════\\n\\n\";\n    \n    interactionHistory.campaignEmails.forEach(email => {\n      contextString += `📤 EMAIL #${email.emailNumber}: ${email.subject}\\n`;\n      contextString += `   Sent: ${email.sentAt}\\n`;\n      contextString += `   Opens: ${email.openedCount} | Link Clicked: ${email.linkClicked ? \"YES\" : \"NO\"}\\n`;\n      contextString += `   Content:\\n`;\n      contextString += `   ${email.body.split('\\n').join('\\n   ')}\\n\\n`;\n      contextString += \"───────────────────────────────────────────────────────\\n\\n\";\n    });\n  }\n  \n  // Conversation thread section\n  if (interactionHistory.conversationThread.length > 0) {\n    contextString += \"═══════════════════════════════════════════════════════\\n\";\n    contextString += \"CONVERSATION HISTORY (Chronological Order)\\n\";\n    contextString += \"═══════════════════════════════════════════════════════\\n\\n\";\n    \n    interactionHistory.conversationThread.forEach((msg, index) => {\n      const icon = msg.direction === \"inbound\" ? \"📨\" : \"📤\";\n      const label = msg.direction === \"inbound\" ? \"LEAD MESSAGE\" : \"AI RESPONSE\";\n      \n      contextString += `${icon} [${msg.timestamp}] ${label}\\n`;\n      contextString += `   From: ${msg.sender}\\n`;\n      contextString += `   Type: ${msg.type}\\n`;\n      if (msg.messageId) contextString += `   Message ID: ${msg.messageId}\\n`;\n      if (msg.threadId) contextString += `   Thread ID: ${msg.threadId}\\n`;\n      \n      // For AI responses, show what it was responding to\n      if (msg.direction === \"outbound\" && msg.inResponseTo) {\n        contextString += `   ↪️  Responding to: \"${msg.inResponseTo.substring(0, 100)}${msg.inResponseTo.length > 100 ? '...' : ''}\"\\n`;\n      }\n      \n      if (msg.aiReasoning) contextString += `   🤖 AI Reasoning: ${msg.aiReasoning}\\n`;\n      \n      // For lead messages, indicate if AI responded\n      if (msg.direction === \"inbound\" && msg.hasAIResponse) {\n        contextString += `   ✅ AI Response: Sent (see next message)\\n`;\n      } else if (msg.direction === \"inbound\" && !msg.hasAIResponse) {\n        contextString += `   ⚠️  AI Response: NOT SENT YET\\n`;\n      }\n      \n      contextString += `\\n   Message:\\n   ${msg.messageBody.split('\\n').join('\\n   ')}\\n\\n`;\n      \n      if (index < interactionHistory.conversationThread.length - 1) {\n        contextString += \"───────────────────────────────────────────────────────\\n\\n\";\n      }\n    });\n    \n    contextString += \"═══════════════════════════════════════════════════════\\n\\n\";\n  }\n  \n  // AI context section\n  if (interactionHistory.lastAIAction || interactionHistory.lastAIReasoning) {\n    contextString += \"─────────────────────────────────────────────────────\\n\";\n    contextString += \"LAST AI ACTION & REASONING\\n\";\n    contextString += \"─────────────────────────────────────────────────────\\n\";\n    if (interactionHistory.lastAIAction) {\n      contextString += `Action: ${interactionHistory.lastAIAction}\\n`;\n    }\n    if (interactionHistory.lastAIReasoning) {\n      contextString += `Reasoning: ${interactionHistory.lastAIReasoning}\\n`;\n    }\n    if (interactionHistory.resolutionStatus) {\n      contextString += `Resolution Status: ${interactionHistory.resolutionStatus}\\n`;\n    }\n    contextString += \"\\n\";\n  }\n  \n  // Calendly links section\n  if (interactionHistory.calendlyLinkShared.length > 0) {\n    contextString += \"📅 CALENDLY LINKS SHARED:\\n\";\n    interactionHistory.calendlyLinkShared.forEach(link => {\n      contextString += `   - ${link}\\n`;\n    });\n    contextString += \"\\n\";\n  }\n  \n  interactionHistory.fullContext = contextString;\n  \n  // ===== BUILD QUICK SUMMARY FOR AI =====\n  \n  let summary = `${interactionHistory.leadName} from ${interactionHistory.company}. `;\n  \n  if (interactionHistory.campaignEmails.length > 0) {\n    summary += `Sent ${interactionHistory.campaignEmails.length} campaign email(s). `;\n  }\n  \n  if (interactionHistory.replied) {\n    const leadMessages = interactionHistory.conversationThread.filter(m => m.direction === \"inbound\");\n    summary += `Lead replied ${leadMessages.length} time(s). `;\n  }\n  \n  if (interactionHistory.meetingBooked) {\n    summary += `Meeting booked for ${interactionHistory.meetingDate}. `;\n  } else if (interactionHistory.calendlyClicked) {\n    summary += `Clicked Calendly but hasn't booked yet. `;\n  }\n  \n  if (interactionHistory.totalEmailsOpened > 0) {\n    summary += `Opened emails ${interactionHistory.totalEmailsOpened} time(s). `;\n  }\n  \n  if (interactionHistory.optedOut) {\n    summary += `⚠️ OPTED OUT. `;\n  }\n  \n  if (interactionHistory.requiresHuman) {\n    summary += `Flagged for human review. `;\n  }\n  \n  summary += `Last interaction: ${interactionHistory.lastInteractionDate || \"Unknown\"}.`;\n  \n  interactionHistory.quickSummary = summary;\n  \n  // ===== ADD TO OUTPUT =====\n  \n  // Only include leads with actual interaction data\n  if (interactionHistory.campaignEmails.length > 0 || interactionHistory.conversationThread.length > 0) {\n    processedLeads.push(interactionHistory);\n  }\n}\n\n// Return processed leads\nreturn processedLeads.map(lead => ({ json: lead }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5184,
+        656
+      ],
+      "id": "4e14e143-b044-4d45-9490-40fc12de52a0",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "### Important Email Alert! ###  ",
+        "message": "=### From -   {{ $('Merge1').item.json.emailAddress }}  ---------------------------------------------------------    ### New Email ###   {{ $('Fix Email Format').item.json.output.newProspectEmail }}  ---------------------------------------------------------   ### Thread Context ###   {{ $('Fix Email Format').item.json.output.previousEmails || \"No thread\"}}  ---------------------------------------------------------   ### CRM Notes ###   {{ $('Edit Field').item.json.notes }}   Please respond to them as soon as you can! ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        8832,
+        1792
+      ],
+      "id": "554bbef4-e340-4045-ac3e-e8e835f31945",
+      "name": "Send a message",
+      "webhookId": "e85417bf-c6a1-44c8-b9ef-436547f32ec0"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM",
+          "mode": "list",
+          "cachedResultName": "Workflows Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Log ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Run ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Workflow Name": "Inbox AI Agent",
+            "Workflow Type": "AI Agent",
+            "Step Name": "Geeting Replys",
+            "Step Type": "Scanning Inbox",
+            "Trigger Reason": "Lead Reply ",
+            "Triggered By": "Email Lisner",
+            "User Email": "zulariagencydata@gmail.com",
+            "Start Timestamp": "={{ new Date().toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true, year: 'numeric', month: 'numeric', day: 'numeric' }) }}",
+            "Status": "SUCCESS"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Log ID",
+              "displayName": "Log ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Name",
+              "displayName": "Workflow Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Type",
+              "displayName": "Workflow Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Name",
+              "displayName": "Step Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Type",
+              "displayName": "Step Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Trigger Reason",
+              "displayName": "Trigger Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Triggered By",
+              "displayName": "Triggered By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Timestamp",
+              "displayName": "Start Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "End Timestamp",
+              "displayName": "End Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution Time (ms)",
+              "displayName": "Execution Time (ms)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Code",
+              "displayName": "Error Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Count",
+              "displayName": "Retry Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Max Retries",
+              "displayName": "Max Retries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Action Taken",
+              "displayName": "Recovery Action Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Timestamp",
+              "displayName": "Recovery Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Response",
+              "displayName": "System Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Scheduled Run",
+              "displayName": "Next Scheduled Run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Load Health Score",
+              "displayName": "System Load Health Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1392,
+        736
+      ],
+      "id": "c55b9591-8fb4-49c6-aba5-da6238a91b3d",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "messages",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        1552
+      ],
+      "id": "a4ee072a-4331-4dc1-9a3d-86e625b64260",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "is:unread"
+            },
+            {
+              "name": "maxResults",
+              "value": "10"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d398f39f-2a9c-4e20-8c2c-80bb9572e768",
+      "name": "List Unread Messages1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -976,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "condition1",
+              "leftValue": "={{ $json.messages }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b29e8a73-0bbd-49e8-935d-96df6dd1326b",
+      "name": "Check if Messages Exist1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -768,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7157b617-e0b0-4223-8894-1d4d5acd6feb",
+      "name": "Extract Message IDs1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [
+        -544,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "9df9bc1d-4806-4b77-af67-2c39077d5d56",
+      "name": "Split Messages1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -112,
+        1488
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages/{{ $json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "full"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3ff49bb-04fc-4695-a43b-7224c75cb0f0",
+      "name": "Get Full Message Details1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        144,
+        1584
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Use $json for the incoming Gmail message\nconst message = $json;\n\n// Helper to find header value by name\nfunction getHeader(name) {\n  const headers = message.payload?.headers || [];\n  const header = headers.find(h => h.name?.toLowerCase() === name.toLowerCase());\n  return header ? header.value : '';\n}\n\nconst formatted = {\n  id: message.id || '',\n  threadId: message.threadId || '',\n  snippet: message.snippet || '',\n  payload: {\n    mimeType: message.payload?.mimeType || 'multipart/alternative',\n  },\n  sizeEstimate: message.sizeEstimate || 0,\n  historyId: message.historyId || '',\n  internalDate: message.internalDate || '',\n  labels: (message.labelIds || []).map(label => ({\n    id: label,\n    name: label\n  })),\n  From: getHeader('From'),\n  Subject: getHeader('Subject'),\n  To: getHeader('To')\n};\n\nreturn [{ json: formatted }];\n"
+      },
+      "id": "a57beedb-1a68-42cd-81b7-d570d44044d8",
+      "name": "Parse Email Data1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        1584
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c2f77be2-95c9-44d5-be95-f14bfeec3fae",
+      "name": "No New Messages1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        1744
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "eabcda56-9da7-4cb5-a0e6-abfe430676a5",
+      "name": "Schedule Trigger2",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1440,
+        1552
+      ],
+      "webhookId": "workflow-trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM",
+          "mode": "list",
+          "cachedResultName": "Workflows Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Log ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Run ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Workflow Name": "Inbox AI Agent",
+            "Workflow Type": "AI Agent",
+            "Step Name": "Geeting Replys",
+            "Step Type": "Scanning Inbox",
+            "Trigger Reason": "Lead Reply ",
+            "Triggered By": "Email Lisner",
+            "User Email": "zulariagencydata@gmail.com",
+            "Start Timestamp": "={{ new Date().toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true, year: 'numeric', month: 'numeric', day: 'numeric' }) }}",
+            "Status": "SUCCESS"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Log ID",
+              "displayName": "Log ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Name",
+              "displayName": "Workflow Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Type",
+              "displayName": "Workflow Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Name",
+              "displayName": "Step Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Type",
+              "displayName": "Step Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Trigger Reason",
+              "displayName": "Trigger Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Triggered By",
+              "displayName": "Triggered By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Timestamp",
+              "displayName": "Start Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "End Timestamp",
+              "displayName": "End Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution Time (ms)",
+              "displayName": "Execution Time (ms)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Code",
+              "displayName": "Error Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Count",
+              "displayName": "Retry Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Max Retries",
+              "displayName": "Max Retries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Action Taken",
+              "displayName": "Recovery Action Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Timestamp",
+              "displayName": "Recovery Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Response",
+              "displayName": "System Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Scheduled Run",
+              "displayName": "Next Scheduled Run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Load Health Score",
+              "displayName": "System Load Health Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1232,
+        1552
+      ],
+      "id": "7bd0c141-b97e-4770-a7bf-958ae6346b39",
+      "name": "Append row in sheet1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1904,
+        704
+      ],
+      "id": "65fb5b86-eb7e-4234-b085-7a8a9dd9301b",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "messages",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        64
+      ],
+      "id": "c4530bca-0def-42a4-b05c-a97bc0384f43",
+      "name": "Split Out2"
+    },
+    {
+      "parameters": {
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "is:unread"
+            },
+            {
+              "name": "maxResults",
+              "value": "20"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "91a1acd5-7d8f-4031-9d30-269b6b3505a4",
+      "name": "List Unread Messages2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -1072,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "condition1",
+              "leftValue": "={{ $json.messages }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e1e1b732-ebe0-4c38-8cec-5fe1e7e57205",
+      "name": "Check if Messages Exist2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -864,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "1a6fe5a9-6eb6-4ea0-b0e9-b4d40c21bd1e",
+      "name": "Extract Message IDs2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [
+        -640,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "98fbb629-85d5-40cc-98f1-2674b1a3185a",
+      "name": "Split Messages2",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages/{{ $json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "full"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "579be3c4-2485-4268-bedf-1a8bb742d219",
+      "name": "Get Full Message Details2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        256,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Use $json for the incoming Gmail message\nconst message = $json;\n\n// Helper to find header value by name\nfunction getHeader(name) {\n  const headers = message.payload?.headers || [];\n  const header = headers.find(h => h.name?.toLowerCase() === name.toLowerCase());\n  return header ? header.value : '';\n}\n\nconst formatted = {\n  id: message.id || '',\n  threadId: message.threadId || '',\n  snippet: message.snippet || '',\n  payload: {\n    mimeType: message.payload?.mimeType || 'multipart/alternative',\n  },\n  sizeEstimate: message.sizeEstimate || 0,\n  historyId: message.historyId || '',\n  internalDate: message.internalDate || '',\n  labels: (message.labelIds || []).map(label => ({\n    id: label,\n    name: label\n  })),\n  From: getHeader('From'),\n  Subject: getHeader('Subject'),\n  To: getHeader('To')\n};\n\nreturn [{ json: formatted }];\n"
+      },
+      "id": "f739cf4f-171b-4424-81fe-e58434dd44c3",
+      "name": "Parse Email Data2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        96
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "2d7d683b-cbfd-4f06-818f-9267717c2c17",
+      "name": "No New Messages2",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "ba2e94d6-9dfe-4719-af65-56eb34269fcb",
+      "name": "Schedule Trigger3",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1536,
+        64
+      ],
+      "webhookId": "workflow-trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM",
+          "mode": "list",
+          "cachedResultName": "Workflows Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a3uYVm3HxxdvwDlCWsa2Aiuj8wNrbj0M1FWHWqgvkrM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Log ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Run ID": "={{ Math.floor(Date.now() * Math.random()) }}",
+            "Workflow Name": "Inbox AI Agent",
+            "Workflow Type": "AI Agent",
+            "Step Name": "Geeting Replys",
+            "Step Type": "Scanning Inbox",
+            "Trigger Reason": "Lead Reply ",
+            "Triggered By": "Email Lisner",
+            "User Email": "zulariagencydata@gmail.com",
+            "Start Timestamp": "={{ new Date().toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true, year: 'numeric', month: 'numeric', day: 'numeric' }) }}",
+            "Status": "SUCCESS"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Log ID",
+              "displayName": "Log ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Name",
+              "displayName": "Workflow Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Workflow Type",
+              "displayName": "Workflow Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Name",
+              "displayName": "Step Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Step Type",
+              "displayName": "Step Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Trigger Reason",
+              "displayName": "Trigger Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Triggered By",
+              "displayName": "Triggered By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Timestamp",
+              "displayName": "Start Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "End Timestamp",
+              "displayName": "End Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution Time (ms)",
+              "displayName": "Execution Time (ms)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Code",
+              "displayName": "Error Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Count",
+              "displayName": "Retry Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Max Retries",
+              "displayName": "Max Retries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Action Taken",
+              "displayName": "Recovery Action Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Recovery Timestamp",
+              "displayName": "Recovery Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Response",
+              "displayName": "System Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time Zone",
+              "displayName": "Time Zone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Scheduled Run",
+              "displayName": "Next Scheduled Run",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Load Health Score",
+              "displayName": "System Load Health Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1328,
+        64
+      ],
+      "id": "4ca0c930-9523-4e3c-8140-ece9a777eb0c",
+      "name": "Append row in sheet2"
+    },
+    {
+      "parameters": {
+        "maxItems": 20
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        64
+      ],
+      "id": "a63494e6-5372-4ca3-bae6-d7a3c87c8fa1",
+      "name": "Limit"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        816,
+        352
+      ],
+      "id": "29eddc04-ace7-4d0a-8ec3-901d538c97a4",
+      "name": "Limit1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e51ab473-b301-45e0-84bc-077e82e62cf6",
+              "name": "sender_email",
+              "value": "zulariagencydata@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1072,
+        352
+      ],
+      "id": "94b49f56-448a-442d-9d08-f440950bc141",
+      "name": "Sender_Email"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        704,
+        1232
+      ],
+      "id": "942d14ef-8f45-473e-8736-73984817e074",
+      "name": "Limit2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e51ab473-b301-45e0-84bc-077e82e62cf6",
+              "name": "sender_email",
+              "value": "zulariagencydata@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        1232
+      ],
+      "id": "709e0544-c03b-419c-8103-48d02a96b50e",
+      "name": "Sender_Email1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        704,
+        800
+      ],
+      "id": "f656d32f-decc-40be-9a4a-ba3287e5061a",
+      "name": "Limit3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e51ab473-b301-45e0-84bc-077e82e62cf6",
+              "name": "sender_email",
+              "value": "zulariagencydata@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        800
+      ],
+      "id": "550fd50a-fbbe-4d22-b7f2-d6866bcc94a1",
+      "name": "Sender_Email2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "07bb4d98-b0a5-4e5e-9e6a-06b4ba5f6aa9",
+              "name": "sender_email",
+              "value": "={{ $json.sender_email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1456,
+        928
+      ],
+      "id": "b35b5e1e-e7b9-4f35-939f-37a0ea2d5d81",
+      "name": "sender_email"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0ec558d7-d89a-4d1c-b9bd-4ead5d0a4bbc",
+              "leftValue": "={{ $('Merge2').item.json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2288,
+        704
+      ],
+      "id": "4cd5fa7c-8846-4d55-a4d0-6d57f304c086",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "hashimahsan11@gmail.com",
+        "subject": "No New Email found in inbox",
+        "message": "this email is autamatically send by sales AI Agent no need to response",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2528,
+        928
+      ],
+      "id": "ee584c55-35c3-4b0a-b6ee-01efcb3d1824",
+      "name": "Send a message1",
+      "webhookId": "aa12e8a7-ac8b-4543-9c87-4a3d34a6db38"
+    }
+  ],
+  "activeVersion": null,
+  "tags": [],
+  "meta": null,
+  "parentFolderId": null,
+  "scopes": [
+    "workflow:create",
+    "workflow:delete",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update",
+    "workflow:updateRedactionSetting"
+  ],
+  "canExecute": true
+}
