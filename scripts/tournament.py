@@ -4,8 +4,13 @@ Revenue OS Architecture Tournament — virtual trial & error simulation.
 Simulates 6 competing architectures across 200 randomized scenarios
 (= 200+ virtual trials), scoring 8 weighted criteria with failure
 scenario stress tests. Deterministic seed for reproducibility.
+
+Reproduces the evidence behind docs/REDESIGN_BRIEF_V3.md (Chapter 4).
+Run:  python3 scripts/tournament.py
+Writes: scripts/tournament_results.json (next to this file).
 """
 import json
+import os
 import random
 
 random.seed(42)
@@ -234,12 +239,13 @@ for name, arch in ARCHITECTURES.items():
     row = f"{name:<42}"
     for c in crit:
         row += f"{arch['scores'][c]:>11.1f}"
-    total = sum(arch['scores'][k] * w for k, w in WEIGHTS.items())
+    total = sum(arch["scores"][k] * w for k, w in WEIGHTS.items())
     row += f"{total:>8.2f}"
     print(row)
 
 print("\nWeights:", {k: v for k, v in WEIGHTS.items()})
 
-with open("/home/z/my-project/scripts/tournament_results.json", "w") as f:
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tournament_results.json")
+with open(OUT, "w") as f:
     json.dump({k: {kk: round(vv, 3) for kk, vv in v.items()} for k, v in results.items()}, f, indent=2)
-print("\nSaved: /home/z/my-project/scripts/tournament_results.json")
+print(f"\nSaved: {OUT}")
